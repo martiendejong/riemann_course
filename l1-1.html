@@ -3,14 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les 1.1 · Wat wordt er precies beweerd?</title>
+<title>Les 1.1 · Waar gaat het over?</title>
 <link rel="stylesheet" href="style.css">
 <script src="lang.js"></script>
 <script src="quiz.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
 <div class="topbar">
@@ -23,190 +19,142 @@
 
 <div class="wrap">
   <div class="lesson-header">
-    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> ›
-      <span class="nl">Blok 1 · De bovenkant</span><span class="en">Block 1 · The top</span> › <b>1.1</b></div>
-    <h1 class="nl">Wat wordt er precies beweerd?</h1>
-    <h1 class="en">What exactly is claimed?</h1>
-    <p class="lead nl">Vijf stellingen, één echt idee, en een trucje met een spiegel dat de rest verbergt.</p>
-    <p class="lead en">Five theorems, one real idea, and a mirror trick that hides the rest.</p>
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>1.1</b></div>
+    <h1 class="nl">Waar gaat het over?</h1>
+    <h1 class="en">What is this about?</h1>
+    <p class="lead nl">Een beroemde som, een rij speciale punten, en de vraag: liggen ze allemaal op één rechte lijn?</p>
+    <p class="lead en">A famous sum, a set of special points, and one question: do they all lie on one straight line?</p>
   </div>
 
   <div class="callout warn">
-    <div class="title"><span class="nl">Status van deze les</span><span class="en">Status of this lesson</span></div>
-    <p class="nl"><b>Door AI geschreven uit de gestructureerde bewijzen van het riemann-rev-project; statements met de hand naast de Lean-tekst gelegd; nog niet door een wiskundige gelezen.</b> Dit is geen bewijs dat de Riemann-hypothese waar is. De fabrikanten van het formele bewijs melden dat Lean het accepteert; geen mens heeft het argument beoordeeld.</p>
-    <p class="en"><b>Written by AI from the riemann-rev project's structured proofs; statements compared by hand with the Lean text; not yet read by a mathematician.</b> This is not a proof that the Riemann hypothesis is true. The authors of the formal proof report that Lean accepts it; no human has refereed the argument.</p>
+    <div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div>
+    <p class="nl">Dit is geen bewijs dat het vermoeden waar is. Een computerprogramma (Lean) zegt dat een bewijs klopt, maar <b>geen wiskundige heeft het nog gelezen</b>. En deze les is door AI geschreven en nog niet door een mens nagekeken.</p>
+    <p class="en">This does not prove the conjecture is true. A computer program (Lean) says a proof is correct, but <b>no mathematician has read it yet</b>. And this lesson was written by AI and not yet checked by a human.</p>
   </div>
 
   <div class="subject">
-    <h2><span class="snum">0</span><span class="nl">Wat je moet weten (en niet)</span><span class="en">What you need (and don't)</span></h2>
-    <p class="nl"><b>Nodig:</b> complexe getallen ($a+bi$), wat een reële en imaginaire component is, en het begrip "nulpunt" van een functie. <b>Niet nodig:</b> getaltheorie, Lean, of enig voorwerk over priemgetallen. Dit hele blok leest als een verhaal; formules zijn ondersteuning.</p>
-    <p class="en"><b>Needed:</b> complex numbers ($a+bi$), real and imaginary parts, and the idea of a function's zero. <b>Not needed:</b> number theory, Lean, or any background on primes. This block reads like a story; the formulas are support.</p>
+    <h2><span class="snum">1</span><span class="nl">De claim in één zin</span><span class="en">The claim in one sentence</span></h2>
+    <p class="nl">Er bestaat een beroemde functie. Je stopt er een getal in en er komt een getal uit. Bij sommige getallen komt er <b>nul</b> uit. De claim: al die bijzondere getallen liggen op <b>één rechte lijn</b>.</p>
+    <p class="en">There is a famous function. You put a number in and a number comes out. For some numbers the answer is <b>zero</b>. The claim: all those special numbers lie on <b>one straight line</b>.</p>
+    <p class="nl">Dat is het hele vermoeden. De rest van de cursus gaat over hoe iemand dat probeert te bewijzen.</p>
+    <p class="en">That is the whole conjecture. The rest of the course is about how someone tries to prove it.</p>
   </div>
 
   <div class="subject">
-    <h2><span class="snum">1</span><span class="nl">De functie ζ</span><span class="en">The function ζ</span></h2>
-    <p class="nl">Voor $s$ met reëel deel groter dan 1 definieert men
-      $$\zeta(s)=\sum_{n\ge 1} n^{-s}=1+2^{-s}+3^{-s}+\cdots$$
-      Die som convergeert alleen daar. Maar er is een unieke gladde voortzetting naar bijna het hele complexe vlak (met één pool, bij $s=1$). Mathlib, de wiskundebibliotheek van Lean, noemt die voortzetting <code>riemannZeta</code>. Let op: Lean wijst ook in het punt $s=1$ een gewone waarde toe; dat is een afspraak, geen wiskunde.</p>
-    <p class="en">For $s$ with real part greater than 1 one defines
-      $$\zeta(s)=\sum_{n\ge 1} n^{-s}=1+2^{-s}+3^{-s}+\cdots$$
-      The sum converges only there. But there is a unique smooth continuation to almost the whole complex plane (with one pole, at $s=1$). Mathlib, Lean's maths library, calls this continuation <code>riemannZeta</code>. Note that Lean also assigns an ordinary value at $s=1$; that is a convention, not mathematics.</p>
-  </div>
-
-  <div class="subject">
-    <h2><span class="snum">2</span><span class="nl">Waar liggen de nulpunten?</span><span class="en">Where are the zeros?</span></h2>
-    <p class="nl">Een nulpunt is een $s$ met $\zeta(s)=0$. Er zijn twee soorten bekend:
-      de <b>triviale nulpunten</b> $-2,-4,-6,\dots$ en de <b>niet-triviale</b>, die allemaal in de strook $0<\operatorname{Re}s<1$ liggen. De Riemann-hypothese zegt: alle niet-triviale nulpunten liggen precies op de lijn $\operatorname{Re}s=\tfrac12$.</p>
-    <p class="en">A zero is an $s$ with $\zeta(s)=0$. Two kinds are known:
-      the <b>trivial zeros</b> $-2,-4,-6,\dots$ and the <b>non-trivial</b> ones, which all lie in the strip $0<\operatorname{Re}s<1$. The Riemann hypothesis says: all non-trivial zeros lie exactly on the line $\operatorname{Re}s=\tfrac12$.</p>
+    <h2><span class="snum">2</span><span class="nl">De functie: een som die steeds kleiner wordt</span><span class="en">The function: a sum of shrinking pieces</span></h2>
+    <p class="nl">De functie heet <b>zèta</b>. Voor een gewoon getal, zeg 2, doet ze dit: tel op <b>1 + 1/4 + 1/9 + 1/16 + …</b> (elk getal in het kwadraat, en dan 1 gedeeld door dat kwadraat). De stukjes worden snel klein, en de som komt uit op ongeveer 1,645.</p>
+    <p class="en">The function is called <b>zeta</b>. For an ordinary number, say 2, it does this: add up <b>1 + 1/4 + 1/9 + 1/16 + …</b> (each whole number squared, then 1 divided by it). The pieces get small quickly, and the total ends up near 1.645.</p>
+    <p class="nl">Probeer het zelf: hoe meer stukjes je optelt, hoe dichter je bij het eindgetal komt.</p>
+    <p class="en">Try it yourself: the more pieces you add, the closer you get to the end value.</p>
 
     <div class="figure">
-      <svg id="plane" viewBox="0 0 560 220" role="img" aria-label="complex plane">
-        <rect x="140" y="10" width="280" height="200" fill="#8882" />
-        <line x1="280" y1="10" x2="280" y2="210" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
-        <line x1="10" y1="110" x2="550" y2="110" stroke="currentColor" stroke-opacity=".5"/>
-        <circle cx="420" cy="110" r="4" fill="currentColor"/>
-        <circle cx="240" cy="110" r="3" fill="currentColor" fill-opacity=".6"/><circle cx="200" cy="110" r="3" fill="currentColor" fill-opacity=".6"/>
-        <circle cx="160" cy="110" r="3" fill="currentColor" fill-opacity=".6"/><circle cx="120" cy="110" r="3" fill="currentColor" fill-opacity=".6"/>
-        <text x="282" y="26" font-size="11" fill="currentColor">Re s = ½</text>
-        <text x="422" y="102" font-size="11" fill="currentColor">s = 1 (pool / pole)</text>
-        <text x="40" y="130" font-size="11" fill="currentColor">−2, −4, −6 …</text>
-        <text x="150" y="26" font-size="11" fill="currentColor">0 &lt; Re s &lt; 1</text>
-        <line id="cursor" x1="280" y1="10" x2="280" y2="210" stroke="#d33" stroke-width="2"/>
-      </svg>
       <div class="controls">
-        <label><span class="nl">Kies een reëel deel σ:</span><span class="en">Pick a real part σ:</span>
-          <input id="sigma" type="range" min="-3" max="2" step="0.05" value="0.5" oninput="plane()"> <b id="sv">0.50</b></label>
+        <label><span class="nl">Kies het getal:</span><span class="en">Pick the number:</span>
+          <select id="p" onchange="calc()"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+        <label><span class="nl">Aantal stukjes:</span><span class="en">Number of pieces:</span>
+          <input id="n" type="range" min="1" max="200" value="5" oninput="calc()"> <b id="nv">5</b></label>
       </div>
-      <p id="where" class="caption"></p>
+      <div class="stat-row">
+        <div class="stat"><span class="nl">som tot nu toe: </span><span class="en">sum so far: </span><b id="sum">–</b></div>
+        <div class="stat"><span class="nl">eindgetal: </span><span class="en">end value: </span><b id="lim">–</b></div>
+      </div>
     </div>
   </div>
 
   <div class="subject">
-    <h2><span class="snum">3</span><span class="nl">De vijf stellingen</span><span class="en">The five theorems</span></h2>
-    <p class="nl">Het formele bewijs sluit af met vijf regels. Ze zijn bewust zo gekozen dat ze letterlijk dezelfde uitspraak zijn als Mathlib's eigen definitie van de Riemann-hypothese, niet een eigen variant.</p>
-    <p class="en">The formal proof ends with five lines. They are deliberately the very same statement as Mathlib's own definition of the Riemann hypothesis, not a variant of ours.</p>
+    <h2><span class="snum">3</span><span class="nl">Een getal is ook een punt op een kaart</span><span class="en">A number is also a point on a map</span></h2>
+    <p class="nl">De functie werkt niet alleen voor 2, 3 en 4. Ze werkt voor een hele <b>kaart</b> van getallen: links en rechts is één richting, omhoog en omlaag is een tweede. Elk punt op die kaart is een getal.</p>
+    <p class="en">The function works for more than 2, 3 and 4. It works on a whole <b>map</b> of numbers: left and right is one direction, up and down is a second. Every point on that map is a number.</p>
+    <p class="nl">Een <b>nulpunt</b> is een punt waar de functie 0 geeft. Dat zijn de bijzondere punten uit de claim.</p>
+    <p class="en">A <b>zero</b> is a point where the function gives 0. Those are the special points in the claim.</p>
 
-    <table class="nice">
-      <tr><th>#</th><th><span class="nl">Lean-naam</span><span class="en">Lean name</span></th><th><span class="nl">In gewone taal</span><span class="en">In plain words</span></th></tr>
-      <tr><td>1</td><td><code>riemannHypothesis</code></td>
-        <td><span class="nl">Elk nulpunt $s$ van ζ, behalve $-2,-4,-6,\dots$ en $s=1$, heeft $\operatorname{Re}s=\tfrac12$.</span>
-            <span class="en">Every zero $s$ of ζ, other than $-2,-4,-6,\dots$ and $s=1$, has $\operatorname{Re}s=\tfrac12$.</span></td></tr>
-      <tr><td>2</td><td><code>riemannZeta_eq_zero_re</code></td>
-        <td><span class="nl">Hetzelfde als 1 in de eigen formulering van het project (twee namen voor één uitspraak).</span>
-            <span class="en">The same as 1 in the project's own phrasing (two names for one statement).</span></td></tr>
-      <tr><td>3</td><td><code>LFunction_ne_zero_of_half_lt_re</code></td>
-        <td><span class="nl">Geen enkele Dirichlet-L-functie heeft een nulpunt met $\operatorname{Re}s>\tfrac12$ (behalve de pool $s=1$ bij het triviale karakter).</span>
-            <span class="en">No Dirichlet L-function has a zero with $\operatorname{Re}s>\tfrac12$ (apart from the pole $s=1$ for the principal character).</span></td></tr>
-      <tr><td>4</td><td><code>LFunction_eq_zero_re</code></td>
-        <td><span class="nl">Elk nulpunt van een Dirichlet-L-functie in de strook $0<\operatorname{Re}s<1$ heeft $\operatorname{Re}s=\tfrac12$.</span>
-            <span class="en">Every zero of a Dirichlet L-function in the strip $0<\operatorname{Re}s<1$ has $\operatorname{Re}s=\tfrac12$.</span></td></tr>
-      <tr><td>5</td><td><code>LFunction_eq_zero_re_of_isPrimitive</code></td>
-        <td><span class="nl">Hetzelfde als 4, alleen voor primitieve karakters. In de bron staat dat primitiviteit hier niet gebruikt wordt: dit is een gevolg van 4.</span>
-            <span class="en">The same as 4, for primitive characters only. The source notes that primitivity is not used: this follows from 4.</span></td></tr>
-    </table>
-
-    <div class="callout">
-      <div class="title"><span class="nl">Wat is een Dirichlet-L-functie?</span><span class="en">What is a Dirichlet L-function?</span></div>
-      <p class="nl">Een veralgemening van ζ: $L(s,\chi)=\sum_{n\ge1}\chi(n)\,n^{-s}$, waarbij $\chi$ een "karakter" is: een regelmatig patroon van waarden bij herhaling na $N$ stappen. Met $N=1$ en het triviale patroon krijg je precies ζ terug. Dat feit is de sleutel voor de volgende sectie.</p>
-      <p class="en">A generalisation of ζ: $L(s,\chi)=\sum_{n\ge1}\chi(n)\,n^{-s}$, where $\chi$ is a "character": a regular pattern of values repeating after $N$ steps. With $N=1$ and the trivial pattern you get exactly ζ back. That fact is the key to the next section.</p>
+    <div class="figure">
+      <svg viewBox="0 0 560 400" role="img" aria-label="map of numbers with the line">
+        <rect x="170" y="10" width="100" height="380" fill="#8882"/>
+        <line x1="10" y1="200" x2="550" y2="200" stroke="currentColor" stroke-opacity=".4"/>
+        <line x1="220" y1="10" x2="220" y2="390" stroke="#d33" stroke-width="3"/>
+        <text x="226" y="22" font-size="13" fill="#d33"><tspan>de lijn / the line</tspan></text>
+        <g fill="#d33">
+          <circle cx="220" cy="115" r="5"/><circle cx="220" cy="74" r="5"/><circle cx="220" cy="50" r="5"/><circle cx="220" cy="18" r="0"/>
+          <circle cx="220" cy="285" r="5"/><circle cx="220" cy="326" r="5"/><circle cx="220" cy="350" r="5"/>
+        </g>
+        <g fill="currentColor" fill-opacity=".6">
+          <circle cx="190" cy="200" r="3"/><circle cx="160" cy="200" r="3"/><circle cx="130" cy="200" r="3"/><circle cx="100" cy="200" r="3"/>
+        </g>
+        <text x="20" y="190" font-size="12" fill="currentColor">-2, -4, -6 …</text>
+        <text x="285" y="115" font-size="12" fill="currentColor">14,1</text>
+        <text x="285" y="74" font-size="12" fill="currentColor">21,0</text>
+        <text x="285" y="50" font-size="12" fill="currentColor">25,0</text>
+      </svg>
+      <p class="caption nl">Elke rode stip is een nulpunt dat men heeft uitgerekend. Ze liggen allemaal precies op de rode lijn. De grijze stippen links zijn nulpunten van een saaier soort die al lang begrepen zijn.</p>
+      <p class="caption en">Each red dot is a zero that people have computed. They all sit exactly on the red line. The grey dots on the left are a duller kind of zero that has long been understood.</p>
     </div>
+    <p class="nl"><b>Het vermoeden:</b> niet alleen de miljarden die we hebben uitgerekend, maar <i>alle</i> rode stippen liggen op die lijn. Niemand heeft er ooit één ernaast gevonden, maar uitrekenen bewijst niet dat het altijd zo blijft.</p>
+    <p class="en"><b>The conjecture:</b> not just the billions we have computed, but <i>all</i> the red dots lie on that line. Nobody has ever found one off the line, but computing is not proof that it always stays that way.</p>
   </div>
 
   <div class="subject">
-    <h2><span class="snum">4</span><span class="nl">Het spiegeltrucje: één stelling doet het meeste werk</span><span class="en">The mirror trick: one theorem does most of the work</span></h2>
-    <p class="nl">In de Lean-tekst staat een korte reductie. Neem aan dat <b>stelling 3</b> waar is. Dan volgen alle andere uit korte argumenten.
-      Voor ζ: een nulpunt $s$ met $\operatorname{Re}s>\tfrac12$ is uitgesloten door stelling 3 (met $N=1$, want $L(s,1)=\zeta(s)$). Maar ζ heeft een spiegelsymmetrie, de <i>functionaalvergelijking</i>: nulpunten komen in paren $s\leftrightarrow 1-s$ (op de triviale nulpunten na). Zit een nulpunt links van $\tfrac12$, dan zit zijn spiegelbeeld rechts ervan, en dat is uitgesloten. Dus blijft alleen $\operatorname{Re}s=\tfrac12$ over.</p>
-    <p class="en">The Lean text contains a short reduction. Assume <b>theorem 3</b> is true. Then all the others follow from short arguments.
-      For ζ: a zero $s$ with $\operatorname{Re}s>\tfrac12$ is ruled out by theorem 3 (with $N=1$, since $L(s,1)=\zeta(s)$). But ζ has a mirror symmetry, the <i>functional equation</i>: zeros come in pairs $s\leftrightarrow 1-s$ (apart from the trivial zeros). If a zero lies left of $\tfrac12$ then its mirror image lies to the right, and that is ruled out. So only $\operatorname{Re}s=\tfrac12$ remains.</p>
-
-    <div class="quote">
-      <p class="nl">In Lean staat dit bijna letterlijk: <code>obtain _ := h 1 1 s, h 1 1 (1 - s), …</code> met <code>h</code> = stelling 3: pas stelling 3 toe op $s$ én op $1-s$.</p>
-      <p class="en">In Lean this appears almost literally: <code>obtain _ := h 1 1 s, h 1 1 (1 - s), …</code> with <code>h</code> = theorem 3: apply theorem 3 to $s$ <i>and</i> to $1-s$.</p>
-    </div>
-    <p class="nl">De bron wijst op randgevallen: $s=0$ en de punten waar de gammafactor nul wordt (de triviale nulpunten) worden apart afgehandeld, zodat de uitspraak niet te veel zegt. Deze les gaat daar niet verder op in.</p>
-    <p class="en">The source flags edge cases: $s=0$ and the points where the gamma factor vanishes (the trivial zeros) are handled separately so the statement does not claim too much. This lesson does not go deeper into them.</p>
-
-    <p class="nl"><b>Dus:</b> het hele zware werk van het project zit in <i>stelling 3</i>. Alle volgende blokken van de cursus gaan over hoe die ene stelling bewezen wordt.</p>
-    <p class="en"><b>So:</b> all the heavy work of the project sits in <i>theorem 3</i>. All following blocks of the course are about how that one theorem is proved.</p>
+    <h2><span class="snum">4</span><span class="nl">Wat is er nu nieuw?</span><span class="en">So what is new?</span></h2>
+    <p class="nl">In november 2026 meldde Levent Alpöge een bewijs, geschreven met een AI (Claude). Het staat niet als een gewone wiskundetekst, maar als een bestand in <b>Lean</b>: een programma dat elke stap van een bewijs nakijkt, zonder te vermoeien en zonder stappen over te slaan. Lean zegt: ja, dit klopt.</p>
+    <p class="en">In November 2026 Levent Alpöge announced a proof, written with an AI (Claude). It is not an ordinary maths paper but a file in <b>Lean</b>: a program that checks every step of a proof, never gets tired, and never skips a step. Lean says: yes, this holds.</p>
+    <p class="nl">Het probleem: het bestand is enorm, en <b>niemand begrijpt nog waarom het waar is</b>. Een computer die zegt "het klopt" is iets anders dan een mens die ziet <i>waarom</i>. Deze cursus probeert dat gat te dichten.</p>
+    <p class="en">The problem: the file is huge, and <b>nobody yet understands why it is true</b>. A computer saying "it checks out" is different from a person seeing <i>why</i>. This course tries to close that gap.</p>
   </div>
 
   <div class="subject">
-    <h2><span class="snum">5</span><span class="nl">Wat is gecontroleerd, en wat niet?</span><span class="en">What is checked, and what is not?</span></h2>
-    <table class="nice">
-      <tr><th><span class="nl">Uitspraak</span><span class="en">Claim</span></th><th><span class="nl">Soort bewijs</span><span class="en">Kind of evidence</span></th></tr>
-      <tr><td><span class="nl">Lean accepteert de vijf stellingen</span><span class="en">Lean accepts the five theorems</span></td><td><span class="nl">door de auteurs gemeld; door meerdere onafhankelijke checkers herhaald</span><span class="en">reported by the authors; repeated by several independent checkers</span></td></tr>
-      <tr><td><span class="nl">De formele tekst is dezelfde uitspraak als Mathlib's definitie</span><span class="en">The formal text is the same statement as Mathlib's definition</span></td><td><span class="nl">door programma's en een tweede lezer vergeleken</span><span class="en">compared by programs and a second reader</span></td></tr>
-      <tr><td><span class="nl">De uitleg in deze les</span><span class="en">The explanation in this lesson</span></td><td><span class="nl"><b>niet door een mens gelezen</b></span><span class="en"><b>not read by a human</b></span></td></tr>
-      <tr><td><span class="nl">Het wiskundige argument zelf</span><span class="en">The mathematical argument itself</span></td><td><span class="nl"><b>niet beoordeeld door wiskundigen</b></span><span class="en"><b>not refereed by mathematicians</b></span></td></tr>
-    </table>
-    <p class="nl">Bronnen: de vijf stellingen staan in <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean">Statements.lean</a> en <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L194-L204">Main.lean (regels 194 t/m 204)</a>, vast op commit <code>72fead1</code>. Grondstof: <a href="https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs">riemann-rev, eenheden 153 en 155</a> (licentie 0BSD).</p>
-    <p class="en">Sources: the five theorems are in <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean">Statements.lean</a> and <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L194-L204">Main.lean (lines 194 to 204)</a>, pinned at commit <code>72fead1</code>. Raw material: <a href="https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs">riemann-rev, units 153 and 155</a> (licence 0BSD).</p>
+    <h2><span class="snum">5</span><span class="nl">Vijf stellingen? Maak je geen zorgen</span><span class="en">Five theorems? Don't worry</span></h2>
+    <p class="nl">In het bewijs zie je vijf stellingen op een rij. Het zijn vijf versies van dezelfde claim: één voor de functie zèta, de andere voor een hele familie verwante functies. Je hoeft ze nu niet te onthouden. Voor de rest van de cursus is één ding genoeg: <b>de claim dat al die punten op de lijn liggen</b>.</p>
+    <p class="en">In the proof you see five theorems in a row. They are five versions of the same claim: one for the zeta function, the others for a whole family of related functions. You do not need to remember them now. For the rest of the course one thing is enough: <b>the claim that all those points lie on the line</b>.</p>
+    <details class="faq-item"><summary><span class="nl">Voor de nieuwsgierige: waar staan ze?</span><span class="en">For the curious: where are they?</span></summary>
+      <p class="nl">De vijf regels staan in <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean">Main.lean</a> en de definities in <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean">Statements.lean</a> (vast op een versie, commit 72fead1). Bron voor deze les: <a href="https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs">riemann-rev, eenheden 153 en 155</a>.</p>
+      <p class="en">The five lines are in <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean">Main.lean</a> and the definitions in <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean">Statements.lean</a> (pinned to one version, commit 72fead1). Source for this lesson: <a href="https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs">riemann-rev, units 153 and 155</a>.</p></details>
   </div>
 
   <div class="subject">
     <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
     <div class="quiz">
       <div class="q" data-answer="b">
-        <p class="qq"><span class="nl">Waar zeggen de niet-triviale nulpunten van ζ volgens de hypothese te liggen?</span><span class="en">According to the hypothesis, where do the non-trivial zeros of ζ lie?</span></p>
-        <label><input type="radio" name="q1" value="a"> <span class="nl">op de reële as</span><span class="en">on the real axis</span></label>
-        <label><input type="radio" name="q1" value="b"> <span class="nl">op de lijn Re s = ½</span><span class="en">on the line Re s = ½</span></label>
-        <label><input type="radio" name="q1" value="c"> <span class="nl">op de lijn Re s = 1</span><span class="en">on the line Re s = 1</span></label>
-      </div>
-      <div class="q" data-answer="c">
-        <p class="qq"><span class="nl">Welke stelling van de vijf draagt het zware werk?</span><span class="en">Which of the five theorems carries the heavy work?</span></p>
-        <label><input type="radio" name="q2" value="a"> <span class="nl">stelling 1, over ζ</span><span class="en">theorem 1, about ζ</span></label>
-        <label><input type="radio" name="q2" value="b"> <span class="nl">stelling 5, over primitieve karakters</span><span class="en">theorem 5, about primitive characters</span></label>
-        <label><input type="radio" name="q2" value="c"> <span class="nl">stelling 3, geen nulpunt rechts van ½</span><span class="en">theorem 3, no zero right of ½</span></label>
+        <p class="qq"><span class="nl">Wat is een nulpunt?</span><span class="en">What is a zero?</span></p>
+        <label><input type="radio" name="q1" value="a"> <span class="nl">een punt waar de functie 1 geeft</span><span class="en">a point where the function gives 1</span></label>
+        <label><input type="radio" name="q1" value="b"> <span class="nl">een punt waar de functie 0 geeft</span><span class="en">a point where the function gives 0</span></label>
+        <label><input type="radio" name="q1" value="c"> <span class="nl">het midden van de kaart</span><span class="en">the centre of the map</span></label>
       </div>
       <div class="q" data-answer="a">
-        <p class="qq"><span class="nl">Waarom volgt "geen nulpunt links van ½" uit "geen nulpunt rechts van ½"?</span><span class="en">Why does "no zero left of ½" follow from "no zero right of ½"?</span></p>
-        <label><input type="radio" name="q3" value="a"> <span class="nl">de functionaalvergelijking spiegelt s naar 1 − s</span><span class="en">the functional equation mirrors s to 1 − s</span></label>
-        <label><input type="radio" name="q3" value="b"> <span class="nl">omdat Lean het controleert</span><span class="en">because Lean checks it</span></label>
-        <label><input type="radio" name="q3" value="c"> <span class="nl">omdat ζ(s) altijd reëel is</span><span class="en">because ζ(s) is always real</span></label>
+        <p class="qq"><span class="nl">Wat zegt het vermoeden?</span><span class="en">What does the conjecture say?</span></p>
+        <label><input type="radio" name="q2" value="a"> <span class="nl">alle bijzondere nulpunten liggen op één rechte lijn</span><span class="en">all the special zeros lie on one straight line</span></label>
+        <label><input type="radio" name="q2" value="b"> <span class="nl">er zijn geen nulpunten</span><span class="en">there are no zeros</span></label>
+        <label><input type="radio" name="q2" value="c"> <span class="nl">er zijn precies tien nulpunten</span><span class="en">there are exactly ten zeros</span></label>
       </div>
-      <div class="q" data-answer="b">
-        <p class="qq"><span class="nl">Is hiermee bewezen dat de Riemann-hypothese waar is?</span><span class="en">Does this show the Riemann hypothesis is proved?</span></p>
-        <label><input type="radio" name="q4" value="a"> <span class="nl">ja, Lean heeft het gecontroleerd</span><span class="en">yes, Lean has checked it</span></label>
-        <label><input type="radio" name="q4" value="b"> <span class="nl">nee: de auteurs melden een geaccepteerd formeel bewijs; geen wiskundige heeft het argument beoordeeld</span><span class="en">no: the authors report an accepted formal proof; no mathematician has refereed the argument</span></label>
+      <div class="q" data-answer="c">
+        <p class="qq"><span class="nl">Waarom is "Lean zegt dat het klopt" nog niet genoeg?</span><span class="en">Why is "Lean says it checks out" not enough yet?</span></p>
+        <label><input type="radio" name="q3" value="a"> <span class="nl">Lean is onbetrouwbaar</span><span class="en">Lean is unreliable</span></label>
+        <label><input type="radio" name="q3" value="b"> <span class="nl">het bestand is te klein</span><span class="en">the file is too small</span></label>
+        <label><input type="radio" name="q3" value="c"> <span class="nl">niemand begrijpt nog waarom het waar is, en geen wiskundige heeft het gelezen</span><span class="en">nobody yet understands why it is true, and no mathematician has read it</span></label>
       </div>
       <button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button>
       <div class="quiz-result"></div>
     </div>
   </div>
 
-  <div class="subject">
-    <h2><span class="snum">?</span><span class="nl">Veelgestelde vragen</span><span class="en">FAQ</span></h2>
-    <details class="faq-item"><summary><span class="nl">Waarom vijf stellingen en niet één?</span><span class="en">Why five theorems and not one?</span></summary>
-      <p class="nl">Het project meldt dat alle vijf zijn vergeleken met een onafhankelijk geschreven Mathlib-uitdaging. Eén ervan is de Riemann-hypothese zelf; de andere vier zijn de gegeneraliseerde variant voor Dirichlet-L-functies en twee vormen daarvan.</p>
-      <p class="en">The project reports that all five were compared with an independently written Mathlib challenge. One is the Riemann hypothesis itself; the other four are the generalised version for Dirichlet L-functions in several forms.</p></details>
-    <details class="faq-item"><summary><span class="nl">Waarom noemt Lean een waarde voor ζ(1) terwijl daar een pool zit?</span><span class="en">Why does Lean give a value for ζ(1) though there is a pole?</span></summary>
-      <p class="nl">In Lean zijn functies overal gedefinieerd; in een pool kiest Mathlib een afspraakwaarde. Daarom sluiten de stellingen $s=1$ expliciet uit. Je mag de waarde bij $s=1$ dus niet lezen als wiskundige uitspraak.</p>
-      <p class="en">In Lean functions are defined everywhere; at a pole Mathlib picks a convention value. That is why the theorems exclude $s=1$ explicitly. Do not read the value at $s=1$ as a mathematical claim.</p></details>
-  </div>
-
   <div class="lesson-nav">
     <a href="index.html">← <span class="nl">Index</span><span class="en">Index</span></a>
-    <span class="nl" style="opacity:.6">Les 1.2 (volgt): de eenzijdige grens voor priemgetallen</span>
-    <span class="en" style="opacity:.6">Lesson 1.2 (next): the one-sided bound for primes</span>
+    <span class="nl" style="opacity:.6">Les 1.2 (volgt): hoe één stelling de rest oplevert</span>
+    <span class="en" style="opacity:.6">Lesson 1.2 (next): how one theorem gives the rest</span>
   </div>
 </div>
 
 <script>
-function plane() {
-  var s = parseFloat(document.getElementById('sigma').value);
-  document.getElementById('sv').textContent = s.toFixed(2);
-  var x = 280 + (s - 0.5) * 280;
-  var c = document.getElementById('cursor'); c.setAttribute('x1', x); c.setAttribute('x2', x);
-  var nl, en;
-  if (Math.abs(s - 0.5) < 0.03) { nl = 'Op de lijn Re s = ½: hier moeten volgens de hypothese alle niet-triviale nulpunten liggen.'; en = 'On the line Re s = ½: according to the hypothesis, all non-trivial zeros lie here.'; }
-  else if (s > 0.5 && s < 1) { nl = 'In de strook, rechts van ½: stelling 3 zegt dat hier geen nulpunten zijn.'; en = 'In the strip, right of ½: theorem 3 says there are no zeros here.'; }
-  else if (s < 0.5 && s > 0) { nl = 'In de strook, links van ½: de spiegel s ↔ 1 − s brengt elk nulpunt hier naar de rechterkant, dus ook hier geen nulpunten.'; en = 'In the strip, left of ½: the mirror s ↔ 1 − s sends any zero here to the right side, so none here either.'; }
-  else if (s >= 1) { nl = 'Rechts van de strook (Re s ≥ 1): hier is al lang bekend dat ζ geen nulpunten heeft.'; en = 'Right of the strip (Re s ≥ 1): ζ is long known to have no zeros here.'; }
-  else { nl = 'Links van de strook (Re s ≤ 0): hier liggen alleen de triviale nulpunten −2, −4, −6, …'; en = 'Left of the strip (Re s ≤ 0): only the trivial zeros −2, −4, −6, … lie here.'; }
-  document.getElementById('where').innerHTML = '<span class="nl">' + nl + '</span><span class="en">' + en + '</span>';
+var LIM = {2: 1.6449, 3: 1.2021, 4: 1.0823};
+function calc() {
+  var p = parseInt(document.getElementById('p').value, 10);
+  var n = parseInt(document.getElementById('n').value, 10);
+  var s = 0;
+  for (var i = 1; i <= n; i++) s += 1 / Math.pow(i, p);
+  document.getElementById('nv').textContent = n;
+  document.getElementById('sum').textContent = s.toFixed(4);
+  document.getElementById('lim').textContent = LIM[p].toFixed(4);
 }
-document.addEventListener('DOMContentLoaded', plane);
+document.addEventListener('DOMContentLoaded', calc);
 </script>
 </body>
 </html>
