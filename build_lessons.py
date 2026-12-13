@@ -1,0 +1,295 @@
+# -*- coding: utf-8 -*-
+"""Generates lessons 1.2 to 1.5 (bilingual NL/EN) and the index. Lesson 1.1 is hand-written (l1-1.html).
+Source material: riemann-rev write-up, units 151, 153, 154, 155 and the overview (pinned grh-lean commit 72fead1)."""
+import io, os
+
+PIN = "72fead102f663d5c7a407964a13dc0cf9d977207"
+GH = "https://github.com/lsernau/grh-lean/blob/" + PIN + "/grh-compact/src/"
+RR = "https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs"
+
+
+def N(nl, en):
+    return '<span class="nl">%s</span><span class="en">%s</span>' % (nl, en)
+
+
+def P(nl, en, cls=""):
+    c = (" " + cls) if cls else ""
+    return '<p class="nl%s">%s</p>\n    <p class="en%s">%s</p>' % (c, nl, c, en)
+
+
+def subject(num, nl, en, body):
+    return ('  <div class="subject">\n    <h2><span class="snum">%s</span>%s</h2>\n    %s\n  </div>\n'
+            % (num, N(nl, en), body))
+
+
+def quiz(qs):
+    out = ['<div class="quiz">']
+    for i, (qnl, qen, ans, opts) in enumerate(qs, 1):
+        out.append('<div class="q" data-answer="%s"><p class="qq">%s</p>' % (ans, N(qnl, qen)))
+        for letter, (onl, oen) in zip("abc", opts):
+            out.append('<label><input type="radio" name="q%d" value="%s"> %s</label>' % (i, letter, N(onl, oen)))
+        out.append('</div>')
+    out.append('<button onclick="checkQuiz(this)">%s</button><div class="quiz-result"></div></div>' % N("Controleer", "Check"))
+    return "\n".join(out)
+
+
+STATUS = ('<div class="callout warn"><div class="title">%s</div>%s</div>' % (
+    N("Eerlijk vooraf", "Honest up front"),
+    P("Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev. Geen wiskundige heeft het argument gelezen.",
+      "Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs. No mathematician has read the argument.")))
+
+
+def page(num, prev_href, next_href, title, lead, body, script=""):
+    nl_t, en_t = title
+    nl_l, en_l = lead
+    nxt = ('<a href="%s">%s →</a>' % (next_href, N("Volgende les", "Next lesson"))) if next_href else '<span style="opacity:.6">%s</span>' % N("Einde van blok 1", "End of block 1")
+    return u"""<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les {num} · {nl_t}</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html">{cursus}</a> › <b>{num}</b></div>
+    <h1 class="nl">{nl_t}</h1><h1 class="en">{en_t}</h1>
+    <p class="lead nl">{nl_l}</p><p class="lead en">{en_l}</p>
+  </div>
+  {status}
+{body}
+  <div class="lesson-nav"><a href="{prev}">← {vorige}</a> {nxt}</div>
+</div>
+<script>
+{script}
+</script>
+</body>
+</html>
+""".format(num=num, nl_t=nl_t, en_t=en_t, nl_l=nl_l, en_l=en_l, status=STATUS, body=body, script=script,
+           prev=prev_href, nxt=nxt, cursus=N("Cursus", "Course"), vorige=N("Vorige les", "Previous lesson"))
+
+
+lessons = {}
+
+# ---------------------------------------------------------------- 1.2
+b = ""
+b += subject(1, "Waar het zware werk zit", "Where the heavy work sits",
+  P("In les 1.1 stonden er vijf stellingen. Eén daarvan, <b>stelling 3</b>, zegt: <i>rechts van de lijn zit geen enkel nulpunt.</i> De andere vier volgen daar vrij snel uit. In deze les zie je hoe.",
+    "In lesson 1.1 there were five theorems. One of them, <b>theorem 3</b>, says: <i>there is no zero to the right of the line.</i> The other four follow from it fairly quickly. In this lesson you see how."))
+b += subject(2, "De spiegel", "The mirror",
+  P("De functie heeft een bijzondere eigenschap: de kaart is <b>gespiegeld</b> rond de lijn. Een punt links van de lijn en zijn spiegelbeeld rechts ervan horen bij elkaar: is er een nulpunt aan de ene kant, dan ook aan de andere. (Dit heet de functionaalvergelijking; de saaie nulpunten −2, −4, −6 … vallen hier buiten.)",
+    "The function has a special property: the map is <b>mirrored</b> around the line. A point left of the line and its mirror image on the right belong together: if there is a zero on one side, there is one on the other. (This is called the functional equation; the dull zeros −2, −4, −6 … fall outside it.)")
+  + P("Probeer het: kies een plek in de strook en kijk waar het spiegelbeeld ligt.", "Try it: pick a spot in the strip and see where its mirror image lies.")
+  + '''<div class="figure"><svg viewBox="0 0 560 180" role="img" aria-label="mirror">
+      <rect x="80" y="10" width="400" height="160" fill="#8882"/>
+      <line x1="280" y1="10" x2="280" y2="170" stroke="#d33" stroke-width="3"/>
+      <text x="286" y="24" font-size="12" fill="#d33">½</text>
+      <circle id="pt" cx="200" cy="90" r="8" fill="#36c"/><circle id="mp" cx="360" cy="90" r="8" fill="none" stroke="#36c" stroke-width="3"/>
+      <text x="84" y="164" font-size="11" fill="currentColor">0</text><text x="468" y="164" font-size="11" fill="currentColor">1</text></svg>
+    <div class="controls"><label>%s <input id="re" type="range" min="0.05" max="0.95" step="0.01" value="0.30" oninput="mirror()"> <b id="rv">0.30</b></label></div>
+    <p id="mt" class="caption"></p></div>''' % N("Plaats van het punt:", "Position of the point:"))
+b += subject(3, "Het trucje", "The trick",
+  P("Neem aan dat stelling 3 waar is (geen nulpunt rechts). Stel dat er toch een nulpunt <i>links</i> van de lijn zat. Dan zit zijn spiegelbeeld <i>rechts</i>. Maar daar mag niets zitten. Dat kan dus niet, en er blijft alleen de lijn zelf over.",
+    "Assume theorem 3 is true (no zero on the right). Suppose there were a zero <i>left</i> of the line. Then its mirror image sits <i>right</i> of it. But nothing may sit there. So that cannot happen, and only the line itself remains.")
+  + P("In de Lean-tekst staat dit bijna letterlijk: het bewijs past stelling 3 toe op het punt <i>s</i> én op het spiegelpunt <i>1 − s</i>. Hetzelfde gebeurt voor de hele familie verwante functies; daar is het spiegelbeeld een nauwe verwant uit dezelfde familie.",
+      "In the Lean text this appears almost literally: the proof applies theorem 3 to the point <i>s</i> <i>and</i> to the mirror point <i>1 − s</i>. The same happens for the whole family of related functions; there the mirror image is a close relative from the same family.")
+  + P("De bron behandelt de randgevallen apart (het punt 0 en de saaie nulpunten), zodat de uitspraak niet te veel zegt. Daar gaan we hier niet op in.",
+      "The source treats edge cases separately (the point 0 and the dull zeros) so that the statement does not claim too much. We skip those here."))
+b += subject(4, "Wat dit betekent", "What this means",
+  P("Alle vijf stellingen komen uit <b>één</b> zware stelling plus een korte spiegelredenering. In de bron zijn dat <code>New.grh</code> (stelling 3) en de twee korte gevolgen <code>New.zeros_on_line</code> en <code>New.zeta_zeros_on_line</code>. Alles wat nog komt in de cursus gaat over het bewijs van die ene stelling.",
+    "All five theorems come from <b>one</b> heavy theorem plus a short mirror argument. In the source these are <code>New.grh</code> (theorem 3) and the two short consequences <code>New.zeros_on_line</code> and <code>New.zeta_zeros_on_line</code>. Everything still to come in the course is about proving that one theorem.")
+  + '<p><a href="%sNew/Main.lean#L174-L204">Main.lean, 174-204</a> · <a href="%s">riemann-rev, units 154/155</a></p>' % (GH, RR))
+b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
+    ("Waarom is er rechts van de lijn niets, links ook niets?", "Why is there nothing left of the line if there is nothing right of it?", "b",
+     [("omdat Lean het zegt", "because Lean says so"), ("omdat een nulpunt links een spiegelbeeld rechts heeft", "because a zero on the left has a mirror image on the right"), ("omdat links geen getallen bestaan", "because no numbers exist on the left")]),
+    ("Hoeveel zware stellingen blijven er over na de spiegelredenering?", "How many heavy theorems remain after the mirror argument?", "a",
+     [("één", "one"), ("vijf", "five"), ("geen", "none")]),
+    ("Wat blijft er over als beide zijden zijn uitgesloten?", "What remains once both sides are excluded?", "c",
+     [("niets", "nothing"), ("de hele strook", "the whole strip"), ("de lijn zelf", "the line itself")])]))
+js = """function mirror(){var r=parseFloat(document.getElementById('re').value);document.getElementById('rv').textContent=r.toFixed(2);
+var x=80+r*400,m=80+(1-r)*400;document.getElementById('pt').setAttribute('cx',x);document.getElementById('mp').setAttribute('cx',m);
+var nl,en;if(Math.abs(r-0.5)<0.015){nl='Op de lijn: hier mogen nulpunten zitten.';en='On the line: zeros are allowed here.';}
+else if(r>0.5){nl='Rechts van de lijn: stelling 3 verbiedt hier een nulpunt.';en='Right of the line: theorem 3 forbids a zero here.';}
+else{nl='Links van de lijn: het spiegelbeeld ligt rechts, waar niets mag zitten. Dus ook hier niet.';en='Left of the line: the mirror image lies on the right, where nothing may sit. So not here either.';}
+document.getElementById('mt').innerHTML='<span class="nl">'+nl+'</span><span class="en">'+en+'</span>';}
+document.addEventListener('DOMContentLoaded',mirror);"""
+lessons["l1-2"] = page("1.2", "l1-1.html", "l1-3.html",
+    ("Eén stelling doet het zware werk", "One theorem does the heavy work"),
+    ("Een spiegel verbergt de helft van het werk.", "A mirror hides half the work."), b, js)
+
+# ---------------------------------------------------------------- 1.3
+b = ""
+b += subject(1, "Waarom priemgetallen?", "Why primes?",
+  P("Priemgetallen (2, 3, 5, 7, 11 …) zijn de bouwstenen van alle gehele getallen. De som uit les 1.1 is stiekem een boekhouding van priemgetallen. Daarom zegt iets over de priemgetallen ook iets over de nulpunten.",
+    "Primes (2, 3, 5, 7, 11 …) are the building blocks of all whole numbers. The sum from lesson 1.1 is secretly a bookkeeping of primes. That is why something about primes also says something about zeros.")
+  + P("Probeer: hoeveel priemgetallen zijn er tot een grens? Ze liggen onregelmatig, maar een nette vuistregel (ongeveer x gedeeld door ln x) zit er al dicht bij.",
+      "Try: how many primes are there up to a limit? They are irregular, but a neat rule of thumb (about x divided by ln x) comes close.")
+  + '''<div class="figure"><div class="controls"><label>%s <input id="x" type="range" min="10" max="5000" step="10" value="100" oninput="primes()"> <b id="xv">100</b></label></div>
+    <div class="stat-row"><div class="stat">%s <b id="cnt">–</b></div><div class="stat">%s <b id="est">–</b></div></div></div>''' % (
+      N("Grens x:", "Limit x:"), N("priemgetallen tot x: ", "primes up to x: "), N("vuistregel: ", "rule of thumb: ")))
+b += subject(2, "Het idee in één beeld", "The idea in one picture",
+  P("Denk aan de nulpunten als verborgen tonen in een geluid. Het geluid is de manier waarop de priemgetallen verdeeld zijn. Als het geluid heel zuiver is (de fout in het priemtelwerk is klein), dan kunnen er geen losse tonen zijn die ver van de lijn zitten. Dit is een <b>vergelijking</b>, geen bewijs.",
+    "Think of the zeros as hidden notes in a sound. The sound is the way the primes are distributed. If the sound is very clean (the error in the prime count is small), no stray notes can be hiding far from the line. This is an <b>analogy</b>, not a proof."))
+b += subject(3, "Wat het bewijs precies telt", "What the proof actually counts",
+  P("Het bewijs telt niet gewoon priemgetallen. Het kiest een speciaal priemgetal <i>d</i> en geeft elke macht van een priemgetal een gewicht: het gewicht is 0 voor priemgetallen van de ene soort (die in het getalstelsel van ℚ(√−d) 'splitsen') en positief voor de andere. Daarna kijkt het naar het verschil tussen wat die som zou moeten zijn en wat ze is: de <b>restfout</b>.",
+    "The proof does not just count primes. It picks a special prime <i>d</i> and gives each power of a prime a weight: weight 0 for primes of one kind (those that 'split' in the number system of ℚ(√−d)) and positive for the others. Then it looks at the difference between what that sum should be and what it is: the <b>remainder</b>.")
+  + P("Belangrijk: alle gewichten zijn niet-negatief. Daardoor hoeft men maar naar <b>één kant</b> van de fout te kijken: een bovengrens is genoeg (dit is een oud lemma van Landau uit 1905).",
+      "Important: all the weights are non-negative. Because of that one only needs to look at <b>one side</b> of the error: an upper bound is enough (this is an old lemma of Landau from 1905)."))
+b += subject(4, "De omzetting: kleine fout geeft geen nulpunt", "The switch: small error means no zero",
+  P("Het kernlemma (<code>entireL_ne_zero_of_primeError_le</code>) zegt, in gewone taal: als de restfout voor grote x hoogstens <i>x</i> tot de macht (β − 1) is, waarbij β iets boven ½ ligt, dan heeft geen enkele van de L-functies een nulpunt rechts van β. Hoe kleiner de toegestane fout, hoe verder naar links de uitgesloten zone reikt.",
+    "The key lemma (<code>entireL_ne_zero_of_primeError_le</code>) says, in plain words: if the remainder for large x is at most <i>x</i> to the power (β − 1), with β a little above ½, then none of the L-functions has a zero to the right of β. The smaller the allowed error, the further left the excluded zone reaches.")
+  + P("Het bewijs laat daarna zien dat de fout klein genoeg is: hoogstens x tot de macht (8ε − ½), met ε zo klein als je wilt. Zo kom je bij elk β boven ½. Dat is stelling 3.",
+      "The proof then shows the error is small enough: at most x to the power (8ε − ½), with ε as small as you like. That gets you to any β above ½. That is theorem 3.")
+  + P("Eén extra detail: het lemma werkt voor een passend gekozen priemgetal <i>d</i>. Het bewijs laat zelf zien dat zo'n <i>d</i> bestaat.",
+      "One extra detail: the lemma works for a suitably chosen prime <i>d</i>. The proof shows by itself that such a <i>d</i> exists.")
+  + '<p><a href="%sNew/Endgame/OneSidedCriterion.lean">OneSidedCriterion.lean</a> · <a href="%sNew/Endgame/PrimeError.lean">PrimeError.lean</a> · <a href="%s">riemann-rev, unit 151</a></p>' % (GH, GH, RR))
+b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
+    ("Waarom is één bovengrens voor de fout genoeg?", "Why is one upper bound on the error enough?", "c",
+     [("omdat de ondergrens altijd 0 is", "because the lower bound is always 0"), ("omdat Lean beide kanten checkt", "because Lean checks both sides"), ("omdat alle gewichten niet-negatief zijn", "because all the weights are non-negative")]),
+    ("Wat volgt uit een kleine restfout?", "What follows from a small remainder?", "a",
+     [("een zone zonder nulpunten rechts van ½", "a zone with no zeros right of ½"), ("dat er geen priemgetallen zijn", "that there are no primes"), ("dat alle nulpunten reëel zijn", "that all zeros are real")]),
+    ("Is het beeld van 'verborgen tonen' een bewijs?", "Is the 'hidden notes' picture a proof?", "b",
+     [("ja", "yes"), ("nee, het is een vergelijking", "no, it is an analogy"), ("alleen voor ζ", "only for ζ")])]))
+js = """function primes(){var x=parseInt(document.getElementById('x').value,10);document.getElementById('xv').textContent=x;
+var s=new Array(x+1).fill(true),c=0;s[0]=s[1]=false;for(var i=2;i<=x;i++){if(s[i]){c++;for(var j=i*i;j<=x;j+=i)s[j]=false;}}
+document.getElementById('cnt').textContent=c;document.getElementById('est').textContent=(x/Math.log(x)).toFixed(0);}
+document.addEventListener('DOMContentLoaded',primes);"""
+lessons["l1-3"] = page("1.3", "l1-2.html", "l1-4.html",
+    ("Van priemgetallen naar nulpunten", "From primes to zeros"),
+    ("Een kleine fout in het priemtelwerk laat geen nulpunt toe.", "A small error in the prime count leaves no room for a zero."), b, js)
+
+# ---------------------------------------------------------------- 1.4
+b = ""
+b += subject(1, "Het probleem dat nog overblijft", "The problem that remains",
+  P("Uit les 1.3: we moeten laten zien dat de restfout van de priemsom klein is. Hoe bewijs je dat? Dit bewijs doet het met een <b>sandwich</b>: één getal wordt tussen een plafond en een vloer geklemd. Dan kan het plafond niet lager zijn dan de vloer, en dat dwingt de fout klein te zijn.",
+    "From lesson 1.3: we must show that the remainder of the prime sum is small. How do you prove that? This proof does it with a <b>sandwich</b>: one number is squeezed between a ceiling and a floor. The ceiling cannot be lower than the floor, and that forces the error to be small."))
+b += subject(2, "Plafond en vloer", "Ceiling and floor",
+  P("Het getal dat wordt geklemd is een <b>volume</b> (een inhoud) van een blok dat uit speciale objecten ('vormen') is opgebouwd. De objecten zelf zijn zeer abstract; je hoeft ze nu niet te kennen. Wat telt is de rol van drie stellingen:",
+    "The number being squeezed is a <b>volume</b> of a block built from special objects ('forms'). The objects themselves are very abstract; you do not need them yet. What matters is the role of three theorems:")
+  + '''<table class="nice"><tr><th>%s</th><th>%s</th></tr>
+      <tr><td><b>A</b> · %s</td><td>%s</td></tr>
+      <tr><td><b>B</b> · %s</td><td>%s</td></tr>
+      <tr><td><b>C</b> · %s</td><td>%s</td></tr></table>''' % (
+      N("Stelling", "Theorem"), N("Wat ze zegt, in gewone taal", "What it says, in plain words"),
+      N("korte vormen", "short forms"), N("Je kunt vormen vinden die allemaal klein zijn. Dat geeft een <b>plafond</b> voor het volume.", "You can find forms that are all small. That gives a <b>ceiling</b> for the volume."),
+      N("genoeg vormen", "enough forms"), N("Er zijn er genoeg om het blok echt te vullen, zodat het plafond meetelt.", "There are enough of them to really fill the block, so the ceiling counts."),
+      N("gehele vormen zijn lang", "integral forms are long"), N("Vormen die aan een gehelen-eis voldoen kunnen niet klein zijn. Dat geeft een <b>vloer</b>.", "Forms that satisfy an integrality requirement cannot be small. That gives a <b>floor</b>.")))
+b += subject(3, "Waarom het werkt: het grote getal valt weg", "Why it works: the big number cancels",
+  P("Het blok heeft een grote hoofdgrootte. Die komt <b>zowel in het plafond als in de vloer</b> voor, en verdwijnt dus als je ze naast elkaar legt. Wat overblijft is een kleine ongelijkheid, <b>(⋆)</b>: de restfout (maal het aantal stappen) is hoogstens een kleine marge.",
+    "The block has a large main size. It appears <b>in both the ceiling and the floor</b>, so it disappears when you set them side by side. What remains is a small inequality, <b>(⋆)</b>: the remainder (times the number of steps) is at most a small margin.")
+  + P("Verschuif de hoofdgrootte hieronder: plafond en vloer bewegen samen, en het gat ertussen blijft even groot. De getallen zijn <b>alleen ter illustratie</b>, niet uit het bewijs.",
+      "Move the main size below: ceiling and floor move together, and the gap between them stays the same. The numbers are <b>illustration only</b>, not from the proof.")
+  + '''<div class="figure"><svg viewBox="0 0 560 220"><rect x="60" y="10" width="440" height="200" fill="none" stroke="currentColor" stroke-opacity=".3"/>
+      <rect id="gap" x="60" y="80" width="440" height="40" fill="#36c3"/>
+      <line id="ceil" x1="60" y1="80" x2="500" y2="80" stroke="#d33" stroke-width="3"/><line id="flr" x1="60" y1="120" x2="500" y2="120" stroke="#3a3" stroke-width="3"/>
+      <text id="tc" x="66" y="72" font-size="12" fill="#d33"></text><text id="tf" x="66" y="138" font-size="12" fill="#3a3"></text></svg>
+    <div class="controls"><label>%s <input id="H" type="range" min="0" max="100" value="50" oninput="sand()"> <b id="hv">50</b></label></div>
+    <p class="caption">%s</p></div>''' % (N("Hoofdgrootte:", "Main size:"),
+        N("De blauwe strook is het gat; de ongelijkheid (⋆) zegt dat dit gat niet negatief kan zijn.", "The blue band is the gap; inequality (⋆) says this gap cannot be negative.")))
+b += subject(4, "Wat we hier nog niet uitleggen", "What we do not explain yet",
+  P("Wát de vormen precies zijn, en waarom de stellingen A, B en C waar zijn, vraagt veel meer wiskunde (theta-liften, hoogten en Galois-representaties). Dat komt in latere blokken, of we behandelen het als zwarte doos met bron. Deze les geeft alleen de <b>vorm</b> van de redenering.",
+    "What the forms are exactly, and why theorems A, B and C are true, takes much more mathematics (theta lifts, heights and Galois representations). That comes in later blocks, or we treat it as a black box with a source. This lesson gives only the <b>shape</b> of the reasoning.")
+  + '<p><a href="%sNew/Main.lean">Main.lean (⋆)</a> · <a href="%sNew/Endgame/ShortAndEnough.lean">ShortAndEnough.lean (A, B)</a> · <a href="%sNew/Endgame/LongForms.lean">LongForms.lean (C)</a> · <a href="%s">riemann-rev, units 151/154</a></p>' % (GH, GH, GH, RR))
+b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
+    ("Wat klemt de sandwich?", "What does the sandwich squeeze?", "a",
+     [("een volume tussen plafond en vloer", "a volume between ceiling and floor"), ("een priemgetal", "a prime"), ("de lijn Re s = ½", "the line Re s = ½")]),
+    ("Wat gebeurt er met het grote getal?", "What happens to the big number?", "c",
+     [("het wordt nul gemaakt door Lean", "Lean sets it to zero"), ("het blijft staan", "it stays"), ("het valt aan beide kanten weg", "it cancels on both sides")]),
+    ("Welke stelling geeft de vloer?", "Which theorem gives the floor?", "b",
+     [("A", "A"), ("C", "C"), ("B", "B")])]))
+js = """function sand(){var h=parseInt(document.getElementById('H').value,10);document.getElementById('hv').textContent=h;
+var y=190-h*1.6;var c=y-20,f=y+20;
+document.getElementById('ceil').setAttribute('y1',c);document.getElementById('ceil').setAttribute('y2',c);
+document.getElementById('flr').setAttribute('y1',f);document.getElementById('flr').setAttribute('y2',f);
+document.getElementById('gap').setAttribute('y',c);document.getElementById('gap').setAttribute('height',40);
+document.getElementById('tc').setAttribute('y',c-6);document.getElementById('tf').setAttribute('y',f+16);
+document.getElementById('tc').textContent='plafond / ceiling: '+(h+10);document.getElementById('tf').textContent='vloer / floor: '+(h-10);}
+document.addEventListener('DOMContentLoaded',sand);"""
+lessons["l1-4"] = page("1.4", "l1-3.html", "l1-5.html",
+    ("De sandwich", "The sandwich"),
+    ("Een volume tussen plafond en vloer dwingt de fout klein te zijn.", "A volume between ceiling and floor forces the error to be small."), b, js)
+
+# ---------------------------------------------------------------- 1.5
+b = ""
+b += subject(1, "De hele route in vijf stappen", "The whole route in five steps",
+  P("Nu kun je de route van boven naar beneden volgen. Klik een stap open voor de korte uitleg.",
+    "Now you can follow the route from top to bottom. Click a step open for the short explanation.")
+  + '''<details class="faq-item" open><summary>%s</summary>%s</details>
+    <details class="faq-item"><summary>%s</summary>%s</details>
+    <details class="faq-item"><summary>%s</summary>%s</details>
+    <details class="faq-item"><summary>%s</summary>%s</details>
+    <details class="faq-item"><summary>%s</summary>%s</details>''' % (
+    N("1 · Alle vijf stellingen komen uit één stelling", "1 · All five theorems come from one theorem"), P("Dat was les 1.2: stelling 3 plus een spiegelredenering.", "That was lesson 1.2: theorem 3 plus a mirror argument."),
+    N("2 · Stelling 3 komt uit een kleine fout in een priemsom", "2 · Theorem 3 comes from a small error in a prime sum"), P("Les 1.3: een kleine restfout laat geen nulpunt rechts van ½ toe.", "Lesson 1.3: a small remainder leaves no zero right of ½."),
+    N("3 · De fout is klein door een ongelijkheid (⋆)", "3 · The error is small because of an inequality (⋆)"), P("Les 1.4: een sandwich tussen plafond en vloer. Het aantal 'liften' is ongeveer de wortel uit x.", "Lesson 1.4: a sandwich between ceiling and floor. The number of 'lifts' is about the square root of x."),
+    N("4 · Het plafond: korte en genoeg vormen (A en B)", "4 · The ceiling: short and enough forms (A and B)"), P("Dit komt uit zware theorie over vormen op rijke wiskundige objecten. Hier begint de moeilijke wiskunde.", "This comes from heavy theory about forms on rich mathematical objects. This is where the hard mathematics begins."),
+    N("5 · De vloer: gehele vormen zijn lang (C)", "5 · The floor: integral forms are long (C)"), P("Het bewijs gebruikt hoogten en een productformule, met een aangepaste keuze per priemgetal via Galois-representaties en Selmer-groepen. Ook dit is zwaar.", "The proof uses heights and a product formula, with a tailored choice per prime via Galois representations and Selmer groups. This is also heavy.")))
+b += subject(2, "Waar de acht hoofdstukken bij horen", "Where the eight chapters fit",
+  P("De bestaande leeskaart (riemann-rev) verdeelt het formele bewijs in acht hoofdstukken. Aan de titels zie je waar je in de route zit:",
+    "The existing reading map (riemann-rev) splits the formal proof into eight chapters. From the titles you can see where you are on the route:")
+  + '''<table class="nice"><tr><th>#</th><th>%s</th><th>%s</th></tr>
+    <tr><td>I</td><td>Final theorems</td><td>%s</td></tr><tr><td>II</td><td>Primes and zeros</td><td>%s</td></tr>
+    <tr><td>III</td><td>Fields and scales</td><td>%s</td></tr><tr><td>IV</td><td>Twisted lattices</td><td>%s</td></tr>
+    <tr><td>V</td><td>Short forms</td><td>%s</td></tr><tr><td>VI</td><td>Enough forms</td><td>%s</td></tr>
+    <tr><td>VII</td><td>Integral forms</td><td>%s</td></tr><tr><td>VIII</td><td>Twists and lifting</td><td>%s</td></tr></table>''' % (
+    N("Hoofdstuk", "Chapter"), N("Past bij", "Fits"),
+    N("lessen 1.1 en 1.2", "lessons 1.1 and 1.2"), N("les 1.3", "lesson 1.3"), N("achtergrond bij de sandwich (nog niet behandeld)", "background to the sandwich (not yet covered)"),
+    N("achtergrond (nog niet behandeld)", "background (not yet covered)"), N("stelling A, het plafond (volgens de titel)", "theorem A, the ceiling (by the title)"),
+    N("stelling B (volgens de titel)", "theorem B (by the title)"), N("stelling C, de vloer (volgens de titel)", "theorem C, the floor (by the title)"), N("de keuze per priemgetal (nog niet behandeld)", "the choice per prime (not yet covered)"))
+  + P("De koppeling van V, VI en VII aan A, B en C volgt uit de titels; ik heb ze niet tegen de bestanden gecontroleerd.", "The link between V, VI, VII and A, B, C follows from the titles; I have not checked them against the files.", "caption"))
+b += subject(3, "Wat gecontroleerd is, en wat niet", "What is checked, and what is not",
+  '''<table class="nice"><tr><th>%s</th><th>%s</th></tr>
+    <tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td><b>%s</b></td></tr></table>''' % (
+    N("Wat", "What"), N("Status", "Status"),
+    N("Lean accepteert alle vijf stellingen", "Lean accepts all five theorems"), N("door de auteurs gemeld; herhaald door onafhankelijke checkers", "reported by the authors; repeated by independent checkers"),
+    N("De formele tekst is Mathlib's eigen uitspraak", "The formal text is Mathlib's own statement"), N("vergeleken door programma's en een tweede lezer", "compared by programs and a second reader"),
+    N("Het wiskundige argument en deze lessen", "The mathematical argument and these lessons"), N("nog niet door een mens gelezen", "not yet read by a human")))
+b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
+    ("Welke volgorde klopt?", "Which order is right?", "c",
+     [("fout klein → sandwich → vijf stellingen", "error small → sandwich → five theorems"), ("vijf stellingen → sandwich → fout klein", "five theorems → sandwich → error small"), ("sandwich → fout klein → stelling 3 → vijf stellingen", "sandwich → error small → theorem 3 → five theorems")]),
+    ("Waar begint de moeilijke wiskunde?", "Where does the hard mathematics begin?", "b",
+     [("bij de spiegel", "at the mirror"), ("bij het plafond en de vloer (A, B, C)", "at the ceiling and floor (A, B, C)"), ("bij de quiz", "at the quiz")]),
+    ("Is het bewijs door wiskundigen goedgekeurd?", "Has the proof been approved by mathematicians?", "a",
+     [("nee, nog niet gelezen", "no, not yet read"), ("ja, volledig", "yes, fully"), ("alleen voor ζ", "only for ζ")])]))
+lessons["l1-5"] = page("1.5", "l1-4.html", None,
+    ("De hele route", "The whole route"),
+    ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
+
+
+# ---------------------------------------------------------------- index
+def idx():
+    items = [("l1-1.html", "1.1", "Waar gaat het over?", "What is this about?"),
+             ("l1-2.html", "1.2", "Eén stelling doet het zware werk", "One theorem does the heavy work"),
+             ("l1-3.html", "1.3", "Van priemgetallen naar nulpunten", "From primes to zeros"),
+             ("l1-4.html", "1.4", "De sandwich", "The sandwich"),
+             ("l1-5.html", "1.5", "De hele route", "The whole route")]
+    li = "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
+    return u"""<!DOCTYPE html>
+<html lang="nl" data-lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riemann-cursus (pilot)</title><link rel="stylesheet" href="style.css"><script src="lang.js"></script></head>
+<body><div class="topbar"><div class="brand">RIEMANN<span class="dot">·</span>CURSUS</div>
+<div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div></div>
+<div class="wrap"><div class="lesson-header"><h1 class="nl">Het Lean-bewijs van de Riemann-hypothese, in lessen</h1><h1 class="en">The Lean proof of the Riemann hypothesis, in lessons</h1>
+<p class="lead nl">Pilot, lokaal. Door AI geschreven uit de gestructureerde bewijzen van riemann-rev; nog niet door een wiskundige gelezen.</p>
+<p class="lead en">Pilot, local. Written by AI from riemann-rev's structured proofs; not yet read by a mathematician.</p></div>
+<div class="subject"><h2><span class="snum">1</span>%s</h2>
+%s
+<p style="opacity:.6">%s</p></div></div></body></html>
+""" % (N("De bovenkant", "The top"), li, N("Blok 2 (de diepere lagen) volgt, na jouw oordeel over blok 1.", "Block 2 (the deeper layers) follows, after your verdict on block 1."))
+
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+for k, v in lessons.items():
+    with io.open(k + ".html", "w", encoding="utf-8", newline="\n") as f:
+        f.write(v)
+with io.open("index.html", "w", encoding="utf-8", newline="\n") as f:
+    f.write(idx())
+print("written:", ", ".join(sorted(lessons)) + ", index")

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 1.4 · De sandwich</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>1.4</b></div>
+    <h1 class="nl">De sandwich</h1><h1 class="en">The sandwich</h1>
+    <p class="lead nl">Een volume tussen plafond en vloer dwingt de fout klein te zijn.</p><p class="lead en">A volume between ceiling and floor forces the error to be small.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev. Geen wiskundige heeft het argument gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs. No mathematician has read the argument.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Het probleem dat nog overblijft</span><span class="en">The problem that remains</span></h2>
+    <p class="nl">Uit les 1.3: we moeten laten zien dat de restfout van de priemsom klein is. Hoe bewijs je dat? Dit bewijs doet het met een <b>sandwich</b>: één getal wordt tussen een plafond en een vloer geklemd. Dan kan het plafond niet lager zijn dan de vloer, en dat dwingt de fout klein te zijn.</p>
+    <p class="en">From lesson 1.3: we must show that the remainder of the prime sum is small. How do you prove that? This proof does it with a <b>sandwich</b>: one number is squeezed between a ceiling and a floor. The ceiling cannot be lower than the floor, and that forces the error to be small.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Plafond en vloer</span><span class="en">Ceiling and floor</span></h2>
+    <p class="nl">Het getal dat wordt geklemd is een <b>volume</b> (een inhoud) van een blok dat uit speciale objecten ('vormen') is opgebouwd. De objecten zelf zijn zeer abstract; je hoeft ze nu niet te kennen. Wat telt is de rol van drie stellingen:</p>
+    <p class="en">The number being squeezed is a <b>volume</b> of a block built from special objects ('forms'). The objects themselves are very abstract; you do not need them yet. What matters is the role of three theorems:</p><table class="nice"><tr><th><span class="nl">Stelling</span><span class="en">Theorem</span></th><th><span class="nl">Wat ze zegt, in gewone taal</span><span class="en">What it says, in plain words</span></th></tr>
+      <tr><td><b>A</b> · <span class="nl">korte vormen</span><span class="en">short forms</span></td><td><span class="nl">Je kunt vormen vinden die allemaal klein zijn. Dat geeft een <b>plafond</b> voor het volume.</span><span class="en">You can find forms that are all small. That gives a <b>ceiling</b> for the volume.</span></td></tr>
+      <tr><td><b>B</b> · <span class="nl">genoeg vormen</span><span class="en">enough forms</span></td><td><span class="nl">Er zijn er genoeg om het blok echt te vullen, zodat het plafond meetelt.</span><span class="en">There are enough of them to really fill the block, so the ceiling counts.</span></td></tr>
+      <tr><td><b>C</b> · <span class="nl">gehele vormen zijn lang</span><span class="en">integral forms are long</span></td><td><span class="nl">Vormen die aan een gehelen-eis voldoen kunnen niet klein zijn. Dat geeft een <b>vloer</b>.</span><span class="en">Forms that satisfy an integrality requirement cannot be small. That gives a <b>floor</b>.</span></td></tr></table>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Waarom het werkt: het grote getal valt weg</span><span class="en">Why it works: the big number cancels</span></h2>
+    <p class="nl">Het blok heeft een grote hoofdgrootte. Die komt <b>zowel in het plafond als in de vloer</b> voor, en verdwijnt dus als je ze naast elkaar legt. Wat overblijft is een kleine ongelijkheid, <b>(⋆)</b>: de restfout (maal het aantal stappen) is hoogstens een kleine marge.</p>
+    <p class="en">The block has a large main size. It appears <b>in both the ceiling and the floor</b>, so it disappears when you set them side by side. What remains is a small inequality, <b>(⋆)</b>: the remainder (times the number of steps) is at most a small margin.</p><p class="nl">Verschuif de hoofdgrootte hieronder: plafond en vloer bewegen samen, en het gat ertussen blijft even groot. De getallen zijn <b>alleen ter illustratie</b>, niet uit het bewijs.</p>
+    <p class="en">Move the main size below: ceiling and floor move together, and the gap between them stays the same. The numbers are <b>illustration only</b>, not from the proof.</p><div class="figure"><svg viewBox="0 0 560 220"><rect x="60" y="10" width="440" height="200" fill="none" stroke="currentColor" stroke-opacity=".3"/>
+      <rect id="gap" x="60" y="80" width="440" height="40" fill="#36c3"/>
+      <line id="ceil" x1="60" y1="80" x2="500" y2="80" stroke="#d33" stroke-width="3"/><line id="flr" x1="60" y1="120" x2="500" y2="120" stroke="#3a3" stroke-width="3"/>
+      <text id="tc" x="66" y="72" font-size="12" fill="#d33"></text><text id="tf" x="66" y="138" font-size="12" fill="#3a3"></text></svg>
+    <div class="controls"><label><span class="nl">Hoofdgrootte:</span><span class="en">Main size:</span> <input id="H" type="range" min="0" max="100" value="50" oninput="sand()"> <b id="hv">50</b></label></div>
+    <p class="caption"><span class="nl">De blauwe strook is het gat; de ongelijkheid (⋆) zegt dat dit gat niet negatief kan zijn.</span><span class="en">The blue band is the gap; inequality (⋆) says this gap cannot be negative.</span></p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Wat we hier nog niet uitleggen</span><span class="en">What we do not explain yet</span></h2>
+    <p class="nl">Wát de vormen precies zijn, en waarom de stellingen A, B en C waar zijn, vraagt veel meer wiskunde (theta-liften, hoogten en Galois-representaties). Dat komt in latere blokken, of we behandelen het als zwarte doos met bron. Deze les geeft alleen de <b>vorm</b> van de redenering.</p>
+    <p class="en">What the forms are exactly, and why theorems A, B and C are true, takes much more mathematics (theta lifts, heights and Galois representations). That comes in later blocks, or we treat it as a black box with a source. This lesson gives only the <b>shape</b> of the reasoning.</p><p><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean">Main.lean (⋆)</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean">ShortAndEnough.lean (A, B)</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean">LongForms.lean (C)</a> · <a href="https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs">riemann-rev, units 151/154</a></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat klemt de sandwich?</span><span class="en">What does the sandwich squeeze?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">een volume tussen plafond en vloer</span><span class="en">a volume between ceiling and floor</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">een priemgetal</span><span class="en">a prime</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">de lijn Re s = ½</span><span class="en">the line Re s = ½</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat gebeurt er met het grote getal?</span><span class="en">What happens to the big number?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">het wordt nul gemaakt door Lean</span><span class="en">Lean sets it to zero</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">het blijft staan</span><span class="en">it stays</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">het valt aan beide kanten weg</span><span class="en">it cancels on both sides</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Welke stelling geeft de vloer?</span><span class="en">Which theorem gives the floor?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">A</span><span class="en">A</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">C</span><span class="en">C</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">B</span><span class="en">B</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <div class="lesson-nav"><a href="l1-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l1-5.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function sand(){var h=parseInt(document.getElementById('H').value,10);document.getElementById('hv').textContent=h;
+var y=190-h*1.6;var c=y-20,f=y+20;
+document.getElementById('ceil').setAttribute('y1',c);document.getElementById('ceil').setAttribute('y2',c);
+document.getElementById('flr').setAttribute('y1',f);document.getElementById('flr').setAttribute('y2',f);
+document.getElementById('gap').setAttribute('y',c);document.getElementById('gap').setAttribute('height',40);
+document.getElementById('tc').setAttribute('y',c-6);document.getElementById('tf').setAttribute('y',f+16);
+document.getElementById('tc').textContent='plafond / ceiling: '+(h+10);document.getElementById('tf').textContent='vloer / floor: '+(h-10);}
+document.addEventListener('DOMContentLoaded',sand);
+</script>
+</body>
+</html>

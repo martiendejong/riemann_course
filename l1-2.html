@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 1.2 · Eén stelling doet het zware werk</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>1.2</b></div>
+    <h1 class="nl">Eén stelling doet het zware werk</h1><h1 class="en">One theorem does the heavy work</h1>
+    <p class="lead nl">Een spiegel verbergt de helft van het werk.</p><p class="lead en">A mirror hides half the work.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev. Geen wiskundige heeft het argument gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs. No mathematician has read the argument.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Waar het zware werk zit</span><span class="en">Where the heavy work sits</span></h2>
+    <p class="nl">In les 1.1 stonden er vijf stellingen. Eén daarvan, <b>stelling 3</b>, zegt: <i>rechts van de lijn zit geen enkel nulpunt.</i> De andere vier volgen daar vrij snel uit. In deze les zie je hoe.</p>
+    <p class="en">In lesson 1.1 there were five theorems. One of them, <b>theorem 3</b>, says: <i>there is no zero to the right of the line.</i> The other four follow from it fairly quickly. In this lesson you see how.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De spiegel</span><span class="en">The mirror</span></h2>
+    <p class="nl">De functie heeft een bijzondere eigenschap: de kaart is <b>gespiegeld</b> rond de lijn. Een punt links van de lijn en zijn spiegelbeeld rechts ervan horen bij elkaar: is er een nulpunt aan de ene kant, dan ook aan de andere. (Dit heet de functionaalvergelijking; de saaie nulpunten −2, −4, −6 … vallen hier buiten.)</p>
+    <p class="en">The function has a special property: the map is <b>mirrored</b> around the line. A point left of the line and its mirror image on the right belong together: if there is a zero on one side, there is one on the other. (This is called the functional equation; the dull zeros −2, −4, −6 … fall outside it.)</p><p class="nl">Probeer het: kies een plek in de strook en kijk waar het spiegelbeeld ligt.</p>
+    <p class="en">Try it: pick a spot in the strip and see where its mirror image lies.</p><div class="figure"><svg viewBox="0 0 560 180" role="img" aria-label="mirror">
+      <rect x="80" y="10" width="400" height="160" fill="#8882"/>
+      <line x1="280" y1="10" x2="280" y2="170" stroke="#d33" stroke-width="3"/>
+      <text x="286" y="24" font-size="12" fill="#d33">½</text>
+      <circle id="pt" cx="200" cy="90" r="8" fill="#36c"/><circle id="mp" cx="360" cy="90" r="8" fill="none" stroke="#36c" stroke-width="3"/>
+      <text x="84" y="164" font-size="11" fill="currentColor">0</text><text x="468" y="164" font-size="11" fill="currentColor">1</text></svg>
+    <div class="controls"><label><span class="nl">Plaats van het punt:</span><span class="en">Position of the point:</span> <input id="re" type="range" min="0.05" max="0.95" step="0.01" value="0.30" oninput="mirror()"> <b id="rv">0.30</b></label></div>
+    <p id="mt" class="caption"></p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Het trucje</span><span class="en">The trick</span></h2>
+    <p class="nl">Neem aan dat stelling 3 waar is (geen nulpunt rechts). Stel dat er toch een nulpunt <i>links</i> van de lijn zat. Dan zit zijn spiegelbeeld <i>rechts</i>. Maar daar mag niets zitten. Dat kan dus niet, en er blijft alleen de lijn zelf over.</p>
+    <p class="en">Assume theorem 3 is true (no zero on the right). Suppose there were a zero <i>left</i> of the line. Then its mirror image sits <i>right</i> of it. But nothing may sit there. So that cannot happen, and only the line itself remains.</p><p class="nl">In de Lean-tekst staat dit bijna letterlijk: het bewijs past stelling 3 toe op het punt <i>s</i> én op het spiegelpunt <i>1 − s</i>. Hetzelfde gebeurt voor de hele familie verwante functies; daar is het spiegelbeeld een nauwe verwant uit dezelfde familie.</p>
+    <p class="en">In the Lean text this appears almost literally: the proof applies theorem 3 to the point <i>s</i> <i>and</i> to the mirror point <i>1 − s</i>. The same happens for the whole family of related functions; there the mirror image is a close relative from the same family.</p><p class="nl">De bron behandelt de randgevallen apart (het punt 0 en de saaie nulpunten), zodat de uitspraak niet te veel zegt. Daar gaan we hier niet op in.</p>
+    <p class="en">The source treats edge cases separately (the point 0 and the dull zeros) so that the statement does not claim too much. We skip those here.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Wat dit betekent</span><span class="en">What this means</span></h2>
+    <p class="nl">Alle vijf stellingen komen uit <b>één</b> zware stelling plus een korte spiegelredenering. In de bron zijn dat <code>New.grh</code> (stelling 3) en de twee korte gevolgen <code>New.zeros_on_line</code> en <code>New.zeta_zeros_on_line</code>. Alles wat nog komt in de cursus gaat over het bewijs van die ene stelling.</p>
+    <p class="en">All five theorems come from <b>one</b> heavy theorem plus a short mirror argument. In the source these are <code>New.grh</code> (theorem 3) and the two short consequences <code>New.zeros_on_line</code> and <code>New.zeta_zeros_on_line</code>. Everything still to come in the course is about proving that one theorem.</p><p><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174-L204">Main.lean, 174-204</a> · <a href="https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs">riemann-rev, units 154/155</a></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Waarom is er rechts van de lijn niets, links ook niets?</span><span class="en">Why is there nothing left of the line if there is nothing right of it?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">omdat Lean het zegt</span><span class="en">because Lean says so</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">omdat een nulpunt links een spiegelbeeld rechts heeft</span><span class="en">because a zero on the left has a mirror image on the right</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">omdat links geen getallen bestaan</span><span class="en">because no numbers exist on the left</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Hoeveel zware stellingen blijven er over na de spiegelredenering?</span><span class="en">How many heavy theorems remain after the mirror argument?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">één</span><span class="en">one</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">vijf</span><span class="en">five</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">geen</span><span class="en">none</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat blijft er over als beide zijden zijn uitgesloten?</span><span class="en">What remains once both sides are excluded?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">niets</span><span class="en">nothing</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">de hele strook</span><span class="en">the whole strip</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">de lijn zelf</span><span class="en">the line itself</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <div class="lesson-nav"><a href="l1-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l1-3.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function mirror(){var r=parseFloat(document.getElementById('re').value);document.getElementById('rv').textContent=r.toFixed(2);
+var x=80+r*400,m=80+(1-r)*400;document.getElementById('pt').setAttribute('cx',x);document.getElementById('mp').setAttribute('cx',m);
+var nl,en;if(Math.abs(r-0.5)<0.015){nl='Op de lijn: hier mogen nulpunten zitten.';en='On the line: zeros are allowed here.';}
+else if(r>0.5){nl='Rechts van de lijn: stelling 3 verbiedt hier een nulpunt.';en='Right of the line: theorem 3 forbids a zero here.';}
+else{nl='Links van de lijn: het spiegelbeeld ligt rechts, waar niets mag zitten. Dus ook hier niet.';en='Left of the line: the mirror image lies on the right, where nothing may sit. So not here either.';}
+document.getElementById('mt').innerHTML='<span class="nl">'+nl+'</span><span class="en">'+en+'</span>';}
+document.addEventListener('DOMContentLoaded',mirror);
+</script>
+</body>
+</html>
