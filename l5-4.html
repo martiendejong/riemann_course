@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 5.4 · Wat er bestaat en hoe je bijdraagt</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>5.4</b></div>
+    <h1 class="nl">Wat er bestaat en hoe je bijdraagt</h1><h1 class="en">What exists and how to contribute</h1>
+    <p class="lead nl">De hulpmiddelen van anderen, zes soorten zekerheid, vier regels voor wie het uitlegt, en hoe je zelf helpt.</p><p class="lead en">The tools of others, six kinds of certainty, four rules for whoever explains it, and how you can help.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. De regels en het zes-gradige vocabulaire hieronder komen uit <code>AGENTS.md</code> van riemann-rev. De artikelen die ik noem heb ik alleen aan de titel gezien, niet gelezen. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. The rules and the six-grade vocabulary below come from riemann-rev's <code>AGENTS.md</code>. The papers I mention I have seen only by title, not read. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat er al bestaat</span><span class="en">What already exists</span></h2>
+    <table class="nice"><tr><th><span class="nl">Wat</span><span class="en">What</span></th><th><span class="nl">Waar het voor dient</span><span class="en">What it is for</span></th></tr><tr><td><a href="https://github.com/lsernau/grh-lean">lsernau/grh-lean</a></td><td><span class="nl">de Lean-code zelf, met openbare issues</span><span class="en">the Lean code itself, with public issues</span></td></tr><tr><td><a href="https://github.com/nasqret/riemann-rev">nasqret/riemann-rev</a></td><td><span class="nl">een leesversie in gewone wiskundetaal, met de Lean-regels per stap, de lagenpagina, drie pdf's en de catalogus</span><span class="en">a reading in ordinary mathematical language, with the Lean lines per step, the layers page, three PDFs and the catalogue</span></td></tr><tr><td><a href="https://nasqret.github.io/riemann-proof-atlas/">proof atlas</a></td><td><span class="nl">de stellingen van het archief op een kaart van de wiskundige literatuur, per vakgebied</span><span class="en">the theorems of the archive on a map of the mathematical literature, by field</span></td></tr><tr><td>Lean Zulip</td><td><span class="nl">het gesprek van de Lean-gemeenschap en de eerste verificatiemeldingen</span><span class="en">the Lean community's conversation and the first verification reports</span></td></tr><tr><td><a href="https://math.mit.edu/~drew/grh/">Sutherland (MIT)</a></td><td><span class="nl">een verificatie met logboeken en checksums, door een buitenstaander</span><span class="en">a verification with logs and checksums, by an outsider</span></td></tr><tr><td>arXiv</td><td><span class="nl">commentaar en audits, bijvoorbeeld 2611.37492 (een altijd-ware voorwaarde), 2611.38553 (‘The Referee Was Right, and So Was Lean’), 2611.38669 en 2611.39024. Ik heb alleen de titels gezien.</span><span class="en">commentary and audits, for example 2611.37492 (an always-true condition), 2611.38553 (‘The Referee Was Right, and So Was Lean’), 2611.38669 and 2611.39024. I have seen the titles only.</span></td></tr></table><p class="nl">Deze cursus voegt daar één ding aan toe: een rustige, stapsgewijze weg voor wie geen specialist is.</p>
+    <p class="en">This course adds one thing to that: a calm, step-by-step road for those who are not specialists.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Zes soorten zekerheid</span><span class="en">Six kinds of certainty</span></h2>
+    <p class="nl">Riemann-rev vraagt iedereen die het bewijs uitlegt om bij elke zin te zeggen <b>welk soort bewijsmateriaal erachter staat</b>. Er zijn zes soorten, van sterk naar zwak:</p>
+    <p class="en">riemann-rev asks everyone who explains the proof to say, for each sentence, <b>what kind of evidence stands behind it</b>. There are six kinds, from strong to weak:</p><table class="nice"><tr><th><span class="nl">Soort</span><span class="en">Kind</span></th><th><span class="nl">Wat het betekent</span><span class="en">What it means</span></th></tr><tr><td><b><span class="nl">door de kernel gecontroleerd, zoals gemeld door de auteurs</span><span class="en">kernel-checked as reported by the authors</span></b></td><td><span class="nl">Lean's kernel accepteert het, volgens degenen die het draaiden.</span><span class="en">Lean's kernel accepts it, according to those who ran it.</span></td></tr><tr><td><b><span class="nl">citaat door een programma gecontroleerd</span><span class="en">quotation checked by program</span></b></td><td><span class="nl">een programma controleerde dat de aangehaalde Lean-regels kloppen. Niet dat de uitleg klopt.</span><span class="en">a program checked that the quoted Lean lines are right. Not that the explanation is right.</span></td></tr><tr><td><b><span class="nl">gelezen door een AI-lezer</span><span class="en">read by an AI reader</span></b></td><td><span class="nl">een AI-lezer heeft het naast de bron gelegd.</span><span class="en">an AI reader laid it beside the source.</span></td></tr><tr><td><b><span class="nl">beoordeeld door een AI-referent</span><span class="en">refereed by an AI referee</span></b></td><td><span class="nl">een onafhankelijke AI heeft het als referent gelezen.</span><span class="en">an independent AI read it as a referee.</span></td></tr><tr><td><b><span class="nl">aangenomen (een invoer of een geciteerd klassiek resultaat)</span><span class="en">taken for granted (an Input, or a quoted classical result)</span></b></td><td><span class="nl">het wordt niet bewezen maar gebruikt.</span><span class="en">it is not proved but used.</span></td></tr><tr><td><b><span class="nl">niet gecontroleerd</span><span class="en">not checked</span></b></td><td><span class="nl">niemand heeft het nagekeken.</span><span class="en">nobody has checked it.</span></td></tr></table><p class="nl">Let op: er staat geen ‘door een mens gelezen’ in de lijst. Dat komt doordat er nog geen mens is die het hele argument heeft nagelezen (les 2.6).</p>
+    <p class="en">Note that ‘read by a human’ is not in the list. That is because there is not yet a human who has read the whole argument (lesson 2.6).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">De vier regels voor wie het uitlegt</span><span class="en">The four rules for whoever explains it</span></h2>
+    <ol><li><span class="nl"><b>De kop is een bewering.</b> Schrijf of suggereer nooit dat de Riemann-hypothese bewezen is.</span><span class="en"><b>The headline is a claim.</b> Never write or imply that the Riemann hypothesis is proved.</span></li><li><span class="nl"><b>Citeer Lean alleen uit de gepinde commit.</b></span><span class="en"><b>Quote Lean only from the pinned commit.</b></span></li><li><span class="nl"><b>Houd elk argument en elke hypothese.</b> Een herschrijving die er één weglaat (‘voor vaste P …’) geeft het formele resultaat verkeerd weer.</span><span class="en"><b>Keep every argument and every hypothesis.</b> A rewrite that drops one (‘for fixed P …’) misstates the formal result.</span></li><li><span class="nl"><b>Noem je bron:</b> de notitie en de Lean-declaratie met regels.</span><span class="en"><b>Cite your source:</b> the note and the Lean declaration with lines.</span></li></ol><p class="nl">Deze cursus probeert dat te doen: de statusblokken, de pin <code>72fead1</code> en de bronregels onder de lessen. Maar mijn lessen zijn <b>parafrasen</b>. De exacte stelling staat altijd achter de link, en waar ik afwijk, hoor ik het graag.</p>
+    <p class="en">This course tries to do that: the status blocks, the pin <code>72fead1</code> and the source lines under the lessons. But my lessons are <b>paraphrases</b>. The exact statement is always behind the link, and where I deviate I would like to hear it.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Hoe je zelf bijdraagt</span><span class="en">How you can contribute yourself</span></h2>
+    <ul><li><span class="nl"><b>Een fout of onduidelijkheid in riemann-rev melden:</b> open een issue in die repository, met de notitie en de Lean-regels. Dat vraagt de README zelf.</span><span class="en"><b>Reporting a mistake or unclear point in riemann-rev:</b> open an issue in that repository, with the note and the Lean lines. The README itself asks for that.</span></li><li><span class="nl"><b>Een fout in deze cursus melden:</b> een issue in <a href="https://github.com/martiendejong/riemann_course/issues">martiendejong/riemann_course</a>.</span><span class="en"><b>Reporting a mistake in this course:</b> an issue in <a href="https://github.com/martiendejong/riemann_course/issues">martiendejong/riemann_course</a>.</span></li><li><span class="nl"><b>Zelf nabouwen:</b> dat kan, maar het volledige archief kost uren rekentijd en tientallen gigabytes. De README van riemann-rev geeft de vingerafdrukken (checksums) zodat je zeker weet dat je hetzelfde object controleert.</span><span class="en"><b>Building it yourself:</b> that is possible, but the full archive costs hours of computing and tens of gigabytes. riemann-rev's README gives the fingerprints (checksums) so you can be sure you are checking the same object.</span></li></ul><p class="nl">Voor de hele keten in één oogopslag: begin bij les 1.1, lees tot en met 1.5, en ga daarna naar de lagenpagina (les 5.3).</p>
+    <p class="en">For the whole chain at a glance: start at lesson 1.1, read to 1.5, and then go to the layers page (lesson 5.3).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Een programma heeft nagegaan dat de aangehaalde Lean-regels kloppen. Welk soort zekerheid is dat?</span><span class="en">A program has checked that the quoted Lean lines are right. What kind of certainty is that?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">door de kernel gecontroleerd</span><span class="en">kernel-checked</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">citaat door een programma gecontroleerd</span><span class="en">quotation checked by program</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">door een mens gelezen</span><span class="en">read by a human</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waarom staat ‘door een mens gelezen’ niet in de lijst?</span><span class="en">Why is ‘read by a human’ not in the list?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">omdat mensen niet kunnen lezen</span><span class="en">because humans cannot read</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">omdat het niet nodig is</span><span class="en">because it is not needed</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">omdat nog geen mens het hele argument heeft nagelezen</span><span class="en">because no human has yet read the whole argument</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Mag je schrijven dat de Riemann-hypothese bewezen is?</span><span class="en">May you write that the Riemann hypothesis is proved?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">nee: de kop is een bewering van de auteurs</span><span class="en">no: the headline is a claim by the authors</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">ja, altijd</span><span class="en">yes, always</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">alleen als Lean het zegt</span><span class="en">only if Lean says so</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l5-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>
