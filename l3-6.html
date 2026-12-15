@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.6 · Het idee achter stelling B</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>3.6</b></div>
+    <h1 class="nl">Het idee achter stelling B</h1><h1 class="en">The idea behind theorem B</h1>
+    <p class="lead nl">Waarom weinig verschuivingen van één reeks bijna alles vullen, en waar het zware werk zit.</p><p class="lead en">Why a few shifts of one series fill almost everything, and where the heavy work is.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les beschrijft wat de Lean-tekst zegt (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). De twee uitspraken in stap 2 en 3 heb ik letterlijk gelezen; van het zware deel (stap 4) geef ik alleen weer wat de koppen van de bestanden zeggen. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson describes what the Lean text says (commit <code>72fead1</code>, read as text, nothing built). I read the two statements in steps 2 and 3 literally; of the heavy part (step 4) I only report what the headers of the files say. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat stelling B moet leveren</span><span class="en">What theorem B has to deliver</span></h2>
+    <p class="nl">Stelling B (les 3.3) zegt: met niet te veel operatoren bereik je <b>bijna alle rijen</b>. De operatoren zijn verschoven kopieën (‘translaties’) van één Poincaré-reeks. De vraag is dus: hoeveel verschuivingen heb je nodig om een ruimte bijna helemaal te vullen? Het bewijs splitst dat in een <b>makkelijk</b> en een <b>moeilijk</b> deel.</p>
+    <p class="en">Theorem B (lesson 3.3) says: with not too many operators you reach <b>almost all rows</b>. The operators are shifted copies (‘translates’) of one Poincaré series. So the question is: how many shifts do you need to fill a space almost completely? The proof splits this into an <b>easy</b> and a <b>hard</b> part.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Het makkelijke deel: gespreid betekent snel vullen</span><span class="en">The easy part: spread means filling fast</span></h2>
+    <p class="nl">De bron noemt een familie afbeeldingen <b>gespreid</b> (<code>IsSpread</code>) als geen enkele deelruimte alle verschuivingen tegelijk kan opslokken. Precies: voor elke deelruimte <i>F</i> van de doelruimte <i>W</i>, met aandeel <i>φ</i> = dim <i>F</i> / dim <i>W</i>, is er een verschuiving <i>s</i> waarvan hoogstens het deel (1 + <i>φ</i>)/2 + <i>η</i> van de bronruimte <i>V</i> in <i>F</i> terechtkomt. Ruwweg: minstens de helft van wat nog ontbreekt, wordt door een geschikte verschuiving geraakt.</p>
+    <p class="en">The source calls a family of maps <b>spread</b> (<code>IsSpread</code>) if no subspace can swallow all the shifts at once. Precisely: for every subspace <i>F</i> of the target space <i>W</i>, with share <i>φ</i> = dim <i>F</i> / dim <i>W</i>, there is a shift <i>s</i> of which at most the part (1 + <i>φ</i>)/2 + <i>η</i> of the source space <i>V</i> lands in <i>F</i>. Roughly: at least half of what is still missing is hit by a suitable shift.</p><p class="nl">Daaruit volgt met gewone lineaire algebra het lemma <code>exists_few_translates</code>: is de familie gespreid, dan is er een verzameling <i>t</i> van verschuivingen met #<i>t</i> · dim <i>V</i> ≤ 5 · dim <i>W</i> · log(1 + 1/<i>η</i>), waarvan de beelden samen minstens (1 − 4<i>η</i>) · dim <i>W</i> opspannen. Probeer wat dat geeft:</p>
+    <p class="en">From that, ordinary linear algebra gives the lemma <code>exists_few_translates</code>: if the family is spread, there is a set <i>t</i> of shifts with #<i>t</i> · dim <i>V</i> ≤ 5 · dim <i>W</i> · log(1 + 1/<i>η</i>), whose images together span at least (1 − 4<i>η</i>) · dim <i>W</i>. Try what that gives:</p><div class="figure"><div class="controls"><label>η = 1/<input id="ft" type="number" min="5" max="1000000" value="100" style="width:7em" oninput="few()"></label></div>
+        <div class="stat-row"><div class="stat"><span class="nl">gevuld: minstens</span><span class="en">filled: at least</span> <b id="fc">–</b></div><div class="stat"><span class="nl">kosten: hoogstens</span><span class="en">cost: at most</span> <b id="ff">–</b></div></div>
+        <p class="caption"><span class="nl">De kosten zijn het getal #t · dim V gedeeld door dim W. Maak η kleiner: de vulling gaat naar 100 %, de kosten groeien maar heel langzaam (een logaritme).</span><span class="en">The cost is the number #t · dim V divided by dim W. Make η smaller: the filling goes to 100 %, the cost grows only very slowly (a logarithm).</span></p></div><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L88-L99">OneDeterminant.lean, 88–99</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L88-L99">OneDeterminant.lean, 88–99</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Zo ontstaat stelling B</span><span class="en">This is how theorem B arises</span></h2>
+    <p class="nl">Het bewijs kiest <i>η</i> = 1/<i>b</i>², met <i>b</i> de grootste schaal uit les 3.1. Vul dat in het lemma in en je krijgt precies de getallen van stelling B: hoogstens 5 · <i>D</i> · log(1 + <i>b</i>²) aan kosten en minstens (1 − 4/<i>b</i>²) · <i>D</i> gevuld. In Lean is het bewijs van <code>Data.enough_forms</code> daardoor maar een paar regels: het past het lemma toe op de stelling uit stap 4.</p>
+    <p class="en">The proof chooses <i>η</i> = 1/<i>b</i>², with <i>b</i> the largest scale from lesson 3.1. Put that into the lemma and you get exactly the numbers of theorem B: at most 5 · <i>D</i> · log(1 + <i>b</i>²) in cost and at least (1 − 4/<i>b</i>²) · <i>D</i> filled. In Lean the proof of <code>Data.enough_forms</code> is therefore only a few lines: it applies the lemma to the theorem from step 4.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L170-L178">Data.enough_forms</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L170-L178">Data.enough_forms</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Het moeilijke deel: bewijzen dat de familie gespreid is</span><span class="en">The hard part: proving that the family is spread</span></h2>
+    <p class="nl">Dat is de <b>vullingsstelling</b> (<code>Data.ramifiedColumns_fill_rows</code>): de verschuivingen van de geprojecteerde Poincaré-reeks zijn gespreid, met <i>η</i> = 1/<i>b</i>². De koppen van de bestanden beschrijven de weg:</p>
+    <p class="en">That is the <b>filling theorem</b> (<code>Data.ramifiedColumns_fill_rows</code>): the shifts of the projected Poincaré series are spread, with <i>η</i> = 1/<i>b</i>². The headers of the files describe the road:</p><ol><li><span class="nl"><b>Een tweede moment.</b> Men meet het gemiddelde, over alle verschuivingen, van de ‘overlap’ tussen de reeks en haar verschuiving. Dat gemiddelde is hoogstens bijna (kolommen)² / (verwachte rijen). Een variantie-ongelijkheid maakt daarvan: een of andere verschuiving heeft grote rang, modulo elke deelruimte.</span><span class="en"><b>A second moment.</b> One measures the average, over all shifts, of the ‘overlap’ between the series and its shift. That average is at most nearly (columns)² / (expected rows). A variance inequality turns that into: some shift has large rank, modulo any subspace.</span></li><li><span class="nl"><b>Uitvouwen.</b> Het tweede moment wordt een som over paren rationale elementen.</span><span class="en"><b>Unfolding.</b> The second moment becomes a sum over pairs of rational elements.</span></li><li><span class="nl"><b>De hoofdterm.</b> De hoofdtermen worden scherp begrensd door lokale Bessel-kernen bij eindig veel priemgetallen.</span><span class="en"><b>The main term.</b> The main terms are sharply bounded by local Bessel kernels at finitely many primes.</span></li><li><span class="nl"><b>De rest is verwaarloosbaar.</b> ‘Incoherente en gedegenereerde paren’ dragen bijna niets bij; dat vraagt tellingen in roosters, een gewogen Schur-test en een ‘torenmethode’ die verdieping voor verdieping schat.</span><span class="en"><b>The rest is negligible.</b> ‘Incoherent and degenerate pairs’ contribute almost nothing; that takes lattice counts, a weighted Schur test and a ‘tower method’ that estimates floor by floor.</span></li></ol><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean">FillingTheorem.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean">Moments.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean">CrudeEnergy.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/RealPlace/LocalTheorem.lean">LocalTheorem.lean</a> · de koppen zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/FillingTheorem.lean">FillingTheorem.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/Moments.lean">Moments.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Filling/CrudeEnergy.lean">CrudeEnergy.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/RealPlace/LocalTheorem.lean">LocalTheorem.lean</a> · headers read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Bekend en nieuw, en hoe groot het is</span><span class="en">Known and new, and how large it is</span></h2>
+    <p class="nl">Volgens de bron is bekend: dat Poincaré-reeksen een ruimte van vormen opspannen (Petersson 1932, Muić 2010) en het verband tussen een kleinste tweede moment en ‘strakke frames’ (Benedetto–Fickus 2003). Voor de schattingen noemt ze onder meer Michel–Ramakrishnan–Yang (2023), Jacquet–Ye (1999) en Siegel (1935). Of het samenstel nieuw is, kan ik niet beoordelen.</p>
+    <p class="en">According to the source the following is known: that Poincaré series span a space of forms (Petersson 1932, Muić 2010) and the link between a least second moment and ‘tight frames’ (Benedetto–Fickus 2003). For the estimates it names, among others, Michel–Ramakrishnan–Yang (2023), Jacquet–Ye (1999) and Siegel (1935). Whether the assembly is new I cannot judge.</p><p class="nl caption">In mijn telling (les 5.5) valt ongeveer 11,6 procent van de code weg als je de mappen van stelling B weghaalt: <code>Filling</code>, <code>RealPlace</code> en <code>DiscreteSeries</code>. Het makkelijke deel uit stap 2 is daarvan een lemma van 15 regels; bijna alles zit in stap 4.</p>
+    <p class="en caption">In my count (lesson 5.5) about 11.6 per cent of the code falls away if you remove the folders of theorem B: <code>Filling</code>, <code>RealPlace</code> and <code>DiscreteSeries</code>. The easy part from step 2 is a lemma of 15 lines of that; almost everything is in step 4.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat betekent het dat een familie gespreid is?</span><span class="en">What does it mean for a family to be spread?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">alle verschuivingen zijn gelijk</span><span class="en">all shifts are equal</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">geen deelruimte kan alle verschuivingen tegelijk opslokken</span><span class="en">no subspace can swallow all the shifts at once</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">de ruimte is leeg</span><span class="en">the space is empty</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Welke waarde van η kiest het bewijs?</span><span class="en">Which value of η does the proof choose?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">η = 1/2</span><span class="en">η = 1/2</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">η = b</span><span class="en">η = b</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">η = 1/b²</span><span class="en">η = 1/b²</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waar zit bijna al het werk van stelling B?</span><span class="en">Where is almost all the work of theorem B?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">in het bewijs dat de familie gespreid is (het tweede moment)</span><span class="en">in proving that the family is spread (the second moment)</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">in het lemma over weinig verschuivingen</span><span class="en">in the lemma on few translates</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">in de quiz</span><span class="en">in the quiz</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-5.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l4-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function few(){var k=parseFloat(document.getElementById('ft').value);if(!(k>=5)){k=5;}
+var eta=1/k,cov=(1-4*eta)*100,cost=5*Math.log(1+k);
+document.getElementById('fc').textContent=cov.toFixed(k>=1000?4:2)+' %';document.getElementById('ff').textContent=cost.toFixed(1)+' × dim W';}
+document.addEventListener('DOMContentLoaded',few);
+</script>
+</body>
+</html>

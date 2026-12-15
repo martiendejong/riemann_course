@@ -242,8 +242,8 @@ document.addEventListener('DOMContentLoaded',pf);"""
 var a=x/m;document.getElementById('c1').textContent=a.toFixed(0);document.getElementById('c2').textContent=m;document.getElementById('c3').textContent=(a+m).toFixed(0);
 var near=Math.abs(m-100)<=10;document.getElementById('ct').innerHTML='<span class="nl">'+(near?'Hier is de som het kleinst: m is ongeveer \u221ax = 100.':'Een kant is hier veel groter dan de andere. Probeer m dichter bij 100.')+'</span><span class="en">'+(near?'The sum is smallest here: m is about \u221ax = 100.':'One side is much larger than the other here. Try m closer to 100.')+'</span>';}
 document.addEventListener('DOMContentLoaded',chain);"""
-    L["l3-5"] = page("3.5", "l3-4.html", "l4-1.html",
+    L["l3-5"] = page("3.5", "l3-4.html", "l3-6.html",
         ("Rijen, kolommen en de keten van liften", "Rows, columns and the chain of lifts"),
         ("De twee kanten van het bewijs, een keten van theta-liften en de zaagschommel die ze verbindt.", "The two sides of the proof, a chain of theta lifts and the seesaw that connects them."),
-        b, js, end=("Volgende: blok 4, de prijs van deelbaarheid", "Next: block 4, the price of divisibility"), status=STATUS3)
+        b, js, end=("Volgende: het idee achter stelling B", "Next: the idea behind theorem B"), status=STATUS3)
     return L
