@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 4.4 · Galois-representaties: waar ze vandaan komen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>4.4</b></div>
+    <h1 class="nl">Galois-representaties: waar ze vandaan komen</h1><h1 class="en">Galois representations: where they come from</h1>
+    <p class="lead nl">Wat een Galois-representatie is, hoe het bewijs ze construeert, en hoeveel van het geheel daaraan opgaat.</p><p class="lead en">What a Galois representation is, how the proof constructs them, and how much of the whole goes into it.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les geeft weer wat de koppen van de Lean-bestanden zeggen (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). Het beeld van een Galois-representatie is een vergelijking, geen definitie. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson reports what the headers of the Lean files say (commit <code>72fead1</code>, read as text, nothing built). The picture of a Galois representation is an analogy, not a definition. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Waar we waren</span><span class="en">Where we were</span></h2>
+    <p class="nl">De lessen 4.1 tot en met 4.3 gebruikten steeds <b>Galois-representaties</b> zonder te zeggen wat dat zijn of waar ze vandaan komen. Deze les doet dat, in gewone taal, en laat zien hoeveel van het hele bewijs hieraan opgaat.</p>
+    <p class="en">Lessons 4.1 to 4.3 kept using <b>Galois representations</b> without saying what they are or where they come from. This lesson does that, in plain language, and shows how much of the whole proof goes into it.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Het idee: symmetrieën als matrices</span><span class="en">The idea: symmetries as matrices</span></h2>
+    <p class="nl">Een getalstelsel zoals <i>E</i> uit les 3.1 heeft <b>symmetrieën</b>: manieren om de getallen te verwisselen zonder dat de rekenregels breken. Samen vormen ze de Galois-groep. Een <b>Galois-representatie</b> koppelt aan elke symmetrie een <b>matrix</b> (een vierkant blok getallen), zo dat achter elkaar uitvoeren overeenkomt met matrices vermenigvuldigen. Zo wordt iets abstracts iets waarmee je kunt rekenen.</p>
+    <p class="en">A number system such as <i>E</i> from lesson 3.1 has <b>symmetries</b>: ways of permuting the numbers without breaking the rules of arithmetic. Together they form the Galois group. A <b>Galois representation</b> attaches a <b>matrix</b> (a square block of numbers) to every symmetry, such that doing one after another corresponds to multiplying matrices. That turns something abstract into something you can compute with.</p><p class="nl">Bij (bijna) elk priemgetal hoort één bijzondere symmetrie, het <b>Frobenius-element</b>. Van zijn matrix kijkt men vooral naar het <b>karakteristieke polynoom</b>: een korte formule die de matrix samenvat. Probeer het voor een matrix van 2 bij 2:</p>
+    <p class="en">With (almost) every prime goes one special symmetry, the <b>Frobenius element</b>. Of its matrix one mainly looks at the <b>characteristic polynomial</b>: a short formula that summarises the matrix. Try it for a 2 by 2 matrix:</p><div class="figure"><div class="controls">
+        <label>a <input id="ma" type="number" value="2" style="width:4em" oninput="cp()"></label>
+        <label>b <input id="mb" type="number" value="1" style="width:4em" oninput="cp()"></label>
+        <label>c <input id="mc" type="number" value="1" style="width:4em" oninput="cp()"></label>
+        <label>d <input id="md" type="number" value="3" style="width:4em" oninput="cp()"></label></div>
+        <p id="cpout" class="caption"></p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Wat het bewijs ervan nodig heeft</span><span class="en">What the proof needs from them</span></h2>
+    <p class="nl">Een vorm uit het bewijs heeft bij elk priemgetal een eigen korte formule: het <b>Hecke-polynoom</b>. De stelling die het bewijs gebruikt, zegt volgens de kop van <code>AvatarCompatibility.lean</code>: voor vormen op een definiete unitaire groep zijn de Hecke-polynomen <i>l</i>-adisch dicht bij de karakteristieke polynomen bij de meeste Frobenius-elementen. Vorm en matrix vertellen dus bij elk priemgetal hetzelfde.</p>
+    <p class="en">A form from the proof has, at every prime, its own short formula: the <b>Hecke polynomial</b>. The theorem the proof uses says, according to the header of <code>AvatarCompatibility.lean</code>: for forms on a definite unitary group the Hecke polynomials are <i>l</i>-adically close to the characteristic polynomials at most Frobenius elements. So form and matrix tell the same thing at every prime.</p><p class="nl">Daardoor kan het bewijs vragen over vormen (zijn twee vormen congruent?) vertalen naar vragen over matrices en cohomologie, en daar werken de gereedschappen uit de lessen 4.1 tot en met 4.3.</p>
+    <p class="en">That lets the proof translate questions about forms (are two forms congruent?) into questions about matrices and cohomology, and that is where the tools from lessons 4.1 to 4.3 work.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean">AvatarCompatibility.lean</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/AvatarCompatibility.lean">AvatarCompatibility.lean</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Waar ze vandaan komen: meetkunde</span><span class="en">Where they come from: geometry</span></h2>
+    <p class="nl">Zulke representaties bestaan niet vanzelf: ze moeten worden <b>geconstrueerd</b>, en dat gaat via meetkunde. De koppen beschrijven een keten:</p>
+    <p class="en">Such representations do not exist by themselves: they have to be <b>constructed</b>, and that goes through geometry. The headers describe a chain:</p><ol><li><span class="nl"><b>Een meetkundig object</b>: integrale Kuga–Sato-modellen voor de groep GU(1, n−1), met een congruentierelatie (<code>Lib/Shimura</code>).</span><span class="en"><b>A geometric object</b>: integral Kuga–Sato models for the group GU(1, n−1), with a congruence relation (<code>Lib/Shimura</code>).</span></li><li><span class="nl"><b>Cohomologie</b> van dat object: een Hecke-eigensysteem snijdt er een Galois-representatie uit (<code>Lib/Cohomology</code>).</span><span class="en"><b>Cohomology</b> of that object: a Hecke eigensystem cuts a Galois representation out of it (<code>Lib/Cohomology</code>).</span></li><li><span class="nl"><b>‘Zaden’</b>: zo ontstaat de representatie eerst voor vormen van oneven rang van een speciaal type (<code>SeedRepresentation</code>).</span><span class="en"><b>‘Seeds’</b>: this first gives the representation for forms of odd rank of a special type (<code>SeedRepresentation</code>).</span></li><li><span class="nl"><b>Uitbreiden</b>: door <i>l</i>-adische limieten voor alle eigenvormen van oneven rang, en met één kwadratische afdaling en theta-liften voor even rang.</span><span class="en"><b>Extending</b>: by <i>l</i>-adic limits to all eigenforms of odd rank, and with one quadratic descent and theta lifts for even rank.</span></li></ol><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean">SeedRepresentation.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean">PointClass/GaloisRep.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Shimura/IntegralModel/ModelExistence.lean">ModelExistence.lean</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/GaloisRep/Main/SeedRepresentation.lean">SeedRepresentation.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Cohomology/PointClass/GaloisRep.lean">PointClass/GaloisRep.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Shimura/IntegralModel/ModelExistence.lean">ModelExistence.lean</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Bekend, maar in een zuinige vorm</span><span class="en">Known, but in a frugal form</span></h2>
+    <p class="nl">De bron noemt dit een <b>bekend resultaat</b> en verwijst naar Chenevier–Harris (2013), Labesse (2011) en Barnet-Lamb–Gee–Geraghty–Taylor (2014), en voor de meetkunde naar Harris–Taylor (2001), Kottwitz (1992) en Deligne (1969). Maar de Lean-versie bewijst telkens <b>minder dan de literatuur</b>: ‘with no eigenvariety or patching’, en voor de representatie uit cohomologie ‘no dimension or semisimplicity is claimed’. Alleen wat het bewijs nodig heeft, wordt bewezen.</p>
+    <p class="en">The source calls this a <b>known result</b> and refers to Chenevier–Harris (2013), Labesse (2011) and Barnet-Lamb–Gee–Geraghty–Taylor (2014), and for the geometry to Harris–Taylor (2001), Kottwitz (1992) and Deligne (1969). But the Lean version each time proves <b>less than the literature</b>: ‘with no eigenvariety or patching’, and for the representation from cohomology ‘no dimension or semisimplicity is claimed’. Only what the proof needs is proved.</p><p class="nl caption">Dat is een patroon in de hele achtergrondbibliotheek, en riemann-rev waarschuwt er ook voor: de formele resultaten zijn vaak zwakkere vormen van klassieke stellingen.</p>
+    <p class="en caption">That is a pattern throughout the background library, and riemann-rev warns about it too: the formal results are often weaker forms of classical theorems.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">6</span><span class="nl">Hoeveel van het bewijs is dit?</span><span class="en">How much of the proof is this?</span></h2>
+    <p class="nl">Ik heb geteld wat er uit de compacte editie onbereikbaar wordt als je de map <code>Lib/GaloisRep</code> weghaalt: ongeveer <b>17 500 van de 76 100 coderegels, dat is 23 procent</b>. Bijna een kwart van het hele Lean-bewijs dient dus om deze representaties te construeren. Ter vergelijking: de analytische top uit blok 1 is ongeveer 1 250 regels, nog geen 2 procent.</p>
+    <p class="en">I counted what becomes unreachable in the compact edition if you remove the folder <code>Lib/GaloisRep</code>: about <b>17,500 of the 76,100 lines of code, which is 23 per cent</b>. So almost a quarter of the whole Lean proof serves to construct these representations. For comparison: the analytic top from block 1 is about 1,250 lines, not even 2 per cent.</p><div class="figure"><div style="display:flex;height:1.6em;border-radius:6px;overflow:hidden;font-size:.8em;line-height:1.6em;text-align:center;color:#fff"><span style="width:23%;background:#a74">23 %</span><span style="width:2%;background:#49a"></span><span style="width:75%;background:#5558"><span class="nl">de rest</span><span class="en">the rest</span></span></div><p class="caption"><span class="nl">oranje: Galois-representaties en wat ze meetrekken; blauw: de analytische top; grijs: al het andere</span><span class="en">orange: Galois representations and what they pull in; blue: the analytic top; grey: everything else</span></p></div><p class="nl caption">Dit is mijn eigen telling op het niveau van bestanden (welk bestand leest welk bestand), gemaakt op 15 december 2026. Ze is grover dan een telling per stelling, die alleen met Lean zelf kan.</p>
+    <p class="en caption">This is my own count at the level of files (which file reads which file), made on 15 December 2026. It is cruder than a count per theorem, which can only be done with Lean itself.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat doet een Galois-representatie, in gewone taal?</span><span class="en">What does a Galois representation do, in plain language?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">ze koppelt aan elke symmetrie van een getalstelsel een matrix</span><span class="en">it attaches a matrix to every symmetry of a number system</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">ze telt priemgetallen</span><span class="en">it counts primes</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">ze controleert Lean-bewijzen</span><span class="en">it checks Lean proofs</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat is het karakteristieke polynoom van de matrix met a = 2, b = 1, c = 1, d = 3?</span><span class="en">What is the characteristic polynomial of the matrix with a = 2, b = 1, c = 1, d = 3?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">X² + 5X + 5</span><span class="en">X² + 5X + 5</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">X² − 6X + 5</span><span class="en">X² − 6X + 5</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">X² − 5X + 5</span><span class="en">X² − 5X + 5</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Hoe groot is dit onderdeel in mijn telling?</span><span class="en">How large is this part in my count?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">ongeveer 2 procent</span><span class="en">about 2 per cent</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">ongeveer 23 procent</span><span class="en">about 23 per cent</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">ongeveer 90 procent</span><span class="en">about 90 per cent</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l4-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l5-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function cp(){function v(i){var x=parseInt(document.getElementById(i).value,10);return isNaN(x)?0:x;}
+var a=v('ma'),b=v('mb'),c=v('mc'),d=v('md'),t=a+d,dt=a*d-b*c;
+function term(n,s){if(n===0)return '';var m=Math.abs(n);return (n<0?' + ':' − ')+(m===1&&s?'':m)+s;}
+var poly='X²'+term(t,'X')+(dt===0?'':(dt<0?' − ':' + ')+Math.abs(dt));
+document.getElementById('cpout').innerHTML='<span class="nl">spoor a + d = '+t+', determinant ad − bc = '+dt+'. Karakteristiek polynoom: <b>'+poly+'</b></span><span class="en">trace a + d = '+t+', determinant ad − bc = '+dt+'. Characteristic polynomial: <b>'+poly+'</b></span>';}
+document.addEventListener('DOMContentLoaded',cp);
+</script>
+</body>
+</html>

@@ -51,8 +51,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
          [("om de even klassen te verwijderen zonder er een grens voor te hebben", "to remove the even classes without having a bound for them"), ("om x te schalen", "to scale x"), ("om de kernel te testen", "to test the kernel")]),
         ("Welk deel van de Greenberg–Wiles-formule wordt in de bron bewezen?", "Which part of the Greenberg–Wiles formula is proved in the source?", "c",
          [("de hele formule", "the whole formula"), ("niets", "nothing"), ("alleen de ondergrens", "only the lower bound")])]))
-    L["l4-3"] = page("4.3", "l4-2.html", "l5-1.html",
+    L["l4-3"] = page("4.3", "l4-2.html", "l4-4.html",
         ("Ribet, Taylor–Wiles en de even klassen", "Ribet, Taylor–Wiles and the even classes"),
         ("De gereedschappen waarmee het bewijs Selmer-groepen kort maakt, en een correctie op mijn eigen plan.", "The tools with which the proof makes Selmer groups short, and a correction to my own plan."),
-        b, "", end=("Volgende: blok 5, zelf lezen", "Next: block 5, reading it yourself"), status=STATUS4)
+        b, "", end=("Volgende: waar de Galois-representaties vandaan komen", "Next: where the Galois representations come from"), status=STATUS4)
     return L
