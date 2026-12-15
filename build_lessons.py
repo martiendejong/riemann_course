@@ -39,10 +39,10 @@ STATUS = ('<div class="callout warn"><div class="title">%s</div>%s</div>' % (
       "Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs. No mathematician has read the argument.")))
 
 
-def page(num, prev_href, next_href, title, lead, body, script=""):
+def page(num, prev_href, next_href, title, lead, body, script="", end=("Einde van blok 1", "End of block 1"), status=None):
     nl_t, en_t = title
     nl_l, en_l = lead
-    nxt = ('<a href="%s">%s →</a>' % (next_href, N("Volgende les", "Next lesson"))) if next_href else '<span style="opacity:.6">%s</span>' % N("Einde van blok 1", "End of block 1")
+    nxt = ('<a href="%s">%s →</a>' % (next_href, N("Volgende les", "Next lesson"))) if next_href else '<span style="opacity:.6">%s</span>' % N(*end)
     return u"""<!DOCTYPE html>
 <html lang="nl" data-lang="nl">
 <head>
@@ -73,7 +73,7 @@ def page(num, prev_href, next_href, title, lead, body, script=""):
 </script>
 </body>
 </html>
-""".format(num=num, nl_t=nl_t, en_t=en_t, nl_l=nl_l, en_l=en_l, status=STATUS, body=body, script=script,
+""".format(num=num, nl_t=nl_t, en_t=en_t, nl_l=nl_l, en_l=en_l, status=(status or STATUS), body=body, script=script,
            prev=prev_href, nxt=nxt, cursus=N("Cursus", "Course"), vorige=N("Vorige les", "Previous lesson"))
 
 
@@ -259,31 +259,47 @@ b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
      [("bij de spiegel", "at the mirror"), ("bij het plafond en de vloer (A, B, C)", "at the ceiling and floor (A, B, C)"), ("bij de quiz", "at the quiz")]),
     ("Is het bewijs door wiskundigen goedgekeurd?", "Has the proof been approved by mathematicians?", "a",
      [("nee, nog niet gelezen", "no, not yet read"), ("ja, volledig", "yes, fully"), ("alleen voor ζ", "only for ζ")])]))
-lessons["l1-5"] = page("1.5", "l1-4.html", None,
+lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("De hele route", "The whole route"),
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
+import block2
+lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
+
+
 # ---------------------------------------------------------------- index
 def idx():
-    items = [("l1-1.html", "1.1", "Waar gaat het over?", "What is this about?"),
-             ("l1-2.html", "1.2", "Eén stelling doet het zware werk", "One theorem does the heavy work"),
-             ("l1-3.html", "1.3", "Van priemgetallen naar nulpunten", "From primes to zeros"),
-             ("l1-4.html", "1.4", "De sandwich", "The sandwich"),
-             ("l1-5.html", "1.5", "De hele route", "The whole route")]
-    li = "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
+    b1 = [("l1-1.html", "1.1", "Waar gaat het over?", "What is this about?"),
+          ("l1-2.html", "1.2", "Eén stelling doet het zware werk", "One theorem does the heavy work"),
+          ("l1-3.html", "1.3", "Van priemgetallen naar nulpunten", "From primes to zeros"),
+          ("l1-4.html", "1.4", "De sandwich", "The sandwich"),
+          ("l1-5.html", "1.5", "De hele route", "The whole route")]
+    b2 = [("l2-1.html", "2.1", "Wat betekent: Lean heeft het gecontroleerd?", "What does 'Lean checked it' mean?"),
+          ("l2-2.html", "2.2", "De controles door anderen", "The checks by others"),
+          ("l2-3.html", "2.3", "De discussie over een altijd-ware voorwaarde", "The debate about an always-true condition"),
+          ("l2-4.html", "2.4", "Is er een cirkelredenering?", "Is there a circular argument?"),
+          ("l2-5.html", "2.5", "Waarop leunt het bewijs?", "What does the proof lean on?"),
+          ("l2-6.html", "2.6", "Zo volg je het zelf", "How to follow it yourself")]
+
+    def li(items):
+        return "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
     return u"""<!DOCTYPE html>
 <html lang="nl" data-lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riemann-cursus (pilot)</title><link rel="stylesheet" href="style.css"><script src="lang.js"></script></head>
+<title>Riemann-cursus</title><link rel="stylesheet" href="style.css"><script src="lang.js"></script></head>
 <body><div class="topbar"><div class="brand">RIEMANN<span class="dot">·</span>CURSUS</div>
 <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div></div>
 <div class="wrap"><div class="lesson-header"><h1 class="nl">Het Lean-bewijs van de Riemann-hypothese, in lessen</h1><h1 class="en">The Lean proof of the Riemann hypothesis, in lessons</h1>
-<p class="lead nl">Pilot, lokaal. Door AI geschreven uit de gestructureerde bewijzen van riemann-rev; nog niet door een wiskundige gelezen.</p>
-<p class="lead en">Pilot, local. Written by AI from riemann-rev's structured proofs; not yet read by a mathematician.</p></div>
+<p class="lead nl">Door AI geschreven uit de gestructureerde bewijzen van riemann-rev en de gepinde Lean-bron; nog niet door een wiskundige gelezen. Dit is geen bewijs dat de Riemann-hypothese waar is.</p>
+<p class="lead en">Written by AI from riemann-rev's structured proofs and the pinned Lean source; not yet read by a mathematician. This is not a proof that the Riemann hypothesis is true.</p></div>
 <div class="subject"><h2><span class="snum">1</span>%s</h2>
-%s
-<p style="opacity:.6">%s</p></div></div></body></html>
-""" % (N("De bovenkant", "The top"), li, N("Blok 2 (de diepere lagen) volgt, na jouw oordeel over blok 1.", "Block 2 (the deeper layers) follows, after your verdict on block 1."))
+%s</div>
+<div class="subject"><h2><span class="snum">2</span>%s</h2>
+%s</div>
+<p style="opacity:.6">%s</p></div></body></html>
+""" % (N("De bovenkant", "The top"), li(b1), N("Wat 'gecontroleerd' betekent, en de discussies", "What 'checked' means, and the debates"), li(b2),
+       N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",
+         "Sources: github.com/lsernau/grh-lean (commit 72fead1) and github.com/nasqret/riemann-rev. Report mistakes as an issue in this course's repository."))
 
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 2.4 · Is er een cirkelredenering?</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>2.4</b></div>
+    <h1 class="nl">Is er een cirkelredenering?</h1><h1 class="en">Is there a circular argument?</h1>
+    <p class="lead nl">Wat een cirkel in Lean kan en niet kan zijn, en hoe je een beschuldiging toetst.</p><p class="lead en">What a circle can and cannot be in Lean, and how to test an accusation.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les is door AI geschreven uit de gepinde Lean-bron (commit <code>72fead1</code>), riemann-rev en openbare discussies. Wat ik in de bron zelf heb nagezocht, zeg ik erbij; wat anderen melden (nabouwen, controles) heb ik niet zelf herhaald. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson was written by AI from the pinned Lean source (commit <code>72fead1</code>), riemann-rev and public discussions. Where I looked something up in the source myself I say so; what others report (rebuilds, checks) I have not repeated myself. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De beschuldiging</span><span class="en">The accusation</span></h2>
+    <p class="nl">In het openbare issue <a href="https://github.com/lsernau/grh-lean/issues/4">grh-lean #4</a> beweert iemand dat het bewijs <b>in een cirkel</b> redeneert: een identiteit <code>h = h</code> en een grootheid met de naam <code>MAINHEIGHT</code> zouden een tautologie verbergen, en het hernoemen van variabelen zou dat verhullen. Het issue heeft 15 reacties en een scherpe toon.</p>
+    <p class="en">In the public issue <a href="https://github.com/lsernau/grh-lean/issues/4">grh-lean #4</a> someone claims the proof <b>argues in a circle</b>: an identity <code>h = h</code> and a quantity named <code>MAINHEIGHT</code> are said to hide a tautology, and renaming variables is said to conceal that. The issue has 15 comments and a sharp tone.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Wat een cirkel is</span><span class="en">What a circle is</span></h2>
+    <p class="nl">Een cirkelredenering is: A bewijst B en B bewijst A, zodat je nooit ergens begint. In Lean kan dat <b>niet letterlijk</b>: een stelling mag alleen eerdere stellingen gebruiken, en een definitie mag zichzelf niet noemen. Een echte cirkel wordt door de kernel verworpen.</p>
+    <p class="en">A circular argument is: A proves B and B proves A, so you never actually start. In Lean that <b>cannot happen literally</b>: a theorem may only use earlier theorems, and a definition may not refer to itself. A genuine circle is rejected by the kernel.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">De verborgen vorm: een aangenomen conclusie</span><span class="en">The hidden form: an assumed conclusion</span></h2>
+    <p class="nl">Wat wél kan, is een <b>verborgen aanname</b>: de conclusie komt er al in als voorwaarde. In Lean is dat zichtbaar op twee plekken: als <code>axiom</code> (dan toont <code>#print axioms</code> het) of als voorwaarde in de stelling zelf. Kijk dus naar de stelling.</p>
+    <p class="en">What can happen is a <b>hidden assumption</b>: the conclusion is already in as a condition. In Lean that is visible in two places: as an <code>axiom</code> (then <code>#print axioms</code> shows it) or as a condition in the statement itself. So look at the statement.</p><p class="nl">Voor de hoofdstelling <code>New.grh</code> heb ik dat zelf gedaan. Haar kop is <code>lemma New.grh : DirichletLNonvanishingRightOfHalf</code>, <b>zonder enige voorwaarde</b>: wat wordt bewezen is precies de stelling uit les 1.1, zonder dat die als aanname meekomt.</p>
+    <p class="en">For the main theorem <code>New.grh</code> I did that myself. Its header is <code>lemma New.grh : DirichletLNonvanishingRightOfHalf</code>, <b>with no conditions at all</b>: what is proved is exactly the statement from lesson 1.1, without it coming along as an assumption.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174-L204">New/Main.lean, 174-204</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174-L204">New/Main.lean, 174-204</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Hernoemen verandert niets</span><span class="en">Renaming changes nothing</span></h2>
+    <p class="nl">Lean kijkt naar de <b>structuur</b>, niet naar de namen. Twee teksten die alleen in variabelenamen verschillen zijn voor de kernel hetzelfde. Een beweerd 'hernoemen om iets te verstoppen' kun je dus nalopen: vergelijk de versies en kijk of er iets inhoudelijks veranderde.</p>
+    <p class="en">Lean looks at the <b>structure</b>, not at names. Two texts that differ only in variable names are the same to the kernel. A claimed 'renaming to hide something' can therefore be checked: compare the versions and see whether anything of substance changed.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">De genoemde grootheid zelf</span><span class="en">The named quantity itself</span></h2>
+    <p class="nl">De naam <code>mainHeight</code> bestaat in de compacte editie. De definitie is een <b>product van drie grootheden</b>: <code>D.m * D.k * D.dirCost</code>. Dat is geen <code>h = h</code>. Of het product het juiste getal is voor het argument, is een inhoudelijke vraag die ik niet heb beoordeeld.</p>
+    <p class="en">The name <code>mainHeight</code> exists in the compact edition. Its definition is a <b>product of three quantities</b>: <code>D.m * D.k * D.dirCost</code>. That is not an <code>h = h</code>. Whether the product is the right number for the argument is a question of substance that I have not judged.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L32">ShortAndEnough.lean, regel 32</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L32">ShortAndEnough.lean, line 32</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">6</span><span class="nl">Hoe je een claim als deze toetst</span><span class="en">How to test a claim like this</span></h2>
+    <ol><li><span class="nl">Welke declaratie, welke regel, welke commit?</span><span class="en">Which declaration, which line, which commit?</span></li><li><span class="nl">Staat de bewering als voorwaarde of axioma in de stelling?</span><span class="en">Is the claim a condition or axiom in the statement?</span></li><li><span class="nl">Heeft iemand de versies naast elkaar gelegd?</span><span class="en">Has anyone laid the versions side by side?</span></li><li><span class="nl">Zijn er controles die moesten mislukken, en deden ze dat?</span><span class="en">Are there checks that had to fail, and did they?</span></li></ol>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Kan Lean een letterlijke cirkelredenering accepteren?</span><span class="en">Can Lean accept a literal circular argument?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">ja</span><span class="en">yes</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">nee, de kernel verwerpt het</span><span class="en">no, the kernel rejects it</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">alleen als het lang genoeg is</span><span class="en">only if it is long enough</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waar kijk je naar om een verborgen aanname te vinden?</span><span class="en">Where do you look for a hidden assumption?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">de voorwaarden in de stelling en de axioma's</span><span class="en">the conditions in the statement and the axioms</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">de lengte van het bestand</span><span class="en">the length of the file</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">de variabelenamen</span><span class="en">the variable names</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Is mainHeight gedefinieerd als h = h?</span><span class="en">Is mainHeight defined as h = h?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">ja</span><span class="en">yes</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">dat is niet te vinden</span><span class="en">it cannot be found</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">nee, als een product van drie grootheden</span><span class="en">no, as a product of three quantities</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <div class="lesson-nav"><a href="l2-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l2-5.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

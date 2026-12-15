@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 2.3 · De discussie over een altijd-ware voorwaarde</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>2.3</b></div>
+    <h1 class="nl">De discussie over een altijd-ware voorwaarde</h1><h1 class="en">The debate about an always-true condition</h1>
+    <p class="lead nl">Wat de kritiek op het oorspronkelijke archief is, wat ze wel en niet raakt, en wat een derde partij meldt.</p><p class="lead en">What the criticism of the original archive is, what it does and does not touch, and what a third party reports.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les is door AI geschreven uit de gepinde Lean-bron (commit <code>72fead1</code>), riemann-rev en openbare discussies. Wat ik in de bron zelf heb nagezocht, zeg ik erbij; wat anderen melden (nabouwen, controles) heb ik niet zelf herhaald. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson was written by AI from the pinned Lean source (commit <code>72fead1</code>), riemann-rev and public discussions. Where I looked something up in the source myself I say so; what others report (rebuilds, checks) I have not repeated myself. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat 'altijd waar' betekent</span><span class="en">What 'always true' means</span></h2>
+    <p class="nl">Stel een regel zegt: 'als aan voorwaarde V is voldaan, dan geldt het resultaat'. Is V <b>altijd</b> waar, dan controleert V niets: het resultaat geldt dan overal. Een voorwaarde die niets controleert heet <b>leeg</b> (in het Engels <i>vacuous</i>).</p>
+    <p class="en">Suppose a rule says: 'if condition V holds, then the result holds'. If V is <b>always</b> true, V checks nothing: the result then holds everywhere. A condition that checks nothing is called <b>vacuous</b>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Wat de critici zeggen</span><span class="en">What the critics say</span></h2>
+    <p class="nl">In het oorspronkelijke archief (175.187 bestanden) gebruikte een stap een plaatsvervanger genaamd <code>anyGeometry</code>, die voor elke invoer <code>True</code> teruggeeft. Volgens J. L. Nielsen controleerde een meetkundige stap daardoor niets; E. Schiller onderzoekt de vraag in een eigen bouw en afhankelijkheidsaudit.</p>
+    <p class="en">In the original archive (175,187 files) a step used a placeholder called <code>anyGeometry</code> that returns <code>True</code> for every input. According to J. L. Nielsen a geometric step therefore checked nothing; E. Schiller examines the question in an independent build and dependency audit.</p><p class="src"><span class="nl">bron: <a href="https://arxiv.org/pdf/2611.37492">arXiv 2611.37492</a> en <a href="https://github.com/nasqret/riemann-rev/issues/15">riemann-rev #15</a></span><span class="en">source: <a href="https://arxiv.org/pdf/2611.37492">arXiv 2611.37492</a> and <a href="https://github.com/nasqret/riemann-rev/issues/15">riemann-rev #15</a></span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Maakt dat het bewijs ongeldig?</span><span class="en">Does that invalidate the proof?</span></h2>
+    <p class="nl"><b>Mijn lezing, niet bevestigd door de betrokkenen:</b> een voorwaarde die altijd waar is, kan een bewijs niet vals maken. Je kunt een resultaat met zo'n voorwaarde gewoon gebruiken, en Lean controleert de rest. Wat er mis kan zijn, is dat het model waarover het bewijs gaat <b>niet het bedoelde model</b> is. Dan bewijst het bewijs iets over een zwakkere constructie dan het verhaal belooft.</p>
+    <p class="en"><b>My reading, not confirmed by those involved:</b> a condition that is always true cannot make a proof false. You may simply use a result with such a condition, and Lean checks the rest. What can be wrong is that the model the proof is about is <b>not the intended model</b>. Then the proof establishes something about a weaker construction than the story promises.</p><p class="nl">Voor de vijf eindstellingen telt dat niet, want die gaan alleen over ζ en de L-functies uit Mathlib (les 2.1). Het raakt wel de vraag of het Lean-bewijs <b>hetzelfde is als het menselijke argument</b>.</p>
+    <p class="en">For the five final statements this does not matter, because they are only about ζ and the L-functions from Mathlib (lesson 2.1). It does touch the question of whether the Lean proof <b>is the same as the human argument</b>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">De reparatie van een derde partij</span><span class="en">A third party's repair</span></h2>
+    <p class="nl">Eén deelnemer (jungdaesuh) meldt dat de oorspronkelijke geometrische opzet de strengere voorwaarde <code>geoOf</code> <b>niet</b> haalde, omdat ze elke deler een niet-negatieve graad gaf. Diezelfde deelnemer meldt dat hij de plaatsvervanger in 24 bestanden verving door een echte voorwaarde en dat alle vijf stellingen daarna <b>nog steeds</b> door de controle kwamen.</p>
+    <p class="en">One participant (jungdaesuh) reports that the original geometric set-up did <b>not</b> meet the stricter condition <code>geoOf</code>, because it gave every divisor a non-negative degree. The same participant reports replacing the placeholder in 24 files by a real condition, after which all five theorems <b>still</b> passed the check.</p><p class="src"><span class="nl">gemeld in <a href="https://github.com/nasqret/riemann-rev/issues/15">riemann-rev #15</a>; ik heb dit niet nagebouwd</span><span class="en">reported in <a href="https://github.com/nasqret/riemann-rev/issues/15">riemann-rev #15</a>; I have not rebuilt this</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Waar staat de compacte editie?</span><span class="en">Where does the compact edition stand?</span></h2>
+    <p class="nl">De compacte editie is een herschrijving. Ik heb in de bron van commit <code>72fead1</code> gezocht: de namen <code>anyGeometry</code> en <code>geoOf</code> komen er <b>niet</b> in voor. Dat bewijst niet dat het probleem er niet kan zijn: een andere naam kan hetzelfde doen. Het betekent wel dat dit specifieke debat het oorspronkelijke archief betreft.</p>
+    <p class="en">The compact edition is a rewrite. I searched the source at commit <code>72fead1</code>: the names <code>anyGeometry</code> and <code>geoOf</code> do <b>not</b> occur. That does not prove the problem cannot be there: another name could do the same. It does mean this specific debate concerns the original archive.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat is een lege (vacuous) voorwaarde?</span><span class="en">What is a vacuous condition?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">een voorwaarde die altijd waar is en dus niets controleert</span><span class="en">a condition that is always true and so checks nothing</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">een voorwaarde die nooit waar is</span><span class="en">a condition that is never true</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">een voorwaarde zonder naam</span><span class="en">a condition without a name</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waarover gaan de vijf eindstellingen?</span><span class="en">What are the five final statements about?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">over meetkunde</span><span class="en">about geometry</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">over Lean zelf</span><span class="en">about Lean itself</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">alleen over ζ en de L-functies uit Mathlib</span><span class="en">only about ζ and the L-functions from Mathlib</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Mag je uit het ontbreken van de naam anyGeometry concluderen dat de compacte editie geen soortgelijk probleem heeft?</span><span class="en">May you conclude from the absence of the name anyGeometry that the compact edition has no similar problem?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">ja, zeker</span><span class="en">yes, certainly</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">nee, een andere naam kan hetzelfde doen</span><span class="en">no, another name could do the same</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">alleen op maandag</span><span class="en">only on Mondays</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <div class="lesson-nav"><a href="l2-2.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l2-4.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

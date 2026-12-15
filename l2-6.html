@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 2.6 · Zo volg je het zelf</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>2.6</b></div>
+    <h1 class="nl">Zo volg je het zelf</h1><h1 class="en">How to follow it yourself</h1>
+    <p class="lead nl">Vijf vragen om elke bewering te toetsen, en waar je wat vindt.</p><p class="lead en">Five questions to test any claim, and where to find what.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les is door AI geschreven uit de gepinde Lean-bron (commit <code>72fead1</code>), riemann-rev en openbare discussies. Wat ik in de bron zelf heb nagezocht, zeg ik erbij; wat anderen melden (nabouwen, controles) heb ik niet zelf herhaald. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson was written by AI from the pinned Lean source (commit <code>72fead1</code>), riemann-rev and public discussions. Where I looked something up in the source myself I say so; what others report (rebuilds, checks) I have not repeated myself. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Vijf vragen bij elke bewering</span><span class="en">Five questions for any claim</span></h2>
+    <ol><li><span class="nl"><b>Welke stelling?</b> Gaat het over de vijf eindstellingen of over een tussenstap?</span><span class="en"><b>Which statement?</b> Is it about the five final statements or an intermediate step?</span></li><li><span class="nl"><b>Welke versie?</b> Het oorspronkelijke archief of de compacte editie, en welke commit?</span><span class="en"><b>Which version?</b> The original archive or the compact edition, and which commit?</span></li><li><span class="nl"><b>Welke controleur?</b> Lean's kernel, nanoda, een andere?</span><span class="en"><b>Which checker?</b> Lean's kernel, nanoda, another one?</span></li><li><span class="nl"><b>Welke axioma's?</b> Alleen de drie standaard?</span><span class="en"><b>Which axioms?</b> Only the three standard ones?</span></li><li><span class="nl"><b>Wie heeft het herhaald, en deed een proef die moest mislukken ook mislukken?</b></span><span class="en"><b>Who repeated it, and did a test that had to fail actually fail?</b></span></li></ol>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Waar vind je wat</span><span class="en">Where to find what</span></h2>
+    <table class="nice"><tr><th><span class="nl">Plek</span><span class="en">Place</span></th><th><span class="nl">Wat het is</span><span class="en">What it is</span></th></tr><tr><td><a href="https://github.com/lsernau/grh-lean">lsernau/grh-lean</a></td><td><span class="nl">de Lean-code: het oorspronkelijke archief en de compacte editie (<code>grh-compact</code>)</span><span class="en">the Lean code: the original archive and the compact edition (<code>grh-compact</code>)</span></td></tr><tr><td><a href="https://github.com/nasqret/riemann-rev">nasqret/riemann-rev</a></td><td><span class="nl">een uitgeschreven leesversie in gewone wiskundige taal, met per stap de Lean-regels</span><span class="en">a written-out reading edition in ordinary mathematical language, with the Lean lines per step</span></td></tr><tr><td><a href="https://github.com/lsernau/grh-lean/issues">issues</a></td><td><span class="nl">openbare vragen en kritiek; kwaliteit loopt sterk uiteen</span><span class="en">public questions and criticism; quality varies widely</span></td></tr><tr><td>Lean Zulip</td><td><span class="nl">het gesprek van de Lean-gemeenschap over de aankondiging</span><span class="en">the Lean community's conversation about the announcement</span></td></tr></table>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Nieuws en bewijs uit elkaar houden</span><span class="en">Keeping news and evidence apart</span></h2>
+    <p class="nl">Een krantenbericht dat 'Lean heeft het bevestigd' zegt, is <b>nieuws</b>. Een bouwlogboek met een commit, een uitvoer en de axioma's is <b>bewijs</b>. Een README of een issue is <b>een bewering van iemand</b>. Een goede lezer weet bij elke zin welke van de drie hij voor zich heeft.</p>
+    <p class="en">A news report saying 'Lean confirmed it' is <b>news</b>. A build log with a commit, an output and the axioms is <b>evidence</b>. A README or an issue is <b>someone's claim</b>. A good reader knows for every sentence which of the three is in front of them.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Wat nog open staat</span><span class="en">What is still open</span></h2>
+    <p class="nl">Nog niet gedaan: een menselijke referent; een bevestiging dat de bronverwijzingen kloppen (riemann-rev telt 117 achtergrondverklaringen waarvan de plek 'niet bevestigd' is); een gezamenlijke lezing van het diepste deel van het argument. Deze cursus doet geen van de drie. Ze helpt je alleen om de vragen te stellen.</p>
+    <p class="en">Not done yet: a human referee; a confirmation that the source references are right (riemann-rev counts 117 background declarations whose place is 'not confirmed'); a shared reading of the deepest part of the argument. This course does none of the three. It only helps you ask the questions.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is een bouwlogboek met commit en axioma's?</span><span class="en">What is a build log with commit and axioms?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">nieuws</span><span class="en">news</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">bewijs</span><span class="en">evidence</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">een mening</span><span class="en">an opinion</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom vraag je altijd naar de versie?</span><span class="en">Why always ask about the version?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">het oorspronkelijke archief en de compacte editie verschillen</span><span class="en">the original archive and the compact edition differ</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">omdat het zo hoort</span><span class="en">because that is how it is done</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">omdat versies er mooi uitzien</span><span class="en">because versions look nice</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat doet deze cursus niet?</span><span class="en">What does this course not do?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">uitleggen</span><span class="en">explain</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">vragen stellen</span><span class="en">pose questions</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">als referent het bewijs goedkeuren</span><span class="en">approve the proof as a referee</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <div class="lesson-nav"><a href="l2-5.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van blok 2</span><span class="en">End of block 2</span></span></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 2.2 · De controles door anderen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>2.2</b></div>
+    <h1 class="nl">De controles door anderen</h1><h1 class="en">The checks by others</h1>
+    <p class="lead nl">Hoe de uitkomst 'geaccepteerd' tot stand komt, en waarom een goede controle ook moet kunnen falen.</p><p class="lead en">How the outcome 'accepted' comes about, and why a good check must also be able to fail.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les is door AI geschreven uit de gepinde Lean-bron (commit <code>72fead1</code>), riemann-rev en openbare discussies. Wat ik in de bron zelf heb nagezocht, zeg ik erbij; wat anderen melden (nabouwen, controles) heb ik niet zelf herhaald. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson was written by AI from the pinned Lean source (commit <code>72fead1</code>), riemann-rev and public discussions. Where I looked something up in the source myself I say so; what others report (rebuilds, checks) I have not repeated myself. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De proefopdracht met lege plekken</span><span class="en">The challenge with blanks</span></h2>
+    <p class="nl">In de compacte editie staat een bestand <code>Challenge.lean</code>. Het bevat dezelfde vijf stellingen, maar met <code>sorry</code> op de plek van het bewijs. Het leest alleen <code>Statements.lean</code>, dus alleen Mathlib. Het is een opdrachtblad: 'bewijs precies dit'.</p>
+    <p class="en">The compact edition holds a file <code>Challenge.lean</code>. It has the same five statements, but with <code>sorry</code> where the proof goes. It reads only <code>Statements.lean</code>, so only Mathlib. It is an exam sheet: 'prove exactly this'.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/Challenge.lean">Challenge.lean</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/Challenge.lean">Challenge.lean</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De vergelijker</span><span class="en">The comparator</span></h2>
+    <p class="nl">Een hulpprogramma, <b>Comparator</b>, legt het opdrachtblad naast het echte bewijs en vraagt drie dingen: lost het bewijs <b>precies deze vijf stellingen</b> op? Gebruikt het alleen de <b>drie standaardaxioma's</b> (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>)? Komt een tweede, onafhankelijke kernel (<b>nanoda</b>) tot hetzelfde oordeel?</p>
+    <p class="en">A helper program, <b>Comparator</b>, lays the exam sheet next to the real proof and asks three things: does the proof solve <b>exactly these five statements</b>? Does it use only the <b>three standard axioms</b> (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>)? Does a second, independent kernel (<b>nanoda</b>) reach the same verdict?</p><p class="nl">Die instellingen staan in <code>comparator.json</code>. Elke lezer kan de controle dus met dezelfde vragen herhalen.</p>
+    <p class="en">Those settings are in <code>comparator.json</code>. Any reader can therefore repeat the check with the same questions.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/comparator.json">comparator.json</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/comparator.json">comparator.json</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Een goede controle moet ook kunnen falen</span><span class="en">A good check must also be able to fail</span></h2>
+    <p class="nl">Een controleur die altijd 'ja' zegt, bewijst niets. Daarom doen serieuze controleurs ook <b>proeven die moeten mislukken</b>. Eén verificatie meldt twee zulke proeven: de stelling vervangen door het triviale <code>True</code>, en een extra axioma toevoegen dat de hypothese gewoon aanneemt (<code>assumeRH</code>). Beide werden verworpen.</p>
+    <p class="en">A checker that always says 'yes' proves nothing. That is why serious checkers also run <b>tests that must fail</b>. One verification reports two such tests: replacing the statement by the trivial <code>True</code>, and adding an extra axiom that simply assumes the hypothesis (<code>assumeRH</code>). Both were rejected.</p><p class="src"><span class="nl">gemeld in <a href="https://github.com/nasqret/riemann-rev/issues/13">riemann-rev #13</a>; niet door mij herhaald</span><span class="en">reported in <a href="https://github.com/nasqret/riemann-rev/issues/13">riemann-rev #13</a>; not repeated by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Wie meldt wat</span><span class="en">Who reports what</span></h2>
+    <p class="nl">Volgens de README van riemann-rev melden vier partijen buiten het leesproject eigen, geslaagde controles. Enkele voorbeelden, steeds <b>zoals gemeld</b>:</p>
+    <p class="en">According to riemann-rev's README, four parties outside the reading project report successful checks of their own. A few examples, each <b>as reported</b>:</p><ul><li><span class="nl">Andrew Sutherland (MIT): de originele Lean-bouw geaccepteerd.</span><span class="en">Andrew Sutherland (MIT): the original Lean build accepted.</span></li><li><span class="nl">Simon DeDeo: een tweede volledige replay van de kernel, 175.187 van 175.187 bestanden geaccepteerd.</span><span class="en">Simon DeDeo: a second full kernel replay, 175,187 of 175,187 accepted.</span></li><li><span class="nl">Een bouw van de compacte editie op commit 72fead10 met nanoda en Lean's strenge kernel, door een derde partij (jungdaesuh).</span><span class="en">A build of the compact edition at commit 72fead10 with nanoda and Lean's hardened kernel, by a third party (jungdaesuh).</span></li></ul><p class="src"><span class="nl"><a href="https://github.com/nasqret/riemann-rev#readme">README van riemann-rev</a></span><span class="en"><a href="https://github.com/nasqret/riemann-rev#readme">riemann-rev README</a></span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat dit nog steeds niet is</span><span class="en">What this still is not</span></h2>
+    <p class="nl">Veel onafhankelijke controles maken <b>een fout van de machine</b> onwaarschijnlijk. Ze zeggen niets over of een wiskundige het argument <b>begrijpt</b> of heeft nagelezen. Een tijdschrift of referent heeft dat nog niet gedaan. Dat is precies het gat waarvoor deze cursus bestaat.</p>
+    <p class="en">Many independent checks make <b>a machine error</b> unlikely. They say nothing about whether a mathematician <b>understands</b> or has read the argument. No journal or referee has done that yet. That is exactly the gap this course exists for.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat staat er in Challenge.lean op de plek van het bewijs?</span><span class="en">What is in Challenge.lean where the proof goes?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">het echte bewijs</span><span class="en">the real proof</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">sorry</span><span class="en">sorry</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">niets</span><span class="en">nothing</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom doet men proeven die moeten mislukken?</span><span class="en">Why run tests that must fail?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">om te zien dat de controleur kan afwijzen</span><span class="en">to see that the checker can reject</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">om tijd te verspillen</span><span class="en">to waste time</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">omdat Lean dat vraagt</span><span class="en">because Lean asks for it</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat zeggen veel geslaagde controles níét?</span><span class="en">What do many successful checks not say?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">dat Lean werkt</span><span class="en">that Lean works</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">dat de stelling in Lean staat</span><span class="en">that the statement is in Lean</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">dat een wiskundige het argument heeft nagelezen</span><span class="en">that a mathematician has read the argument</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <div class="lesson-nav"><a href="l2-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l2-3.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 2.5 · Waarop leunt het bewijs?</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>2.5</b></div>
+    <h1 class="nl">Waarop leunt het bewijs?</h1><h1 class="en">What does the proof lean on?</h1>
+    <p class="lead nl">De keten van drie ingrediënten achter de hoofdstelling, nagelopen in de bron.</p><p class="lead en">The chain of three ingredients behind the main theorem, followed up in the source.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les is door AI geschreven uit de gepinde Lean-bron (commit <code>72fead1</code>), riemann-rev en openbare discussies. Wat ik in de bron zelf heb nagezocht, zeg ik erbij; wat anderen melden (nabouwen, controles) heb ik niet zelf herhaald. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson was written by AI from the pinned Lean source (commit <code>72fead1</code>), riemann-rev and public discussions. Where I looked something up in the source myself I say so; what others report (rebuilds, checks) I have not repeated myself. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Een scherpe opmerking</span><span class="en">A sharp remark</span></h2>
+    <p class="nl">In <a href="https://github.com/nasqret/riemann-rev/issues/13">riemann-rev #13</a> merkt <code>wohu-crypto</code> op dat het compacte bewijs <b>RH niet uit Mathlib importeert</b>, maar dat het steunt op <b>een statistiek over nulpunten</b>: een telling van hoe vaak een bepaald soort functie een nulpunt heeft in een bepaald gebied. Ik heb de genoemde plekken nagelopen.</p>
+    <p class="en">In <a href="https://github.com/nasqret/riemann-rev/issues/13">riemann-rev #13</a> <code>wohu-crypto</code> observes that the compact proof <b>does not import RH from Mathlib</b>, but leans on <b>a statistic about zeros</b>: a count of how often a certain kind of function has a zero in a certain region. I followed up the places mentioned.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De keten die ik zie</span><span class="en">The chain I see</span></h2>
+    <ol><li><span class="nl"><code>New.grh</code> roept <code>entireL_ne_zero_of_primeError_le</code> aan (OneSidedCriterion.lean).</span><span class="en"><code>New.grh</code> calls <code>entireL_ne_zero_of_primeError_le</code> (OneSidedCriterion.lean).</span></li><li><span class="nl">Die vraagt een priemgetal <i>d</i> in de goede klasse met een kleine foutterm, en een nulvrij gebied voor de twist.</span><span class="en">That asks for a prime <i>d</i> in the right class with a small error term, and a zero-free region for the twist.</span></li><li><span class="nl">Het nulvrije gebied komt uit <code>exists_entireL_quadTwist_ne_zero</code>, dat leunt op <code>zero_density_quadTwist</code>: slechts O(x<sup>1−η/2</sup>) priemgetallen d ≤ x hebben een nulpunt met Re s ≥ ½ + 9η.</span><span class="en">The zero-free region comes from <code>exists_entireL_quadTwist_ne_zero</code>, which leans on <code>zero_density_quadTwist</code>: only O(x<sup>1−η/2</sup>) primes d ≤ x have a zero with Re s ≥ ½ + 9η.</span></li><li><span class="nl">Landau's lemma (<code>IsPolar.landau</code>) zet een eenzijdige schatting om in 'geen nulpunt rechts van β'.</span><span class="en">Landau's lemma (<code>IsPolar.landau</code>) turns a one-sided estimate into 'no zero right of β'.</span></li></ol><p class="src"><span class="nl">zelf gelezen: <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean">OneSidedCriterion</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean">ZeroFreeTwist</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean">PolarLandau</a></span><span class="en">read by me: <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean">OneSidedCriterion</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean">ZeroFreeTwist</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean">PolarLandau</a></span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Wat 'Known result' betekent</span><span class="en">What 'Known result' means</span></h2>
+    <p class="nl">Boven <code>zero_density_quadTwist</code> en Landau's lemma staat 'Known result: …'. Dat is een <b>verwijzing</b> naar een gepubliceerde stelling, geen aanname. De stellingen hebben in Lean een eigen bewijs; er is in de hele editie geen <code>sorry</code> of <code>axiom</code> (les 2.1). Wat bevestigd moet worden is of het Lean-bewijs echt bij die publicatie past: dat staat als open punt in riemann-rev.</p>
+    <p class="en">Above <code>zero_density_quadTwist</code> and Landau's lemma it says 'Known result: …'. That is a <b>reference</b> to a published theorem, not an assumption. In Lean these theorems have their own proofs; the whole edition has no <code>sorry</code> or <code>axiom</code> (lesson 2.1). What has yet to be confirmed is whether the Lean proof really matches that publication: that is an open item in riemann-rev.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Is dat 'de beslissende premisse'?</span><span class="en">Is that 'the decisive premise'?</span></h2>
+    <p class="nl">Dat de nulpuntstatistiek een centraal ingrediënt is, klopt met wat ik in de bron zie. Of het <b>het</b> beslissende is, is een kwestie van woordkeus. Het is een bewezen onderdeel, geen verborgen aanname: het wordt in de bron zelf bewezen. Het nieuwe werk zit in de foutschatting (les 1.4, stellingen A, B, C), die de twee andere ingrediënten laat samenwerken.</p>
+    <p class="en">That the zero statistic is a central ingredient matches what I see in the source. Whether it is <b>the</b> decisive one is a matter of wording. It is a proved component, not a hidden assumption: it is proved in the source itself. The new work is in the error estimate (lesson 1.4, theorems A, B, C), which makes the other ingredients work together.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat is 'Known result' boven een stelling?</span><span class="en">What is 'Known result' above a theorem?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">een extra axioma</span><span class="en">an extra axiom</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">een belofte voor later</span><span class="en">a promise for later</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">een verwijzing naar een gepubliceerde stelling die in Lean ook bewezen is</span><span class="en">a reference to a published theorem that is also proved in Lean</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waar komt het nulvrije gebied voor de twist vandaan?</span><span class="en">Where does the zero-free region for the twist come from?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">uit een nuldichtheidsstelling voor kwadratische twists</span><span class="en">from a zero-density theorem for quadratic twists</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">uit Mathlib's RiemannHypothesis</span><span class="en">from Mathlib's RiemannHypothesis</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">uit een axioma</span><span class="en">from an axiom</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat doet Landau's lemma hier?</span><span class="en">What does Landau's lemma do here?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">het maakt de statistiek</span><span class="en">it produces the statistic</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">het zet een eenzijdige schatting om in 'geen nulpunt rechts van β'</span><span class="en">it turns a one-sided estimate into 'no zero right of β'</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">het controleert het bewijs</span><span class="en">it checks the proof</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <div class="lesson-nav"><a href="l2-4.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l2-6.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>
