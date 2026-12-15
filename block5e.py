@@ -64,6 +64,18 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
         + P("Kort is hier niet hetzelfde als eenvoudig. Het bewijs is kort <i>opgeschreven</i>, maar het steunt op klassenlichamentheorie, Galois-representaties en p-adische Hodge-theorie, en het vraagt uren rekentijd om te controleren.",
             "Short is not the same as simple here. The proof is <i>written</i> short, but it rests on class field theory, Galois representations and p-adic Hodge theory, and it takes hours of computing to check.")
         + P("De zoektocht naar ongebruikte namen is een ondergrens: een korte naam die elders toevallig voorkomt, telt als gebruikt.", "The search for unused names is a lower bound: a short name that happens to occur elsewhere counts as used.", "caption"))
+    b += subject(6, "Hoeveel hiervan behandelt deze cursus?", "How much of this does the course cover?",
+        P("Eerlijk antwoord: <b>weinig, gemeten in regels</b>. Op 16 december 2026 heb ik geteld wat de lessen aanhalen:",
+          "Honest answer: <b>little, measured in lines</b>. On 16 December 2026 I counted what the lessons cite:")
+        + '<table class="nice"><tr><th>%s</th><th>%s</th></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr></table>' % (
+            N("Maat", "Measure"), N("Uitkomst", "Result"),
+            N("bronbestanden waar een les naar linkt", "source files a lesson links to"), N("31 van de 794 (3,9 %); daarin staat 5,2 % van de code", "31 of 794 (3.9%); they hold 5.2% of the code"),
+            N("stellingen en definities die een les bij naam noemt", "theorems and definitions a lesson names"), N("27 van de 10 951 (0,25 %); samen 0,6 % van de code", "27 of 10,951 (0.25%); together 0.6% of the code"),
+            N("mappen waarvan minstens één bestand voorkomt", "folders of which at least one file occurs"), N("14 van de 38", "14 of 38"),
+            N("bewijzen die ik stap voor stap heb gevolgd", "proofs I followed step by step"), N("een handvol korte, ruim onder 1 %", "a handful of short ones, well under 1%"))
+        + P("Maar regels zijn hier een scheve maat. De cursus volgt de <b>ruggengraat</b>: de hele keten van de Riemann-hypothese naar beneden (les 5.3 koppelt alle 17 lagen van de diepste keten aan een les), en van elk groot onderdeel staat de uitspraak en de rol erin. Wat ontbreekt is de <b>binnenkant</b>: waarom de bewijzen kloppen. Dat is 99 procent van de regels, en dat deel heeft nog geen mens gelezen.",
+            "But lines are a skewed measure here. The course follows the <b>spine</b>: the whole chain from the Riemann hypothesis downward (lesson 5.3 links all 17 layers of the deepest chain to a lesson), and for every large part its statement and role are in it. What is missing is the <b>inside</b>: why the proofs are right. That is 99 per cent of the lines, and no human has read that part yet.")
+        + P("Geteld met <code>tools/coverage.py</code> in de repository van deze cursus. Een bestand aanhalen of een stelling noemen is niet hetzelfde als haar bewijs uitleggen.", "Counted with <code>tools/coverage.py</code> in this course's repository. Citing a file or naming a theorem is not the same as explaining its proof.", "caption"))
     b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
         ("Hoeveel coderegels heeft de compacte editie?", "How many lines of code does the compact edition have?", "b",
          [("ongeveer 17 miljoen", "about 17 million"), ("ongeveer 76 000", "about 76,000"), ("ongeveer 800", "about 800")]),
