@@ -197,8 +197,53 @@ var lq=Math.log(n/d),sum=lq,rows='<tr><td>\u221e</td><td>'+lq.toFixed(4)+'</td><
 Object.keys(ps).map(Number).sort(function(a,b){return a-b;}).forEach(function(p){var v=(fn[p]||0)-(fd[p]||0);var t=-v*Math.log(p);sum+=t;rows+='<tr><td>p = '+p+'</td><td>'+t.toFixed(4)+'</td></tr>';});
 document.getElementById('pfout').innerHTML='<table class="nice"><tr><th>plaats / place</th><th>log |q|</th></tr>'+rows+'<tr><td><b>som / sum</b></td><td><b>'+(Math.abs(sum)<1e-9?'0':sum.toFixed(6))+'</b></td></tr></table>';}
 document.addEventListener('DOMContentLoaded',pf);"""
-    L["l3-4"] = page("3.4", "l3-3.html", None,
+    L["l3-4"] = page("3.4", "l3-3.html", "l3-5.html",
         ("Hoogten en de productformule", "Heights and the product formula"),
         ("Een maat voor de grootte van een familie getallen, en waarom de 1 niet negatief kan zijn.", "A measure of the size of a family of numbers, and why 1 cannot be negative."),
+        b, js, end=("Volgende: rijen, kolommen en de keten van liften", "Next: rows, columns and the chain of lifts"), status=STATUS3)
+
+    # ------------------------------------------------------------ 3.5
+    b = ""
+    b += subject(1, "Twee kanten: kolommen en rijen", "Two sides: columns and rows",
+        P("De gids van de compacte editie beschrijft twee soorten objecten. <b>Kolommen</b> zijn algebra\u00efsche vormen op een zogenoemde <i>definiete</i> groep U(<i>k</i>). <b>Rijen</b> zijn goede vormen (cuspvormen) op een <i>onbepaalde</i> groep U(<i>r</i>); die rijen zijn het doel. Je hoeft niet te weten wat \u2018definiet\u2019 en \u2018onbepaald\u2019 precies betekenen. Onthoud: er is een <b>kleine kant</b> met kolommen en een <b>grote doelkant</b> met rijen, en een lift brengt vormen van de ene naar de andere kant.",
+          "The guide of the compact edition describes two kinds of objects. <b>Columns</b> are algebraic forms on a so-called <i>definite</i> group U(<i>k</i>). <b>Rows</b> are good forms (cusp forms) on an <i>indefinite</i> group U(<i>r</i>); these rows are the target. You do not need to know exactly what \u2018definite\u2019 and \u2018indefinite\u2019 mean. Remember: there is a <b>small side</b> with columns and a <b>big target side</b> with rows, and a lift carries forms from one side to the other.")
+        + src('<a href="%sGUIDE.md">GUIDE.md, \u00a73 (de tabel met letters)</a> \u00b7 zelf gelezen', '<a href="%sGUIDE.md">GUIDE.md, \u00a73 (the table of letters)</a> \u00b7 read by me', GC))
+    b += subject(2, "Een keten van liften", "A chain of lifts",
+        P("Een <b>theta-lift</b> maakt uit een vorm op het ene object een vorm op een ander. Het bewijs doet dat niet één keer maar <i>m</i> keer achter elkaar, met <i>m</i> tussen \u221a<i>x</i> en 2\u221a<i>x</i>: een <b>keten</b>. Elke lift in de keten levert een vaste winst op. De bron zegt: elke lift wint <code>rowDim \u00b7 k \u00b7 U</code> op de triviale twist.",
+          "A <b>theta lift</b> makes a form on another object from a form on one object. The proof does this not once but <i>m</i> times in a row, with <i>m</i> between \u221a<i>x</i> and 2\u221a<i>x</i>: a <b>chain</b>. Every lift in the chain yields a fixed gain. The source says: each lift gains <code>rowDim \u00b7 k \u00b7 U</code> on the trivial twist.")
+        + P("Dat verklaart de naam van de hoofdgrootte uit les 3.2: <code>mainHeight</code> = <i>m</i> \u00b7 <i>k</i> \u00b7 <i>U</i>. Het is het aantal liften maal de winst per lift (per dimensie van de rijen).",
+            "That explains the name of the main amount from lesson 3.2: <code>mainHeight</code> = <i>m</i> \u00b7 <i>k</i> \u00b7 <i>U</i>. It is the number of lifts times the gain per lift (per dimension of the rows).")
+        + src('<a href="%sNew/Main.lean#L1-L115">Main.lean, de kop</a> \u00b7 <a href="%sNew/Endgame/ShortAndEnough.lean#L32">mainHeight, regel 32</a> \u00b7 zelf gelezen', '<a href="%sNew/Main.lean#L1-L115">Main.lean, the header</a> \u00b7 <a href="%sNew/Endgame/ShortAndEnough.lean#L32">mainHeight, line 32</a> \u00b7 read by me', GH, GH))
+    b += subject(3, "Waarom niet gewoon één lift?", "Why not just one lift?",
+        P("Er zijn twee kosten, zoals in les 1.4: een die kleiner wordt als <i>m</i> groeit (ongeveer <i>x</i>/<i>m</i>) en een die groter wordt (ongeveer <i>m</i>). Schuif <i>m</i> en kijk waar de som het kleinst is. <b>Alleen ter illustratie</b>: de echte kosten hebben extra factoren.",
+          "There are two costs, as in lesson 1.4: one that shrinks as <i>m</i> grows (about <i>x</i>/<i>m</i>) and one that grows (about <i>m</i>). Slide <i>m</i> and see where the sum is smallest. <b>Illustration only</b>: the real costs have extra factors.")
+        + '''<div class="figure"><div class="controls"><label>m: <input id="mm" type="range" min="10" max="1000" step="10" value="100" oninput="chain()"> <b id="mv">100</b></label>
+        <label>x = 10 000</label></div>
+        <div class="stat-row"><div class="stat">x/m: <b id="c1">\u2013</b></div><div class="stat">m: <b id="c2">\u2013</b></div><div class="stat">%s <b id="c3">\u2013</b></div></div>
+        <p id="ct" class="caption"></p></div>''' % N("som:", "sum:"))
+    b += subject(4, "De zaagschommel", "The seesaw",
+        P("De sleutel is de <b>seesaw-identiteit</b> (zaagschommel). In de bron staat, in mijn eigen woorden: de keten van liften van een kolom <i>φ</i> aan de kleine kant is een <b>vaste constante</b> (niet nul, onafhankelijk van <i>φ</i> en van de twist) maal de keten van liften van de <b>Poincar\u00e9-reeks</b> van <i>φ</i> aan de grote kant. Het is hetzelfde resultaat, op twee manieren berekend, zoals twee kinderen op een schommel dezelfde balk delen.",
+          "The key is the <b>seesaw identity</b>. The source says, in my own words: the chain of lifts of a column <i>φ</i> on the small side is a <b>fixed constant</b> (non-zero, independent of <i>φ</i> and of the twist) times the chain of lifts of the <b>Poincar\u00e9 series</b> of <i>φ</i> on the big side. It is the same result, computed in two ways, like two children sharing one plank on a seesaw.")
+        + P("Elke kant geeft iets anders. Aan de kolommenkant geven de \u2018jets\u2019 (een soort afgeleiden) <b>grootte en deelbaarheid</b>: dat is stelling A. Aan de rijenkant vult de Poincar\u00e9-reeks <b>de rijen</b>: dat is stelling B. De bron zegt het zo: \u2018with jets giving size and divisibility and the series giving the filling of the rows\u2019.",
+            "Each side gives something different. On the column side the \u2018jets\u2019 (a kind of derivatives) give <b>size and divisibility</b>: that is theorem A. On the row side the Poincar\u00e9 series fills <b>the rows</b>: that is theorem B. The source puts it like this: \u2018with jets giving size and divisibility and the series giving the filling of the rows\u2019.", "caption")
+        + src('<a href="%sNew/Seesaw/SeesawTheorem.lean#L1-L27">SeesawTheorem.lean, de kop</a> \u00b7 zelf gelezen', '<a href="%sNew/Seesaw/SeesawTheorem.lean#L1-L27">SeesawTheorem.lean, the header</a> \u00b7 read by me', GH))
+    b += subject(5, "Wat bekend is en wat nieuw", "What is known and what is new",
+        P("In de kop noemt de bron wat al bekend is: dat een Bessel- of Fourier\u2013Jacobi-periode een theta-lift overleeft, lokaal en globaal, en dat perioden op definiete groepen eindige sommen over nevenklassen zijn. De bron noemt hierbij verwant werk van onder meer B. Wang (2025), Gomez\u2013Zhu (2014) en Gan\u2013Ichino (2016). Wat nieuw is, is het samenvoegen tot één keten met beheersbare noemers.",
+          "In the header the source names what is already known: that a Bessel or Fourier\u2013Jacobi period survives a theta lift, locally and globally, and that periods on definite groups are finite sums over cosets. The source names related work here by, among others, B. Wang (2025), Gomez\u2013Zhu (2014) and Gan\u2013Ichino (2016). What is new is putting these together into one chain with controllable denominators.")
+        + P("Of dat \u2018nieuw\u2019 klopt, kan ik niet beoordelen: ik geef alleen weer wat de bron over zichzelf zegt.", "Whether \u2018new\u2019 is right I cannot judge: I only report what the source says about itself.", "caption"))
+    b += subject("\u2713", "Controleer jezelf", "Check yourself", quiz([
+        ("Wat is een kolom in de bron?", "What is a column in the source?", "a",
+         [("een algebra\u00efsche vorm op een definiete groep (de kleine kant)", "an algebraic form on a definite group (the small side)"), ("een kolom van een tabel", "a column of a table"), ("een priemgetal", "a prime")]),
+        ("Waaruit bestaat de hoofdgrootte h_main?", "What does the main amount h_main consist of?", "c",
+         [("de restfout", "the remainder"), ("het budget", "the budget"), ("het aantal liften m maal de winst per lift k \u00b7 U", "the number of lifts m times the gain per lift k \u00b7 U")]),
+        ("Wat zegt de seesaw-identiteit?", "What does the seesaw identity say?", "b",
+         [("alle liften zijn nul", "all lifts are zero"), ("dezelfde keten kun je langs twee kanten berekenen, tot op een vaste constante", "the same chain can be computed from two sides, up to a fixed constant"), ("er is maar één lift", "there is only one lift")])]))
+    js = """function chain(){var m=parseInt(document.getElementById('mm').value,10),x=10000;document.getElementById('mv').textContent=m;
+var a=x/m;document.getElementById('c1').textContent=a.toFixed(0);document.getElementById('c2').textContent=m;document.getElementById('c3').textContent=(a+m).toFixed(0);
+var near=Math.abs(m-100)<=10;document.getElementById('ct').innerHTML='<span class="nl">'+(near?'Hier is de som het kleinst: m is ongeveer \u221ax = 100.':'Een kant is hier veel groter dan de andere. Probeer m dichter bij 100.')+'</span><span class="en">'+(near?'The sum is smallest here: m is about \u221ax = 100.':'One side is much larger than the other here. Try m closer to 100.')+'</span>';}
+document.addEventListener('DOMContentLoaded',chain);"""
+    L["l3-5"] = page("3.5", "l3-4.html", None,
+        ("Rijen, kolommen en de keten van liften", "Rows, columns and the chain of lifts"),
+        ("De twee kanten van het bewijs, een keten van theta-liften en de zaagschommel die ze verbindt.", "The two sides of the proof, a chain of theta lifts and the seesaw that connects them."),
         b, js, end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=STATUS3)
     return L

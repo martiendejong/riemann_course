@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.5 · Rijen, kolommen en de keten van liften</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>3.5</b></div>
+    <h1 class="nl">Rijen, kolommen en de keten van liften</h1><h1 class="en">Rows, columns and the chain of lifts</h1>
+    <p class="lead nl">De twee kanten van het bewijs, een keten van theta-liften en de zaagschommel die ze verbindt.</p><p class="lead en">The two sides of the proof, a chain of theta lifts and the seesaw that connects them.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les beschrijft wat de Lean-tekst zegt (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). De bewijzen zelf heb ik niet doorgewerkt, dus ik leg uit wat er staat en waarvoor het dient, niet waarom het waar is. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson describes what the Lean text says (commit <code>72fead1</code>, read as text, nothing built). I have not worked through the proofs, so I explain what is stated and what it is for, not why it is true. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Twee kanten: kolommen en rijen</span><span class="en">Two sides: columns and rows</span></h2>
+    <p class="nl">De gids van de compacte editie beschrijft twee soorten objecten. <b>Kolommen</b> zijn algebraïsche vormen op een zogenoemde <i>definiete</i> groep U(<i>k</i>). <b>Rijen</b> zijn goede vormen (cuspvormen) op een <i>onbepaalde</i> groep U(<i>r</i>); die rijen zijn het doel. Je hoeft niet te weten wat ‘definiet’ en ‘onbepaald’ precies betekenen. Onthoud: er is een <b>kleine kant</b> met kolommen en een <b>grote doelkant</b> met rijen, en een lift brengt vormen van de ene naar de andere kant.</p>
+    <p class="en">The guide of the compact edition describes two kinds of objects. <b>Columns</b> are algebraic forms on a so-called <i>definite</i> group U(<i>k</i>). <b>Rows</b> are good forms (cusp forms) on an <i>indefinite</i> group U(<i>r</i>); these rows are the target. You do not need to know exactly what ‘definite’ and ‘indefinite’ mean. Remember: there is a <b>small side</b> with columns and a <b>big target side</b> with rows, and a lift carries forms from one side to the other.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md">GUIDE.md, §3 (de tabel met letters)</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md">GUIDE.md, §3 (the table of letters)</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Een keten van liften</span><span class="en">A chain of lifts</span></h2>
+    <p class="nl">Een <b>theta-lift</b> maakt uit een vorm op het ene object een vorm op een ander. Het bewijs doet dat niet één keer maar <i>m</i> keer achter elkaar, met <i>m</i> tussen √<i>x</i> en 2√<i>x</i>: een <b>keten</b>. Elke lift in de keten levert een vaste winst op. De bron zegt: elke lift wint <code>rowDim · k · U</code> op de triviale twist.</p>
+    <p class="en">A <b>theta lift</b> makes a form on another object from a form on one object. The proof does this not once but <i>m</i> times in a row, with <i>m</i> between √<i>x</i> and 2√<i>x</i>: a <b>chain</b>. Every lift in the chain yields a fixed gain. The source says: each lift gains <code>rowDim · k · U</code> on the trivial twist.</p><p class="nl">Dat verklaart de naam van de hoofdgrootte uit les 3.2: <code>mainHeight</code> = <i>m</i> · <i>k</i> · <i>U</i>. Het is het aantal liften maal de winst per lift (per dimensie van de rijen).</p>
+    <p class="en">That explains the name of the main amount from lesson 3.2: <code>mainHeight</code> = <i>m</i> · <i>k</i> · <i>U</i>. It is the number of lifts times the gain per lift (per dimension of the rows).</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L1-L115">Main.lean, de kop</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L32">mainHeight, regel 32</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L1-L115">Main.lean, the header</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L32">mainHeight, line 32</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Waarom niet gewoon één lift?</span><span class="en">Why not just one lift?</span></h2>
+    <p class="nl">Er zijn twee kosten, zoals in les 1.4: een die kleiner wordt als <i>m</i> groeit (ongeveer <i>x</i>/<i>m</i>) en een die groter wordt (ongeveer <i>m</i>). Schuif <i>m</i> en kijk waar de som het kleinst is. <b>Alleen ter illustratie</b>: de echte kosten hebben extra factoren.</p>
+    <p class="en">There are two costs, as in lesson 1.4: one that shrinks as <i>m</i> grows (about <i>x</i>/<i>m</i>) and one that grows (about <i>m</i>). Slide <i>m</i> and see where the sum is smallest. <b>Illustration only</b>: the real costs have extra factors.</p><div class="figure"><div class="controls"><label>m: <input id="mm" type="range" min="10" max="1000" step="10" value="100" oninput="chain()"> <b id="mv">100</b></label>
+        <label>x = 10 000</label></div>
+        <div class="stat-row"><div class="stat">x/m: <b id="c1">–</b></div><div class="stat">m: <b id="c2">–</b></div><div class="stat"><span class="nl">som:</span><span class="en">sum:</span> <b id="c3">–</b></div></div>
+        <p id="ct" class="caption"></p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">De zaagschommel</span><span class="en">The seesaw</span></h2>
+    <p class="nl">De sleutel is de <b>seesaw-identiteit</b> (zaagschommel). In de bron staat, in mijn eigen woorden: de keten van liften van een kolom <i>φ</i> aan de kleine kant is een <b>vaste constante</b> (niet nul, onafhankelijk van <i>φ</i> en van de twist) maal de keten van liften van de <b>Poincaré-reeks</b> van <i>φ</i> aan de grote kant. Het is hetzelfde resultaat, op twee manieren berekend, zoals twee kinderen op een schommel dezelfde balk delen.</p>
+    <p class="en">The key is the <b>seesaw identity</b>. The source says, in my own words: the chain of lifts of a column <i>φ</i> on the small side is a <b>fixed constant</b> (non-zero, independent of <i>φ</i> and of the twist) times the chain of lifts of the <b>Poincaré series</b> of <i>φ</i> on the big side. It is the same result, computed in two ways, like two children sharing one plank on a seesaw.</p><p class="nl caption">Elke kant geeft iets anders. Aan de kolommenkant geven de ‘jets’ (een soort afgeleiden) <b>grootte en deelbaarheid</b>: dat is stelling A. Aan de rijenkant vult de Poincaré-reeks <b>de rijen</b>: dat is stelling B. De bron zegt het zo: ‘with jets giving size and divisibility and the series giving the filling of the rows’.</p>
+    <p class="en caption">Each side gives something different. On the column side the ‘jets’ (a kind of derivatives) give <b>size and divisibility</b>: that is theorem A. On the row side the Poincaré series fills <b>the rows</b>: that is theorem B. The source puts it like this: ‘with jets giving size and divisibility and the series giving the filling of the rows’.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean#L1-L27">SeesawTheorem.lean, de kop</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Seesaw/SeesawTheorem.lean#L1-L27">SeesawTheorem.lean, the header</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat bekend is en wat nieuw</span><span class="en">What is known and what is new</span></h2>
+    <p class="nl">In de kop noemt de bron wat al bekend is: dat een Bessel- of Fourier–Jacobi-periode een theta-lift overleeft, lokaal en globaal, en dat perioden op definiete groepen eindige sommen over nevenklassen zijn. De bron noemt hierbij verwant werk van onder meer B. Wang (2025), Gomez–Zhu (2014) en Gan–Ichino (2016). Wat nieuw is, is het samenvoegen tot één keten met beheersbare noemers.</p>
+    <p class="en">In the header the source names what is already known: that a Bessel or Fourier–Jacobi period survives a theta lift, locally and globally, and that periods on definite groups are finite sums over cosets. The source names related work here by, among others, B. Wang (2025), Gomez–Zhu (2014) and Gan–Ichino (2016). What is new is putting these together into one chain with controllable denominators.</p><p class="nl caption">Of dat ‘nieuw’ klopt, kan ik niet beoordelen: ik geef alleen weer wat de bron over zichzelf zegt.</p>
+    <p class="en caption">Whether ‘new’ is right I cannot judge: I only report what the source says about itself.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat is een kolom in de bron?</span><span class="en">What is a column in the source?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">een algebraïsche vorm op een definiete groep (de kleine kant)</span><span class="en">an algebraic form on a definite group (the small side)</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">een kolom van een tabel</span><span class="en">a column of a table</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">een priemgetal</span><span class="en">a prime</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waaruit bestaat de hoofdgrootte h_main?</span><span class="en">What does the main amount h_main consist of?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">de restfout</span><span class="en">the remainder</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">het budget</span><span class="en">the budget</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">het aantal liften m maal de winst per lift k · U</span><span class="en">the number of lifts m times the gain per lift k · U</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat zegt de seesaw-identiteit?</span><span class="en">What does the seesaw identity say?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">alle liften zijn nul</span><span class="en">all lifts are zero</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">dezelfde keten kun je langs twee kanten berekenen, tot op een vaste constante</span><span class="en">the same chain can be computed from two sides, up to a fixed constant</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">er is maar één lift</span><span class="en">there is only one lift</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-4.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+function chain(){var m=parseInt(document.getElementById('mm').value,10),x=10000;document.getElementById('mv').textContent=m;
+var a=x/m;document.getElementById('c1').textContent=a.toFixed(0);document.getElementById('c2').textContent=m;document.getElementById('c3').textContent=(a+m).toFixed(0);
+var near=Math.abs(m-100)<=10;document.getElementById('ct').innerHTML='<span class="nl">'+(near?'Hier is de som het kleinst: m is ongeveer √x = 100.':'Een kant is hier veel groter dan de andere. Probeer m dichter bij 100.')+'</span><span class="en">'+(near?'The sum is smallest here: m is about √x = 100.':'One side is much larger than the other here. Try m closer to 100.')+'</span>';}
+document.addEventListener('DOMContentLoaded',chain);
+</script>
+</body>
+</html>
