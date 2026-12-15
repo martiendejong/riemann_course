@@ -65,8 +65,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
          [("in het midden, rond laag 8 en 9", "in the middle, around layers 8 and 9"), ("bovenaan", "at the top"), ("onderaan", "at the bottom")]),
         ("Welk vakgebied is het grootst volgens het rapport?", "Which field is the largest according to the report?", "c",
          [("analytische getaltheorie", "analytic number theory"), ("analyse", "analysis"), ("automorfe vormen en de theta-correspondentie", "automorphic forms and the theta correspondence")])]))
-    L["l5-3"] = page("5.3", "l5-2.html", None,
+    L["l5-3"] = page("5.3", "l5-2.html", "l5-4.html",
         ("Het bewijs in 17 lagen", "The proof in 17 layers"),
         ("Hoe het bewijs er als een stapel lagen uitziet, de diepste keten, en hoe je zelf verder leest.", "What the proof looks like as a stack of layers, the deepest chain, and how to read on yourself."),
-        b, "", end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=STATUS5)
+        b, "", end=("Volgende: wat er bestaat en hoe je bijdraagt", "Next: what exists and how to contribute"), status=STATUS5)
     return L
