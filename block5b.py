@@ -64,8 +64,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
          [("een axioma", "an axiom"), ("dat het bewijs ontbreekt", "that the proof is missing"), ("een verwijzing naar een gepubliceerde stelling die ook in Lean bewezen is", "a reference to a published theorem that is also proved in Lean")]),
         ("Hoeveel declaraties staan er in de catalogus van riemann-rev?", "How many declarations are in riemann-rev's catalogue?", "b",
          [("117", "117"), ("2 944", "2,944"), ("794", "794")])]))
-    L["l5-2"] = page("5.2", "l5-1.html", None,
+    L["l5-2"] = page("5.2", "l5-1.html", "l5-3.html",
         ("Lib en New", "Lib and New"),
         ("Wat achtergrond is en wat het eigenlijke argument, met aantallen en een kaart naar de lessen.", "What is background and what is the argument itself, with counts and a map to the lessons."),
-        b, "", end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=STATUS5)
+        b, "", end=("Volgende: het bewijs in 17 lagen", "Next: the proof in 17 layers"), status=STATUS5)
     return L
