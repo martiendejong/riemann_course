@@ -64,8 +64,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
          [("een Hodge–Tate-gewicht", "a Hodge–Tate weight"), ("een fout in het bewijs", "an error in the proof"), ("een sprong in de grafiek van ζ", "a jump in the graph of ζ")]),
         ("Waarom is een rangvrije exponent nuttig volgens mijn lezing?", "Why is a rank-free exponent useful in my reading?", "b",
          [("omdat de rang klein is", "because the rank is small"), ("omdat de rang ongeveer x⁵ groeit en kosten daar niet van mogen afhangen", "because the rank grows about x⁵ and costs must not depend on it"), ("omdat Lean het eist", "because Lean demands it")])]))
-    L["l4-2"] = page("4.2", "l4-1.html", "l5-1.html",
+    L["l4-2"] = page("4.2", "l4-1.html", "l4-3.html",
         ("Kristallijne verliezen en Kisin-modules", "Crystalline losses and Kisin modules"),
         ("Hoe het bewijs het verlies bij kleine priemgetallen begrenst, en waarom de kosten niet van rang of vertakking mogen afhangen.", "How the proof bounds the loss at small primes, and why the costs must not depend on rank or ramification."),
-        b, "", end=("Volgende: blok 5, zelf lezen", "Next: block 5, reading it yourself"), status=STATUS4)
+        b, "", end=("Volgende: Ribet, Taylor\u2013Wiles en de even klassen", "Next: Ribet, Taylor\u2013Wiles and the even classes"), status=STATUS4)
     return L

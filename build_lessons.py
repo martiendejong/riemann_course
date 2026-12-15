@@ -280,11 +280,12 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block3, block4, block4b, block5, block5b, glossary
+import block2, block3, block4, block4b, block4c, block5, block5b, glossary
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4b.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block4c.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5b.build(N, P, subject, quiz, page, PIN, GH, RR))
 
@@ -294,7 +295,7 @@ ROADMAP = (
     P("Nog niet geschreven. De volgorde volgt de hoofdstukken van riemann-rev (zie les 1.5). Deze delen blijven beschrijvend: wat elk resultaat zegt, waarvoor het dient en waar je het kunt lezen. Afleiden doen we hier niet. De lijst wordt bijgewerkt zodra er iets verandert in de bronnen.",
       "Not written yet. The order follows riemann-rev's chapters (see lesson 1.5). These parts stay descriptive: what each result says, what it is for and where to read it. We do not derive anything here. The list is updated whenever something changes in the sources.", "caption")
     + '<p><b>%s</b>: %s</p>' % (N("Rest van blok 3", "Rest of block 3"), N("de bewijsidee van stelling A (V), van stelling B (VI), en van stelling C (VII)", "the idea behind the proof of theorem A (V), of theorem B (VI), and of theorem C (VII)"))
-    + '<p><b>%s</b>: %s</p>' % (N("Blok 4 (5 lessen)", "Block 4 (5 lessons)"), N("Galois-representaties, Iwasawa-theorie en het venster, Taylor\u2013Wiles-priemgetallen, de automorfe basis (hoofdstuk VIII; lessen 4.1 en 4.2 over twists, Selmer-groepen en kristallijne verliezen zijn geschreven)", "Galois representations, Iwasawa theory and the window, Taylor\u2013Wiles primes, the automorphic foundation (chapter VIII; lessons 4.1 and 4.2 on twists, Selmer groups and crystalline losses are written)"))
+    + '<p><b>%s</b>: %s</p>' % (N("Rest van blok 4 (2 lessen)", "Rest of block 4 (2 lessons)"), N("Galois-representaties in gewone taal en de automorfe basis (hoofdstuk VIII; lessen 4.1 tot en met 4.3 over twists, Selmer-groepen, kristallijne verliezen en Ribet en Taylor\u2013Wiles zijn geschreven; Iwasawa-theorie als aparte les vervalt, zie les 4.3)", "Galois representations in plain language and the automorphic foundation (chapter VIII; lessons 4.1 to 4.3 on twists, Selmer groups, crystalline losses and Ribet and Taylor\u2013Wiles are written; Iwasawa theory as a separate lesson is dropped, see lesson 4.3)"))
     + '<p><b>%s</b>: %s</p>' % (N("Rest van blok 5 (2 lessen)", "Rest of block 5 (2 lessons)"), N("de 17 lagen, wat anderen al hebben gemaakt en hoe je kunt bijdragen", "the 17 layers, what others have already made and how you can contribute")))
 
 
@@ -316,7 +317,8 @@ def idx():
           ("l3-4.html", "3.4", "Hoogten en de productformule", "Heights and the product formula"),
           ("l3-5.html", "3.5", "Rijen, kolommen en de keten van liften", "Rows, columns and the chain of lifts")]
     b4 = [("l4-1.html", "4.1", "Twists, congruenties en Selmer-groepen", "Twists, congruences and Selmer groups"),
-          ("l4-2.html", "4.2", "Kristallijne verliezen en Kisin-modules", "Crystalline losses and Kisin modules")]
+          ("l4-2.html", "4.2", "Kristallijne verliezen en Kisin-modules", "Crystalline losses and Kisin modules"),
+          ("l4-3.html", "4.3", "Ribet, Taylor\u2013Wiles en de even klassen", "Ribet, Taylor\u2013Wiles and the even classes")]
     b5 = [("l5-1.html", "5.1", "Een Lean-regel lezen", "Reading a Lean line"),
           ("l5-2.html", "5.2", "Lib en New", "Lib and New")]
 
