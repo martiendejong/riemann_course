@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 5.2 · Lib en New</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>5.2</b></div>
+    <h1 class="nl">Lib en New</h1><h1 class="en">Lib and New</h1>
+    <p class="lead nl">Wat achtergrond is en wat het eigenlijke argument, met aantallen en een kaart naar de lessen.</p><p class="lead en">What is background and what is the argument itself, with counts and a map to the lessons.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. De aantallen in deze les heb ik met een tekstzoekopdracht in de gepinde bron geteld (commit <code>72fead1</code>); dat is niet hetzelfde als Lean's eigen telling en kan afwijken. Niets is gebouwd. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. I counted the numbers in this lesson with a text search in the pinned source (commit <code>72fead1</code>); that is not the same as Lean's own count and may differ. Nothing was built. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Twee mappen</span><span class="en">Two folders</span></h2>
+    <p class="nl">De broncode van de compacte editie staat in twee mappen. <code>src/Lib</code> bevat <b>achtergrond</b> die Mathlib (de grote bibliotheek van Lean) niet heeft, in de vorm die hier nodig is. <code>src/New</code> bevat het <b>eigenlijke argument</b>. Dat verschil is nuttig voor een lezer: <code>Lib</code> is vooral bekende wiskunde in Lean gezet, <code>New</code> is wat dit bewijs nieuw maakt.</p>
+    <p class="en">The source code of the compact edition is in two folders. <code>src/Lib</code> holds <b>background</b> that Mathlib (Lean's large library) does not have, in the form needed here. <code>src/New</code> holds the <b>argument itself</b>. That difference is useful to a reader: <code>Lib</code> is mostly known mathematics put into Lean, <code>New</code> is what makes this proof new.</p><table class="nice"><tr><th></th><th><span class="nl">bestanden</span><span class="en">files</span></th><th><span class="nl">regels (met commentaar)</span><span class="en">lines (with comments)</span></th></tr><tr><td><code>Lib</code></td><td>573</td><td>77 850</td></tr><tr><td><code>New</code></td><td>219</td><td>34 948</td></tr></table><p class="src"><span class="nl">de gids: <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md">GUIDE.md, §2</a> · aantallen zelf geteld in de gepinde bron</span><span class="en">the guide: <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md">GUIDE.md, §2</a> · numbers counted by me in the pinned source</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Wat in Lib zit</span><span class="en">What is in Lib</span></h2>
+    <p class="nl">De gids zegt dat <code>Lib</code> achtergrond bewijst die in Mathlib ontbreekt, ‘van klassenlichamentheorie tot Galois-representaties van eigenvormen’. Zestien deelmappen; hieronder het aantal bestanden:</p>
+    <p class="en">The guide says <code>Lib</code> proves background missing from Mathlib, ‘from class field theory to Galois representations of eigenforms’. Sixteen subfolders; below the number of files:</p><div class="figure"><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">General</span><span style="display:inline-block;height:.9em;background:#4a9;width:70.0%"></span><span style="font-size:.85em">82</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">Weil</span><span style="display:inline-block;height:.9em;background:#4a9;width:57.2%"></span><span style="font-size:.85em">67</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">Adelic</span><span style="display:inline-block;height:.9em;background:#4a9;width:47.8%"></span><span style="font-size:.85em">56</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">ClassField</span><span style="display:inline-block;height:.9em;background:#4a9;width:47.0%"></span><span style="font-size:.85em">55</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">Shimura</span><span style="display:inline-block;height:.9em;background:#4a9;width:44.4%"></span><span style="font-size:.85em">52</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">DiscreteSeries</span><span style="display:inline-block;height:.9em;background:#4a9;width:42.7%"></span><span style="font-size:.85em">50</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">Cohomology</span><span style="display:inline-block;height:.9em;background:#4a9;width:38.4%"></span><span style="font-size:.85em">45</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">PadicHodge</span><span style="display:inline-block;height:.9em;background:#4a9;width:31.6%"></span><span style="font-size:.85em">37</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">GaloisRep</span><span style="display:inline-block;height:.9em;background:#4a9;width:27.3%"></span><span style="font-size:.85em">32</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">PadicComparison</span><span style="display:inline-block;height:.9em;background:#4a9;width:20.5%"></span><span style="font-size:.85em">24</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">LocalGL</span><span style="display:inline-block;height:.9em;background:#4a9;width:19.6%"></span><span style="font-size:.85em">23</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">GLn</span><span style="display:inline-block;height:.9em;background:#4a9;width:13.7%"></span><span style="font-size:.85em">16</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">SiegelWeil</span><span style="display:inline-block;height:.9em;background:#4a9;width:11.1%"></span><span style="font-size:.85em">13</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">CM</span><span style="display:inline-block;height:.9em;background:#4a9;width:9.4%"></span><span style="font-size:.85em">11</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">Cyclotomic</span><span style="display:inline-block;height:.9em;background:#4a9;width:4.3%"></span><span style="font-size:.85em">5</span></div><div style="display:flex;align-items:center;gap:.6em;margin:2px 0"><span style="width:9.5em;font-family:monospace;font-size:.85em">Analytic</span><span style="display:inline-block;height:.9em;background:#4a9;width:4.3%"></span><span style="font-size:.85em">5</span></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Wat in New zit, en waar je het in de lessen vindt</span><span class="en">What is in New, and where you find it in the lessons</span></h2>
+    <table class="nice"><tr><th><span class="nl">Map</span><span class="en">Folder</span></th><th><span class="nl">Waar</span><span class="en">Where</span></th></tr>
+        <tr><td><code>New/Main.lean</code>, <code>New/Endgame</code></td><td><span class="nl">de spil en de laatste stappen (lessen 1.3 tot 1.5, 3.2 en 3.3)</span><span class="en">the spine and the last steps (lessons 1.3 to 1.5, 3.2 and 3.3)</span></td></tr>
+        <tr><td><code>New/Data</code></td><td><span class="nl">de gegevens (les 3.1)</span><span class="en">the data (lesson 3.1)</span></td></tr>
+        <tr><td><code>New/Heights</code></td><td><span class="nl">hoogten en de productformule (les 3.4)</span><span class="en">heights and the product formula (lesson 3.4)</span></td></tr>
+        <tr><td><code>New/Seesaw</code>, <code>New/Columns</code>, <code>New/Rows</code></td><td><span class="nl">rijen, kolommen en de keten van liften (les 3.5)</span><span class="en">rows, columns and the chain of lifts (lesson 3.5)</span></td></tr>
+        <tr><td><code>New/Selmer</code>, <code>New/Patching</code></td><td><span class="nl">twists, congruenties en Selmer-groepen (les 4.1)</span><span class="en">twists, congruences and Selmer groups (lesson 4.1)</span></td></tr>
+        <tr><td><code>New/Lift</code></td><td><span class="nl">kristallijne verliezen en Kisin-modules (les 4.2)</span><span class="en">crystalline losses and Kisin modules (lesson 4.2)</span></td></tr></table><p class="nl caption">De andere mappen van <code>New</code> (Core, Curve, DiscreteSeries, Exchange, Filling, Forms, GaloisRep, RealPlace, SiegelWeil, Trace, TwistedHecke, Weil) komen nog niet in een les voor.</p>
+    <p class="en caption">The other folders of <code>New</code> (Core, Curve, DiscreteSeries, Exchange, Filling, Forms, GaloisRep, RealPlace, SiegelWeil, Trace, TwistedHecke, Weil) do not occur in a lesson yet.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">‘Known result’</span><span class="en">‘Known result’</span></h2>
+    <p class="nl">Boven veel stellingen staat ‘Known result: …’ (les 2.5). Dat is een <b>verwijzing naar een gepubliceerde stelling</b>, die in Lean ook een eigen bewijs heeft. Mijn telling: <b>382</b> van die vermeldingen in <code>Lib</code> en <b>14</b> in <code>New</code>. Het meeste is dus bekende wiskunde in Lean; het nieuwe zit vooral in <code>New</code>.</p>
+    <p class="en">Above many theorems it says ‘Known result: …’ (lesson 2.5). That is a <b>reference to a published theorem</b>, which also has its own proof in Lean. My count: <b>382</b> such mentions in <code>Lib</code> and <b>14</b> in <code>New</code>. So most of it is known mathematics in Lean; what is new sits mostly in <code>New</code>.</p><p class="nl caption">Ik heb ook de stellingen en lemma's geteld (alleen regels die er mee beginnen): ongeveer <b>4 719</b> in <code>Lib</code> en <b>1 481</b> in <code>New</code>. Dat is mijn eigen telling, niet die van Lean.</p>
+    <p class="en caption">I also counted theorems and lemmas (only lines that start with them): about <b>4,719</b> in <code>Lib</code> and <b>1,481</b> in <code>New</code>. That is my own count, not Lean's.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">De catalogus van riemann-rev</span><span class="en">The riemann-rev catalogue</span></h2>
+    <p class="nl">Het leesproject heeft elke achtergrondverklaring uit <code>Lib</code> die het argument bij naam gebruikt, in een <b>catalogus</b> gezet: 2 944 stuks volgens <code>MANIFEST.json</code>. Elk is ingedeeld als definitie, elementair lemma, benoemde stelling of substantieel resultaat. Voor de benoemde stellingen is vergeleken hoe de formele stelling zich verhoudt tot de gepubliceerde. Van 117 is de plaats in de literatuur nog niet bevestigd (zo telde ik eerder in de catalogus).</p>
+    <p class="en">The reading project has put every background declaration from <code>Lib</code> that the argument uses by name into a <b>catalogue</b>: 2,944 of them according to <code>MANIFEST.json</code>. Each is classified as a definition, an elementary lemma, a named theorem or a substantial result. For the named theorems it was compared how the formal statement relates to the published one. For 117 the place in the literature is not yet confirmed (so I counted earlier in the catalogue).</p><p class="src"><span class="nl"><a href="https://github.com/nasqret/riemann-rev/blob/main/writeup/MANIFEST.json">MANIFEST.json</a> · <a href="https://nasqret.github.io/riemann-rev/writeup/catalogue-full.pdf">catalogue-full.pdf</a></span><span class="en"><a href="https://github.com/nasqret/riemann-rev/blob/main/writeup/MANIFEST.json">MANIFEST.json</a> · <a href="https://nasqret.github.io/riemann-rev/writeup/catalogue-full.pdf">catalogue-full.pdf</a></span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat zit er vooral in Lib?</span><span class="en">What is mostly in Lib?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">achtergrond die Mathlib niet heeft</span><span class="en">background that Mathlib does not have</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">het eigenlijke nieuwe argument</span><span class="en">the actual new argument</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">alleen commentaar</span><span class="en">only comments</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat betekent ‘Known result’ boven een stelling?</span><span class="en">What does ‘Known result’ above a theorem mean?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">een axioma</span><span class="en">an axiom</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">dat het bewijs ontbreekt</span><span class="en">that the proof is missing</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">een verwijzing naar een gepubliceerde stelling die ook in Lean bewezen is</span><span class="en">a reference to a published theorem that is also proved in Lean</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Hoeveel declaraties staan er in de catalogus van riemann-rev?</span><span class="en">How many declarations are in riemann-rev's catalogue?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">117</span><span class="en">117</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">2 944</span><span class="en">2,944</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">794</span><span class="en">794</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l5-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

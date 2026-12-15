@@ -63,8 +63,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
          [("ja, altijd", "yes, always"), ("nee, ze kan fout zijn zonder dat Lean het merkt", "no, it can be wrong without Lean noticing"), ("alleen op maandag", "only on Mondays")])]))
     js = """function lx(el){var o=document.getElementById('lxout');var n=document.querySelectorAll('.lp');for(var i=0;i<n.length;i++)n[i].style.background='';el.style.background='rgba(120,200,160,.35)';
 o.innerHTML='<span class="nl">'+el.getAttribute('data-nl')+'</span><span class="en">'+el.getAttribute('data-en')+'</span>';}"""
-    L["l5-1"] = page("5.1", "l4-2.html", None,
+    L["l5-1"] = page("5.1", "l4-2.html", "l5-2.html",
         ("Een Lean-regel lezen", "Reading a Lean line"),
         ("Hoe je een echte regel uit het bewijs in stukken leest, en hoe je ziet of er iets wordt aangenomen.", "How to read a real line from the proof in pieces, and how to see whether something is assumed."),
-        b, js, end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=STATUS5)
+        b, js, end=("Volgende: Lib en New", "Next: Lib and New"), status=STATUS5)
     return L
