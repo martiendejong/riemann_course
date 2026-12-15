@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.1 · De gegevens: het toneel</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>3.1</b></div>
+    <h1 class="nl">De gegevens: het toneel</h1><h1 class="en">The data: setting the stage</h1>
+    <p class="lead nl">Welke getallen en schalen het bewijs vastlegt voor het echt begint.</p><p class="lead en">Which numbers and scales the proof fixes before it really starts.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les beschrijft wat de Lean-tekst zegt (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). De bewijzen zelf heb ik niet doorgewerkt, dus ik leg uit wat er staat en waarvoor het dient, niet waarom het waar is. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson describes what the Lean text says (commit <code>72fead1</code>, read as text, nothing built). I have not worked through the proofs, so I explain what is stated and what it is for, not why it is true. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Het toneel wordt klaargezet</span><span class="en">Setting the stage</span></h2>
+    <p class="nl">Voor het bewijs echt begint, kiest men een aantal dingen vast: een getal <i>N</i>₀, een priemgetal <i>d</i>, een getalstelsel dat daaruit volgt, en een reeks schalen. Samen heten ze de <b>gegevens</b>. Alles wat daarna komt, gaat over deze gegevens als <i>x</i> steeds groter wordt.</p>
+    <p class="en">Before the proof really starts, a number of things are fixed: a number <i>N</i>₀, a prime <i>d</i>, a number system that follows from them, and a series of scales. Together they are called the <b>data</b>. Everything that follows is about these data as <i>x</i> keeps growing.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Twee getallen: N₀ en d</span><span class="en">Two numbers: N₀ and d</span></h2>
+    <p class="nl">In Lean staat het zo: <code>N₀</code> is deelbaar door 18480, <code>d</code> is een priemgetal, en <i>d</i> is congruent met <i>N</i>₀/2 − 1 modulo <i>N</i>₀. Dat laatste betekent dat <i>N</i>₀ deelt 2(<i>d</i> + 1), maar niet <i>d</i> + 1. Uit die eisen volgt dat <i>d</i> bij deling door 8 rest 7 geeft; Lean heeft dat als aparte stap.</p>
+    <p class="en">In Lean it reads: <code>N₀</code> is divisible by 18480, <code>d</code> is a prime, and <i>d</i> is congruent to <i>N</i>₀/2 − 1 modulo <i>N</i>₀. That last condition means that <i>N</i>₀ divides 2(<i>d</i> + 1) but not <i>d</i> + 1. From these conditions it follows that <i>d</i> leaves remainder 7 when divided by 8; Lean has that as a separate step.</p><pre>structure Parameters where
+  (N₀ d : ℕ)
+  dvd_N₀ : 18480 ∣ N₀
+  d_prime : d.Prime
+  d_congr : N₀ ∣ 2 * (d + 1) ∧ ¬ N₀ ∣ d + 1</pre><p class="nl">Waarom precies 18480? Dat is 2⁴ · 3 · 5 · 7 · 11. Waarom dit nodig is, staat niet in de bron die ik heb gelezen, en ik ga het niet raden.</p>
+    <p class="en">Why exactly 18480? That is 2⁴ · 3 · 5 · 7 · 11. Why this is needed is not in the source I read, and I will not guess.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean#L23-L28">Different.lean, 23–28</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Data/Different.lean#L23-L28">Different.lean, 23–28</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Het getalstelsel</span><span class="en">The number system</span></h2>
+    <p class="nl">Uit <i>d</i> bouwt men het getalstelsel <i>K</i> = ℚ(√−<i>d</i>) (getallen van de vorm <i>a</i> + <i>b</i>√−<i>d</i>) en daarbovenop een groter stelsel <i>E</i> = <i>K</i>(ζ), waarbij ζ een eenheidswortel is van orde <i>N</i>₁. De orde <i>N</i>₁ is een veelvoud van <i>N</i>₀ en hangt van de schaal af.</p>
+    <p class="en">From <i>d</i> one builds the number system <i>K</i> = ℚ(√−<i>d</i>) (numbers of the form <i>a</i> + <i>b</i>√−<i>d</i>) and on top of it a larger system <i>E</i> = <i>K</i>(ζ), where ζ is a root of unity of order <i>N</i>₁. The order <i>N</i>₁ is a multiple of <i>N</i>₀ and depends on the scale.</p><p class="nl">In les 1.3 kwam <i>d</i> al voor: dat is hetzelfde priemgetal. De priemgetallen die in <i>K</i> ‘splitsen’ krijgen daar gewicht 0.</p>
+    <p class="en">In lesson 1.3 <i>d</i> already appeared: it is the same prime. The primes that ‘split’ in <i>K</i> get weight 0 there.</p><p class="src"><span class="nl">de tabel met letters: <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md">GUIDE.md, §3</a> · zelf gelezen</span><span class="en">the table of letters: <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md">GUIDE.md, §3</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Drie schalen die ver uit elkaar liggen</span><span class="en">Three scales far apart</span></h2>
+    <p class="nl">De gegevens hebben drie groottes: <i>x</i>, <i>x</i>₁ en <i>b</i>. De bron eist dat ze ver uit elkaar liggen: (log <i>b</i>)¹⁰⁰ ≤ <i>x</i>, <i>x</i>^(10⁶) ≤ <i>x</i>₁ en <i>x</i>₁^(10⁶) ≤ <i>b</i>. Probeer wat dat in cijfers betekent:</p>
+    <p class="en">The data have three magnitudes: <i>x</i>, <i>x</i>₁ and <i>b</i>. The source requires them to lie far apart: (log <i>b</i>)¹⁰⁰ ≤ <i>x</i>, <i>x</i>^(10⁶) ≤ <i>x</i>₁ and <i>x</i>₁^(10⁶) ≤ <i>b</i>. Try what that means in digits:</p><div class="figure"><div class="controls"><label><span class="nl">Aantal cijfers van x:</span><span class="en">Number of digits of x:</span> <input id="k" type="range" min="1" max="30" step="1" value="3" oninput="scales()"> <b id="kv">3</b></label></div>
+        <div class="stat-row"><div class="stat">x: <b id="dx">–</b></div><div class="stat">x₁ ≥ <b id="d1">–</b></div><div class="stat">b ≥ <b id="d2">–</b></div></div>
+        <p class="caption"><span class="nl">Aantal cijfers, ongeveer. De getallen zijn zo groot dat zelfs hun aantal cijfers niet meer te tekenen valt.</span><span class="en">Number of digits, roughly. The numbers are so large that even their digit counts can no longer be drawn.</span></p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat er verder in de gegevens zit</span><span class="en">What else is in the data</span></h2>
+    <p class="nl">De gids noemt nog een paar grootheden: het aantal <b>theta-liften</b> <i>m</i>, tussen √<i>x</i> en 2√<i>x</i> (les 1.4); het aantal <b>rijen</b> <i>r</i> = <i>k</i> + <i>m</i> − 1, ongeveer <i>x</i>⁵; en het <b>budget</b> ℬ = <i>f</i> · <i>a</i> · (log <i>b</i>)³, de ruimte voor fouten. Rijen en kolommen zijn vormen op twee soorten wiskundige objecten, ‘onbepaald’ en ‘bepaald’. Wat dat precies is, komt in een latere les.</p>
+    <p class="en">The guide names a few more quantities: the number of <b>theta lifts</b> <i>m</i>, between √<i>x</i> and 2√<i>x</i> (lesson 1.4); the number of <b>rows</b> <i>r</i> = <i>k</i> + <i>m</i> − 1, about <i>x</i>⁵; and the <b>budget</b> ℬ = <i>f</i> · <i>a</i> · (log <i>b</i>)³, the room for errors. Rows and columns are forms on two kinds of mathematical objects, ‘indefinite’ and ‘definite’. What that exactly means comes in a later lesson.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Hoe heet de verzameling gekozen dingen waarmee het bewijs werkt?</span><span class="en">What is the set of chosen things the proof works with called?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">het eindresultaat</span><span class="en">the end result</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">de restfout</span><span class="en">the remainder</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">de gegevens</span><span class="en">the data</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat zegt de bron over de schalen x, x₁ en b?</span><span class="en">What does the source say about the scales x, x₁ and b?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">ze liggen ver uit elkaar</span><span class="en">they lie far apart</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">ze zijn ongeveer gelijk</span><span class="en">they are about equal</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">ze zijn kleiner dan 100</span><span class="en">they are smaller than 100</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Weet je waarom N₀ deelbaar moet zijn door 18480?</span><span class="en">Do you know why N₀ must be divisible by 18480?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">ja, dat staat in les 3.1</span><span class="en">yes, that is in lesson 3.1</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">nee, de gelezen bron zegt dat niet</span><span class="en">no, the source I read does not say</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">ja, het is een toeval</span><span class="en">yes, it is a coincidence</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l2-6.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l3-2.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function scales(){var k=parseInt(document.getElementById('k').value,10);document.getElementById('kv').textContent=k;
+function g(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+document.getElementById('dx').textContent=g(k);document.getElementById('d1').textContent=g(k*1000000);document.getElementById('d2').textContent=g(k*1000000000000);}
+document.addEventListener('DOMContentLoaded',scales);
+</script>
+</body>
+</html>

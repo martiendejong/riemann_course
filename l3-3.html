@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.3 · A, B en C zoals ze er staan</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>3.3</b></div>
+    <h1 class="nl">A, B en C zoals ze er staan</h1><h1 class="en">A, B and C as stated</h1>
+    <p class="lead nl">De drie zware stellingen in gewone taal, met de Lean-regels erbij.</p><p class="lead en">The three heavy theorems in plain words, with the Lean lines.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les beschrijft wat de Lean-tekst zegt (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). De bewijzen zelf heb ik niet doorgewerkt, dus ik leg uit wat er staat en waarvoor het dient, niet waarom het waar is. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson describes what the Lean text says (commit <code>72fead1</code>, read as text, nothing built). I have not worked through the proofs, so I explain what is stated and what it is for, not why it is true. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat er letterlijk staat</span><span class="en">What is literally stated</span></h2>
+    <p class="nl">Dit zijn de drie zware stellingen zoals de Lean-tekst ze formuleert. Ik zet ze hier in gewone taal; de bewijzen zijn lang en staan in de hoofdstukken V, VI en VII van riemann-rev.</p>
+    <p class="en">These are the three heavy theorems as the Lean text formulates them. I put them here in plain words; the proofs are long and are in chapters V, VI and VII of riemann-rev.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Stelling A: korte vormen</span><span class="en">Theorem A: short forms</span></h2>
+    <p class="nl">Men kan een rationaal getal <i>q</i> > 0 kiezen en daarmee een familie operatoren (geprojecteerde Poincaré-reeksen) maken, zo dat: (a) er een verzameling vormen is die alles opspant en waarvan elke vorm een kleine lift heeft (kwadraat-covolume hoogstens exp(<i>h</i>_main − <i>m</i> · remainder + ℬ log <i>b</i>)); en (b) elke eindige familie uit hun beelden een kleine <b>index</b> heeft, hoogstens |<i>t</i>| · dim(kolommen) · ℬ.</p>
+    <p class="en">One can choose a rational number <i>q</i> > 0 and with it make a family of operators (projected Poincaré series), such that: (a) there is a set of forms that spans everything and whose every form has a small lift (squared covolume at most exp(<i>h</i>_main − <i>m</i> · remainder + ℬ log <i>b</i>)); and (b) every finite family from their images has a small <b>index</b>, at most |<i>t</i>| · dim(columns) · ℬ.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L134-L141">Data.short_forms, regel 138</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L134-L141">Data.short_forms, line 138</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Stelling B: genoeg vormen</span><span class="en">Theorem B: enough forms</span></h2>
+    <p class="nl">Er is een verzameling <i>t</i> met #<i>t</i> · dim(kolommen) ≤ 5 · <i>D</i> · log(1 + <i>b</i>²), zo dat de beelden van de operatoren voor <i>s</i> in <i>t</i> samen een ruimte opspannen van dimensie minstens (1 − 4/<i>b</i>²) · <i>D</i>. Dus: <b>bijna alle</b> rijen worden bereikt, met niet te veel operatoren.</p>
+    <p class="en">There is a set <i>t</i> with #<i>t</i> · dim(columns) ≤ 5 · <i>D</i> · log(1 + <i>b</i>²), such that the images of the operators for <i>s</i> in <i>t</i> together span a space of dimension at least (1 − 4/<i>b</i>²) · <i>D</i>. So: <b>almost all</b> rows are reached, with not too many operators.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L170-L178">Data.enough_forms, regel 173</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L170-L178">Data.enough_forms, line 173</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Stelling C: gehele vormen zijn lang</span><span class="en">Theorem C: integral forms are long</span></h2>
+    <p class="nl">Stel dat je minstens (1 − 4/<i>b</i>²) · <i>D</i> onafhankelijke rijen hebt met index hoogstens <i>δ</i>, en dat hun lifts kwadraat-covolume hoogstens <i>e</i>^<i>V</i> hebben. Dan geldt <i>D</i> · (<i>h</i>_main − 3 · <i>f</i> · <i>a</i> · (log <i>b</i>)⁴) ≤ <i>V</i> + 2<i>δ</i>. Dus: <b>zulke vormen kunnen niet klein zijn</b>. Het bewijs gebruikt de productformule (de hoogte van 1 is niet negatief) en hoogten van verhoudingen van volumes.</p>
+    <p class="en">Suppose you have at least (1 − 4/<i>b</i>²) · <i>D</i> independent rows with index at most <i>δ</i>, and their lifts have squared covolume at most <i>e</i>^<i>V</i>. Then <i>D</i> · (<i>h</i>_main − 3 · <i>f</i> · <i>a</i> · (log <i>b</i>)⁴) ≤ <i>V</i> + 2<i>δ</i>. So: <b>such forms cannot be small</b>. The proof uses the product formula (the height of 1 is non-negative) and heights of ratios of volumes.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63">Data.integral_forms_long, regel 63</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63">Data.integral_forms_long, line 63</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Hoe ze samen werken</span><span class="en">How they work together</span></h2>
+    <p class="nl">A levert een familie met een kleine lift en kleine index. B zegt dat die familie bijna alle rijen dekt. Dan is C van toepassing: voor zo'n familie kan het volume niet kleiner zijn dan een ondergrens. Boven- en ondergrens samen geven (⋆). De drie stellingen hebben dus een vaste rol: <b>A en B maken de familie, C bewaakt de ondergrens</b>.</p>
+    <p class="en">A delivers a family with a small lift and a small index. B says that family covers almost all rows. Then C applies: for such a family the volume cannot be smaller than a lower limit. Upper and lower limits together give (⋆). So the three theorems have a fixed role: <b>A and B make the family, C guards the lower limit</b>.</p><p class="nl caption">Dit is mijn lezing van hoe de stellingen in de bron samenhangen (de kop van <code>Main.lean</code> noemt dezelfde rollen). De wiskundige reden dat elke stelling waar is, heb ik niet onderzocht.</p>
+    <p class="en caption">This is my reading of how the theorems fit together in the source (the header of <code>Main.lean</code> names the same roles). The mathematical reason why each theorem is true I have not investigated.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Welke stelling zegt dat bijna alle rijen worden bereikt?</span><span class="en">Which theorem says that almost all rows are reached?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">A</span><span class="en">A</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">B</span><span class="en">B</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">C</span><span class="en">C</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat zegt stelling C over zulke vormen?</span><span class="en">What does theorem C say about such forms?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">dat ze niet bestaan</span><span class="en">that they do not exist</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">dat ze altijd klein zijn</span><span class="en">that they are always small</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">dat ze niet klein kunnen zijn</span><span class="en">that they cannot be small</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Welke rol heeft stelling A?</span><span class="en">What role does theorem A have?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">het maakt een familie met kleine lifts en kleine index</span><span class="en">it makes a family with small lifts and small index</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">het bewijst de Riemann-hypothese</span><span class="en">it proves the Riemann hypothesis</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">het is de voorwaarde van Landau</span><span class="en">it is Landau's condition</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-2.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

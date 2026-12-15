@@ -1,0 +1,44 @@
+# -*- coding: utf-8 -*-
+"""Glossary page (woordenlijst.html). Only entries that are plain and safe; details are in the lessons."""
+
+
+def build(N):
+    E = [
+        ("zèta-functie", "zeta function", "Een beroemde functie. Voor getallen ver genoeg rechts is ze de som 1 + 1/2ˢ + 1/3ˢ + …; voor de rest van de kaart gebruikt men de voortzetting (les 1.1).",
+         "A famous function. For numbers far enough to the right it is the sum 1 + 1/2ˢ + 1/3ˢ + …; for the rest of the map one uses its continuation (lesson 1.1)."),
+        ("nulpunt", "zero", "Een punt van de kaart waar de functie 0 geeft.", "A point on the map where the function gives 0."),
+        ("kritieke lijn", "critical line", "De lijn waar het reële deel van het getal gelijk is aan ½. De Riemann-hypothese zegt dat alle bijzondere nulpunten daarop liggen.",
+         "The line where the real part of the number equals ½. The Riemann hypothesis says all the special zeros lie on it."),
+        ("triviale nulpunten", "trivial zeros", "De saaie nulpunten −2, −4, −6, …, die al lang begrepen zijn en buiten de claim vallen.", "The dull zeros −2, −4, −6, … that have long been understood and fall outside the claim."),
+        ("functionaalvergelijking", "functional equation", "Een symmetrie die het punt <i>s</i> en zijn spiegelbeeld 1 − <i>s</i> aan elkaar koppelt (les 1.2).", "A symmetry that links the point <i>s</i> and its mirror image 1 − <i>s</i> (lesson 1.2)."),
+        ("Dirichlet-karakter", "Dirichlet character", "Een hulpmiddel dat de priemgetallen in een rekenkundige rij uitkiest, zoals die eindigend op 7. Elk karakter heeft zijn eigen L-functie.", "A tool that picks out the primes in an arithmetic progression, such as those ending in 7. Each character has its own L-function."),
+        ("L-functie", "L-function", "De verwante functie bij een Dirichlet-karakter, met haar eigen nulpunten. De zèta-functie is het eenvoudigste geval.", "The related function for a Dirichlet character, with its own zeros. The zeta function is the simplest case."),
+        ("GRH", "GRH", "De gegeneraliseerde Riemann-hypothese: dezelfde claim voor alle L-functies van Dirichlet-karakters.", "The generalised Riemann hypothesis: the same claim for all L-functions of Dirichlet characters."),
+        ("restfout", "remainder (error)", "Een priemsom min haar verwachte waarde (les 1.3).", "A prime sum minus its expected value (lesson 1.3)."),
+        ("sandwich", "sandwich", "Het beeld voor het bewijs: één getal wordt tussen een plafond en een vloer geklemd (les 1.4).", "The picture for the proof: one number is squeezed between a ceiling and a floor (lesson 1.4)."),
+        ("Lean", "Lean", "Een programma dat bewijzen stap voor stap nakijkt (les 2.1).", "A program that checks proofs step by step (lesson 2.1)."),
+        ("kernel", "kernel", "Het kleine deel van Lean dat de regels toepast en dus vertrouwd moet worden (les 2.1).", "The small part of Lean that applies the rules and so has to be trusted (lesson 2.1)."),
+        ("Mathlib", "Mathlib", "De grote gemeenschapsbibliotheek van Lean. Daar staan de definities van ζ en van de L-functies in.", "Lean's large community library. It holds the definitions of ζ and of the L-functions."),
+        ("axioma", "axiom", "Een aangenomen feit zonder bewijs. Het bewijs gebruikt alleen de drie standaardaxioma's van Lean (les 2.2).", "An assumed fact without proof. The proof uses only Lean's three standard axioms (lesson 2.2)."),
+        ("sorry", "sorry", "Een plek in Lean-tekst waar het bewijs nog ontbreekt (les 2.1).", "A place in Lean text where the proof is still missing (lesson 2.1)."),
+        ("commit (pin)", "commit (pin)", "Een exacte versie van een bestandenverzameling. Alle lessen verwijzen naar commit <code>72fead1</code>, zodat iedereen hetzelfde leest.", "An exact version of a set of files. All lessons refer to commit <code>72fead1</code> so everyone reads the same thing."),
+        ("theta-lift", "theta lift", "Een constructie die uit een vorm op het ene object een vorm op een ander object maakt. Wat dat precies is, komt in een latere les (les 1.4).", "A construction that makes a form on one object from a form on another. What exactly that is comes in a later lesson (lesson 1.4)."),
+        ("covolume", "covolume", "Een soort inhoud van een familie vormen (les 1.4 en 3.2).", "A kind of volume of a family of forms (lessons 1.4 and 3.2)."),
+        ("vorm", "form", "Een wiskundig object waarop men kan rekenen. De precieze betekenis (rijen en kolommen) volgt later; deze cursus legt het nog niet uit.", "A mathematical object one can compute with. The precise meaning (rows and columns) follows later; this course does not explain it yet."),
+    ]
+    rows = "".join('<tr><td><b>%s</b></td><td>%s</td></tr>' % (N(a, b), N(c, d)) for a, b, c, d in E)
+    return u"""<!DOCTYPE html>
+<html lang="nl" data-lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woordenlijst</title><link rel="stylesheet" href="style.css"><script src="lang.js"></script></head>
+<body><div class="topbar"><div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+<div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div></div>
+<div class="wrap"><div class="lesson-header"><div class="crumbs"><a href="index.html">%s</a> › <b>%s</b></div>
+<h1 class="nl">Woordenlijst</h1><h1 class="en">Glossary</h1>
+<p class="lead nl">De woorden uit de lessen, kort uitgelegd. Alleen wat in de lessen zelf al staat; de rest volgt in latere lessen.</p>
+<p class="lead en">The words from the lessons, briefly explained. Only what is already in the lessons themselves; the rest follows in later lessons.</p></div>
+<div class="subject"><table class="nice">%s</table></div>
+<p class="src">%s</p>
+<div class="lesson-nav"><a href="index.html">← %s</a><span></span></div></div></body></html>
+""" % (N("Cursus", "Course"), N("Woordenlijst", "Glossary"), rows,
+       N("Fout gevonden of iets onduidelijk? <a href=\"https://github.com/martiendejong/riemann_course/issues\">Meld het als issue</a>.", "Found a mistake or something unclear? <a href=\"https://github.com/martiendejong/riemann_course/issues\">Report it as an issue</a>."),
+       N("Index", "Index"))

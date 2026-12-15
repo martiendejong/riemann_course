@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.2 · De spil van het bewijs</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>3.2</b></div>
+    <h1 class="nl">De spil van het bewijs</h1><h1 class="en">The spine of the proof</h1>
+    <p class="lead nl">Hoe stellingen A, B en C in Lean tot één ongelijkheid worden samengevoegd.</p><p class="lead en">How theorems A, B and C are put together into one inequality in Lean.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les beschrijft wat de Lean-tekst zegt (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). De bewijzen zelf heb ik niet doorgewerkt, dus ik leg uit wat er staat en waarvoor het dient, niet waarom het waar is. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson describes what the Lean text says (commit <code>72fead1</code>, read as text, nothing built). I have not worked through the proofs, so I explain what is stated and what it is for, not why it is true. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Eén volume, van twee kanten</span><span class="en">One volume, from two sides</span></h2>
+    <p class="nl">De Lean-tekst noemt <code>New/Main.lean</code> ‘de spil van het bewijs’. Het idee is dat men <b>één getal van twee kanten begrenst</b>: een covolume (een soort inhoud) van een familie formen. Van boven gaat het met stellingen A en B, van onder met stelling C. Dat is de sandwich uit les 1.4, nu met de namen uit de bron.</p>
+    <p class="en">The Lean text calls <code>New/Main.lean</code> ‘the spine of the proof’. The idea is that <b>one number is bounded from two sides</b>: a covolume (a kind of volume) of a family of forms. From above this is done with theorems A and B, from below with theorem C. That is the sandwich from lesson 1.4, now with the names from the source.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De vier grootheden</span><span class="en">The four quantities</span></h2>
+    <table class="nice"><tr><th><span class="nl">Naam in Lean</span><span class="en">Name in Lean</span></th><th><span class="nl">Wat het is</span><span class="en">What it is</span></th></tr>
+        <tr><td><code>mainHeight</code> (<i>h</i>_main)</td><td><span class="nl">de hoofdgrootte: het product <i>m</i> · <i>k</i> · 𝗨, waarbij 𝗨 (<code>dirCost</code>) de kosten van één richting is</span><span class="en">the main amount: the product <i>m</i> · <i>k</i> · 𝗨, where 𝗨 (<code>dirCost</code>) is the cost of one direction</span></td></tr>
+        <tr><td><code>remainder</code></td><td><span class="nl">een priemsom min haar verwachte waarde: de fout uit les 1.3</span><span class="en">a prime sum minus its expected value: the error from lesson 1.3</span></td></tr>
+        <tr><td><code>budget</code> (ℬ)</td><td><span class="nl">de ruimte voor fouten: <i>f</i> · <i>a</i> · (log <i>b</i>)³</span><span class="en">the room for errors: <i>f</i> · <i>a</i> · (log <i>b</i>)³</span></td></tr>
+        <tr><td><code>rowDim</code> (<i>D</i>)</td><td><span class="nl">de dimensie van de ruimte van doelformen (de ‘rijen’)</span><span class="en">the dimension of the space of target forms (the ‘rows’)</span></td></tr></table><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L1-L115">Main.lean, de kop</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L32">ShortAndEnough.lean, regel 32</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L1-L115">Main.lean, the header</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L32">ShortAndEnough.lean, line 32</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">De keten van ongelijkheden</span><span class="en">The chain of inequalities</span></h2>
+    <p class="nl">Volgens het commentaar in de bron geldt, tot op kleine fouten na, voor een familie van doelformen met kwadraat-covolume <i>e</i>^<i>V</i> en index <i>δ</i>:</p>
+    <p class="en">According to the comment in the source, up to small errors, for a family of target forms with squared covolume <i>e</i>^<i>V</i> and index <i>δ</i>:</p><pre>h_main  ≤  (V + 2δ) / rowDim  ≤  h_main − m · remainder</pre><p class="nl">Links staat het onderste (stelling C), rechts het bovenste (A en B samen). De hoofdgrootte <i>h</i>_main staat aan beide kanten en valt weg. Wat overblijft is een bovengrens voor <i>m</i> · remainder: dat is (⋆).</p>
+    <p class="en">On the left is the lower one (theorem C), on the right the upper one (A and B together). The main amount <i>h</i>_main is on both sides and cancels. What remains is an upper bound for <i>m</i> · remainder: that is (⋆).</p><pre>lemma star_inequality :
+  D.m * D.remainder ≤ D.logB ^ 2 * D.budget</pre><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L117-L121">star_inequality, regel 121</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L117-L121">star_inequality, line 121</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Wat valt waar weg</span><span class="en">What cancels where</span></h2>
+    <p class="nl">De bron somt op wat er tegen elkaar wegvalt. In gewone taal:</p>
+    <p class="en">The source lists what cancels against what. In plain words:</p><ul><li><span class="nl">de kosten 𝗨 komen in de hoofdgrootte voor, bij de bovengrens en bij de ondergrens, en vallen weg;</span><span class="en">the cost 𝗨 occurs in the main amount, in the upper bound and in the lower bound, and cancels;</span></li><li><span class="nl">een constante van Chowla–Selberg in een periode valt weg tegen een term van de priemsom;</span><span class="en">a Chowla–Selberg constant in a period cancels against a term of the prime sum;</span></li><li><span class="nl">de hoofdterm van het niveau valt weg tegen de <i>m</i> overschotten;</span><span class="en">the main term of the level cancels against the <i>m</i> excesses;</span></li><li><span class="nl">log <i>x</i> en log <i>x</i>₁ vallen weg tegen de priemsommen.</span><span class="en">log <i>x</i> and log <i>x</i>₁ cancel against the prime sums.</span></li></ul><p class="nl caption">Ik kan dit niet toelichten: wat de Chowla–Selberg-constante of het niveau precies zijn, heb ik niet uitgezocht.</p>
+    <p class="en caption">I cannot explain this further: what the Chowla–Selberg constant or the level exactly are, I have not looked up.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Van (⋆) naar de Riemann-hypothese</span><span class="en">From (⋆) to the Riemann hypothesis</span></h2>
+    <p class="nl">Het slot van dit bestand doet drie dingen achter elkaar: <code>star_inequality</code>, daarna <code>eventually_primeError_le_rpow</code> (de fout is op den duur kleiner dan een macht van <i>x</i>), en dan <code>grh</code> (les 1.3: een kleine fout laat geen nulpunt toe). Dat zijn de drie stappen die in les 1.5 achter elkaar staan.</p>
+    <p class="en">The end of this file does three things in a row: <code>star_inequality</code>, then <code>eventually_primeError_le_rpow</code> (the error is eventually smaller than a power of <i>x</i>), and then <code>grh</code> (lesson 1.3: a small error leaves no room for a zero). Those are the three steps that stand in a row in lesson 1.5.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat valt weg als je de boven- en ondergrens naast elkaar legt?</span><span class="en">What cancels when you put the upper and lower bounds side by side?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">de restfout</span><span class="en">the remainder</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">de hoofdgrootte h_main</span><span class="en">the main amount h_main</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">het budget</span><span class="en">the budget</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat zegt (⋆) in de bron?</span><span class="en">What does (⋆) say in the source?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">m · remainder ≤ (log b)² · budget</span><span class="en">m · remainder ≤ (log b)² · budget</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">remainder = 0</span><span class="en">remainder = 0</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">m = 1</span><span class="en">m = 1</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Welke stellingen geven de bovengrens?</span><span class="en">Which theorems give the upper bound?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">alleen C</span><span class="en">only C</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">geen enkele</span><span class="en">none</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">A en B samen</span><span class="en">A and B together</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l3-3.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

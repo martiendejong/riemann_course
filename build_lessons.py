@@ -202,8 +202,8 @@ b += subject(4, "Waarom een wortel?", "Why a square root?",
     "riemann-rev's reading map gives an explanation here. There are two costs. One is about <i>x</i>/<i>m</i> and shrinks when you use more lifts. The other is about <i>m</i> and grows. They are equal at <i>m</i> ≈ √<i>x</i>. That is where the square root in the Riemann hypothesis comes from, according to that reading map. I have not worked this out myself.")
   + P("In de Lean-tekst staat een bijpassende opmerking: de eerste term is hoogstens een constante maal log<sup>6</sup> <i>b</i> / √<i>x</i>.", "The Lean text has a matching remark: the first term is at most a constant times log<sup>6</sup> <i>b</i> / √<i>x</i>.", "caption"))
 b += subject(5, "Wat we hier nog niet uitleggen", "What we do not explain yet",
-  P("Wát de vormen precies zijn, en waarom de stellingen A, B en C waar zijn, vraagt veel meer wiskunde (theta-liften, hoogten en Galois-representaties). Dat komt in latere blokken, of we behandelen het als zwarte doos met bron. Deze les geeft alleen de <b>vorm</b> van de redenering.",
-    "What the forms are exactly, and why theorems A, B and C are true, takes much more mathematics (theta lifts, heights and Galois representations). That comes in later blocks, or we treat it as a black box with a source. This lesson gives only the <b>shape</b> of the reasoning.")
+  P("Wát de vormen precies zijn, en waarom de stellingen A, B en C waar zijn, vraagt veel meer wiskunde (theta-liften, hoogten en Galois-representaties). Dat komt in latere blokken, of we behandelen het als zwarte doos met bron. Deze les geeft alleen de <b>vorm</b> van de redenering. De lessen 3.2 en 3.3 laten zien hoe dit er in Lean uitziet.",
+    "What the forms are exactly, and why theorems A, B and C are true, takes much more mathematics (theta lifts, heights and Galois representations). That comes in later blocks, or we treat it as a black box with a source. This lesson gives only the <b>shape</b> of the reasoning. Lessons 3.2 and 3.3 show what it looks like in Lean.")
   + '<p><a href="%sNew/Main.lean">Main.lean (⋆)</a> · <a href="%sNew/Endgame/ShortAndEnough.lean">ShortAndEnough.lean (A, B)</a> · <a href="%sNew/Endgame/LongForms.lean">LongForms.lean (C)</a> · <a href="%s">riemann-rev, units 151/154</a></p>' % (GH, GH, GH, RR))
 b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
     ("Wat klemt de sandwich?", "What does the sandwich squeeze?", "a",
@@ -280,18 +280,18 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2
+import block2, block3, glossary
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 
 # ---------------------------------------------------------------- index
 ROADMAP = (
-    P("Nog niet geschreven. Het plan is hieronder; de volgorde volgt de hoofdstukken van riemann-rev (zie les 1.5). Deze delen worden bewust beschrijvend: wat elk resultaat zegt, waarvoor het dient en waar je het kunt lezen. Afleiden doen we hier niet.",
-      "Not written yet. The plan is below; the order follows riemann-rev's chapters (see lesson 1.5). These parts are deliberately descriptive: what each result says, what it is for and where to read it. We do not derive anything here.", "caption")
-    + '<p><b>%s</b>: %s</p>' % (N("Blok 3 (7 lessen)", "Block 3 (7 lessons)"), N("de gegevens (hoofdstuk III), hoogten en deelbaarheid (IV), theta-liften, stelling A (V), stelling B (VI), stelling C (VII), de ongelijkheid (\u22c6) samengesteld", "the data (chapter III), heights and divisibility (IV), theta lifts, theorem A (V), theorem B (VI), theorem C (VII), the inequality (\u22c6) assembled"))
+    P("Nog niet geschreven. De volgorde volgt de hoofdstukken van riemann-rev (zie les 1.5). Deze delen blijven beschrijvend: wat elk resultaat zegt, waarvoor het dient en waar je het kunt lezen. Afleiden doen we hier niet. De lijst wordt bijgewerkt zodra er iets verandert in de bronnen.",
+      "Not written yet. The order follows riemann-rev's chapters (see lesson 1.5). These parts stay descriptive: what each result says, what it is for and where to read it. We do not derive anything here. The list is updated whenever something changes in the sources.", "caption")
+    + '<p><b>%s</b>: %s</p>' % (N("Rest van blok 3", "Rest of block 3"), N("hoogten en de productformule (hoofdstuk IV), theta-liften en de keten (V), de bewijsidee van stelling B (VI), en van stelling C (VII)", "heights and the product formula (chapter IV), theta lifts and the chain (V), the idea behind the proof of theorem B (VI), and of theorem C (VII)"))
     + '<p><b>%s</b>: %s</p>' % (N("Blok 4 (5 lessen)", "Block 4 (5 lessons)"), N("Galois-representaties, Selmer-groepen, Iwasawa-theorie en het venster, Taylor\u2013Wiles-priemgetallen, de automorfe basis (hoofdstuk VIII)", "Galois representations, Selmer groups, Iwasawa theory and the window, Taylor\u2013Wiles primes, the automorphic foundation (chapter VIII)"))
     + '<p><b>%s</b>: %s</p>' % (N("Blok 5 (4 lessen)", "Block 5 (4 lessons)"), N("een Lean-bewijs lezen, <code>Lib</code> en <code>New</code> en de catalogus, de 17 lagen, wat anderen al hebben gemaakt en hoe je kunt bijdragen", "reading a Lean proof, <code>Lib</code> and <code>New</code> and the catalogue, the 17 layers, what others have already made and how you can contribute")))
-
 
 
 def idx():
@@ -306,6 +306,9 @@ def idx():
           ("l2-4.html", "2.4", "Is er een cirkelredenering?", "Is there a circular argument?"),
           ("l2-5.html", "2.5", "Waarop leunt het bewijs?", "What does the proof lean on?"),
           ("l2-6.html", "2.6", "Zo volg je het zelf", "How to follow it yourself")]
+    b3 = [("l3-1.html", "3.1", "De gegevens: het toneel", "The data: setting the stage"),
+          ("l3-2.html", "3.2", "De spil van het bewijs", "The spine of the proof"),
+          ("l3-3.html", "3.3", "A, B en C zoals ze er staan", "A, B and C as stated")]
 
     def li(items):
         return "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
@@ -322,9 +325,13 @@ def idx():
 <div class="subject"><h2><span class="snum">2</span>%s</h2>
 %s</div>
 <div class="subject"><h2><span class="snum">3</span>%s</h2>%s</div>
+<div class="subject"><h2><span class="snum">+</span>%s</h2>%s</div>
+<p><a href="woordenlijst.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
 """ % (N("De bovenkant", "The top"), li(b1), N("Wat 'gecontroleerd' betekent, en de discussies", "What 'checked' means, and the debates"), li(b2),
+       N("De schatting (begonnen)", "The estimate (begun)"), li(b3),
        N("Gepland: de diepere lagen", "Planned: the deeper layers"), ROADMAP,
+       N("Woordenlijst", "Glossary"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",
          "Sources: github.com/lsernau/grh-lean (commit 72fead1) and github.com/nasqret/riemann-rev. Report mistakes as an issue in this course's repository."))
 
@@ -335,4 +342,6 @@ for k, v in lessons.items():
         f.write(v)
 with io.open("index.html", "w", encoding="utf-8", newline="\n") as f:
     f.write(idx())
+with io.open("woordenlijst.html", "w", encoding="utf-8", newline="\n") as f:
+    f.write(glossary.build(N))
 print("written:", ", ".join(sorted(lessons)) + ", index")
