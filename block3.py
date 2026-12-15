@@ -137,8 +137,68 @@ document.addEventListener('DOMContentLoaded',scales);"""
          [("dat ze niet bestaan", "that they do not exist"), ("dat ze altijd klein zijn", "that they are always small"), ("dat ze niet klein kunnen zijn", "that they cannot be small")]),
         ("Welke rol heeft stelling A?", "What role does theorem A have?", "a",
          [("het maakt een familie met kleine lifts en kleine index", "it makes a family with small lifts and small index"), ("het bewijst de Riemann-hypothese", "it proves the Riemann hypothesis"), ("het is de voorwaarde van Landau", "it is Landau's condition")])]))
-    L["l3-3"] = page("3.3", "l3-2.html", None,
+    L["l3-3"] = page("3.3", "l3-2.html", "l3-4.html",
         ("A, B en C zoals ze er staan", "A, B and C as stated"),
         ("De drie zware stellingen in gewone taal, met de Lean-regels erbij.", "The three heavy theorems in plain words, with the Lean lines."),
-        b, "", end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=STATUS3)
+        b, "", end=("Volgende: hoogten en de productformule", "Next: heights and the product formula"), status=STATUS3)
+
+    # ------------------------------------------------------------ 3.4
+    b = ""
+    b += subject(1, "Twee manieren om de grootte van een getal te meten", "Two ways to measure the size of a number",
+        P("Het gewone antwoord op \u2018hoe groot is dit getal?\u2019 is de absolute waarde. Wiskundigen kennen er nog een, per priemgetal <i>p</i>: de <b>p-adische grootte</b>. Die kijkt alleen hoe vaak <i>p</i> in het getal zit. Hoe vaker, hoe kleiner het getal voor <i>p</i>.",
+          "The ordinary answer to \u2018how big is this number?\u2019 is the absolute value. Mathematicians know another one for every prime <i>p</i>: the <b>p-adic size</b>. It only looks at how often <i>p</i> occurs in the number. The more often, the smaller the number is for <i>p</i>.")
+        + P("Voorbeeld: 12 = 2\u00b2 \u00b7 3. Voor <i>p</i> = 2 is de grootte 1/4 (want 2 zit er twee keer in), voor <i>p</i> = 3 is ze 1/3, voor elk ander priemgetal is ze 1. Voor een breuk telt een priemgetal in de noemer de andere kant op.",
+            "Example: 12 = 2\u00b2 \u00b7 3. For <i>p</i> = 2 the size is 1/4 (because 2 occurs twice), for <i>p</i> = 3 it is 1/3, for every other prime it is 1. For a fraction, a prime in the denominator counts the other way."))
+    b += subject(2, "De productformule", "The product formula",
+        P("Neem een breuk <i>q</i> \u2260 0. Tel de logaritme van haar gewone grootte op bij de logaritmen van haar p-adische groottes voor alle priemgetallen. De som is <b>precies 0</b>. Dat is de productformule (in logaritmen). Probeer het zelf:",
+          "Take a fraction <i>q</i> \u2260 0. Add the logarithm of its ordinary size to the logarithms of its p-adic sizes for all primes. The sum is <b>exactly 0</b>. That is the product formula (in logarithms). Try it yourself:")
+        + '''<div class="figure"><div class="controls"><label>%s <input id="pn" type="number" min="1" max="999" value="12" oninput="pf()" style="width:5em"></label>
+        <label>%s <input id="pd" type="number" min="1" max="999" value="35" oninput="pf()" style="width:5em"></label></div>
+        <div id="pfout" class="caption"></div></div>''' % (N("teller:", "numerator:"), N("noemer:", "denominator:"))
+        + P("In Lean staat dit als <code>log_product_formula</code>: voor een rationaal getal <i>q</i> \u2260 0 waarvan teller en noemer kleiner zijn dan <i>M</i> is log|<i>q</i>| plus de som van log|<i>q</i>|\u209a over de priemgetallen <i>p</i> < <i>M</i> gelijk aan 0.",
+            "In Lean this is <code>log_product_formula</code>: for a rational number <i>q</i> \u2260 0 whose numerator and denominator are smaller than <i>M</i>, log|<i>q</i>| plus the sum of log|<i>q</i>|\u209a over the primes <i>p</i> < <i>M</i> equals 0.")
+        + src('<a href="%sNew/Heights/Heights.lean#L26-L33">Heights.lean, regel 28</a> \u00b7 zelf gelezen', '<a href="%sNew/Heights/Heights.lean#L26-L33">Heights.lean, line 28</a> \u00b7 read by me', GH))
+    b += subject(3, "Hoogte van een familie", "Height of a family",
+        P("In het bewijs gaat het niet om één getal maar om een <b>familie</b> complexe getallen, één voor elk priemgetal <i>l</i> en elke manier om de complexe getallen met de <i>l</i>-adische getallen te vergelijken. De bron zegt dat zo'n familie <b>hoogte hoogstens <i>c</i></b> heeft als er één getal <i>H</i> \u2260 0 is waarmee alle groottes samen, bij elkaar opgeteld in logaritmen, hoogstens <i>c</i> worden. Het is dus een gezamenlijke maat voor \u2018hoe groot\u2019 de familie is, over alle plaatsen tegelijk.",
+          "In the proof it is not about one number but about a <b>family</b> of complex numbers, one for every prime <i>l</i> and every way of comparing the complex numbers with the <i>l</i>-adic numbers. The source says such a family has <b>height at most <i>c</i></b> if there is one number <i>H</i> \u2260 0 with which all the sizes together, added in logarithms, are at most <i>c</i>. So it is a joint measure of \u2018how large\u2019 the family is, over all places at once.")
+        + '''<table class="nice"><tr><th>%s</th><th>%s</th></tr>
+        <tr><td><code>HeightLe.mul</code></td><td>%s</td></tr>
+        <tr><td><code>HeightLe.pow</code></td><td>%s</td></tr>
+        <tr><td><code>HeightLe.prod</code></td><td>%s</td></tr>
+        <tr><td><code>HeightLe.mono</code></td><td>%s</td></tr></table>''' % (
+            N("Regel in Lean", "Rule in Lean"), N("Wat ze zegt", "What it says"),
+            N("hoogte hoogstens <i>c</i> en <i>c\u2032</i> voor twee families: het product heeft hoogte hoogstens <i>c</i> + <i>c\u2032</i>", "height at most <i>c</i> and <i>c\u2032</i> for two families: the product has height at most <i>c</i> + <i>c\u2032</i>"),
+            N("een <i>n</i>-de macht heeft hoogte hoogstens <i>n</i> \u00b7 <i>c</i>", "an <i>n</i>-th power has height at most <i>n</i> \u00b7 <i>c</i>"),
+            N("hetzelfde voor een eindig product: de bovengrenzen worden opgeteld", "the same for a finite product: the upper bounds are added"),
+            N("een familie die op elke plaats niet groter is, heeft een niet grotere hoogtegrens", "a family that is nowhere larger has no larger height bound"))
+        + src('<a href="%sNew/Heights/Heights.lean#L21-L63">Heights.lean, 21\u201363</a> \u00b7 zelf gelezen', '<a href="%sNew/Heights/Heights.lean#L21-L63">Heights.lean, 21\u201363</a> \u00b7 read by me', GH))
+    b += subject(4, "De 1 kan geen negatieve hoogte hebben", "The number 1 cannot have a negative height",
+        P("De belangrijkste regel is de laatste in het bestand: als de constante familie 1 hoogte hoogstens <i>c</i> heeft, dan is <i>c</i> \u2265 0. De bron noemt dit zelf de productformule. Je kunt de grootte van de 1 niet \u2018goedkoop\u2019 maken: de gewone grootte en de p-adische groottes kunnen elkaar niet allemaal ver onder nul drukken.",
+          "The most important rule is the last one in the file: if the constant family 1 has height at most <i>c</i>, then <i>c</i> \u2265 0. The source itself calls this the product formula. You cannot make the size of 1 \u2018cheap\u2019: the ordinary size and the p-adic sizes cannot all push each other far below zero.")
+        + '<pre>lemma HeightLe.nonneg (h : HeightLe c 1) : 0 \u2264 c</pre>'
+        + src('<a href="%sNew/Heights/Heights.lean#L63-L65">HeightLe.nonneg, regel 65</a> \u00b7 zelf gelezen', '<a href="%sNew/Heights/Heights.lean#L63-L65">HeightLe.nonneg, line 65</a> \u00b7 read by me', GH))
+    b += subject(5, "Waarvoor het dient: de ondergrens van stelling C", "What it is for: the lower limit of theorem C",
+        P("Het bewijs van stelling C (les 3.3) gebruikt een kunstgreep. Twee grootheden, <code>(\U0001d537\u03b8/\U0001d5371)\u00b2</code> en <code>(\U0001d5371\u00b2/\U0001d537\u03b8\u00b2)</code>, hebben als product precies 1. Hun hoogten tellen op (regel <code>mul</code>). De hoogte van 1 mag niet negatief zijn (<code>nonneg</code>). Dus de som van de twee hoogtegrenzen is niet negatief, en dat geeft de ondergrens <i>D</i>(<i>h</i>_main \u2212 3<i>L</i>) \u2264 <i>V</i> + 2<i>\u03b4</i>.",
+          "The proof of theorem C (lesson 3.3) uses a trick. Two quantities, <code>(\U0001d537\u03b8/\U0001d5371)\u00b2</code> and <code>(\U0001d5371\u00b2/\U0001d537\u03b8\u00b2)</code>, have product exactly 1. Their heights add (rule <code>mul</code>). The height of 1 may not be negative (<code>nonneg</code>). So the sum of the two height bounds is not negative, and that gives the lower limit <i>D</i>(<i>h</i>_main \u2212 3<i>L</i>) \u2264 <i>V</i> + 2<i>\u03b4</i>.")
+        + P("Dat is het commentaar in de bron zelf: \u2018heights add, and the height of 1 is \u2265 0\u2019. Wat \U0001d537 en \u03b8 precies zijn, valt buiten deze les.",
+            "That is the comment in the source itself: \u2018heights add, and the height of 1 is \u2265 0\u2019. What \U0001d537 and \u03b8 exactly are falls outside this lesson.", "caption")
+        + src('<a href="%sNew/Endgame/LongForms.lean#L63-L73">integral_forms_long, 63\u201373</a> \u00b7 zelf gelezen', '<a href="%sNew/Endgame/LongForms.lean#L63-L73">integral_forms_long, 63\u201373</a> \u00b7 read by me', GH))
+    b += subject("\u2713", "Controleer jezelf", "Check yourself", quiz([
+        ("Wat is de p-adische grootte van 12 voor p = 2?", "What is the p-adic size of 12 for p = 2?", "b",
+         [("12", "12"), ("1/4", "1/4"), ("2", "2")]),
+        ("Wat zegt de productformule?", "What does the product formula say?", "a",
+         [("de logaritmen van alle groottes van een breuk tellen op tot 0", "the logarithms of all sizes of a fraction add up to 0"), ("elke breuk is een priemgetal", "every fraction is a prime"), ("de hoogte van 1 is negatief", "the height of 1 is negative")]),
+        ("Hoe leidt men de ondergrens in stelling C af?", "How is the lower limit in theorem C derived?", "c",
+         [("door te raden", "by guessing"), ("door Lean te herstarten", "by restarting Lean"), ("twee grootheden met product 1: hoogten tellen op en de hoogte van 1 is niet negatief", "two quantities with product 1: heights add and the height of 1 is not negative")])]))
+    js = """function pf(){var n=Math.max(1,Math.min(999,parseInt(document.getElementById('pn').value,10)||1)),d=Math.max(1,Math.min(999,parseInt(document.getElementById('pd').value,10)||1));
+function fac(m){var f={},p=2;while(m>1&&p<=m){while(m%p===0){f[p]=(f[p]||0)+1;m=m/p;}p++;}return f;}
+var fn=fac(n),fd=fac(d),ps={},k;for(k in fn)ps[k]=1;for(k in fd)ps[k]=1;
+var lq=Math.log(n/d),sum=lq,rows='<tr><td>\u221e</td><td>'+lq.toFixed(4)+'</td></tr>';
+Object.keys(ps).map(Number).sort(function(a,b){return a-b;}).forEach(function(p){var v=(fn[p]||0)-(fd[p]||0);var t=-v*Math.log(p);sum+=t;rows+='<tr><td>p = '+p+'</td><td>'+t.toFixed(4)+'</td></tr>';});
+document.getElementById('pfout').innerHTML='<table class="nice"><tr><th>plaats / place</th><th>log |q|</th></tr>'+rows+'<tr><td><b>som / sum</b></td><td><b>'+(Math.abs(sum)<1e-9?'0':sum.toFixed(6))+'</b></td></tr></table>';}
+document.addEventListener('DOMContentLoaded',pf);"""
+    L["l3-4"] = page("3.4", "l3-3.html", None,
+        ("Hoogten en de productformule", "Heights and the product formula"),
+        ("Een maat voor de grootte van een familie getallen, en waarom de 1 niet negatief kan zijn.", "A measure of the size of a family of numbers, and why 1 cannot be negative."),
+        b, js, end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=STATUS3)
     return L

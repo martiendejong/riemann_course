@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.4 · Hoogten en de productformule</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>3.4</b></div>
+    <h1 class="nl">Hoogten en de productformule</h1><h1 class="en">Heights and the product formula</h1>
+    <p class="lead nl">Een maat voor de grootte van een familie getallen, en waarom de 1 niet negatief kan zijn.</p><p class="lead en">A measure of the size of a family of numbers, and why 1 cannot be negative.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les beschrijft wat de Lean-tekst zegt (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). De bewijzen zelf heb ik niet doorgewerkt, dus ik leg uit wat er staat en waarvoor het dient, niet waarom het waar is. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson describes what the Lean text says (commit <code>72fead1</code>, read as text, nothing built). I have not worked through the proofs, so I explain what is stated and what it is for, not why it is true. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Twee manieren om de grootte van een getal te meten</span><span class="en">Two ways to measure the size of a number</span></h2>
+    <p class="nl">Het gewone antwoord op ‘hoe groot is dit getal?’ is de absolute waarde. Wiskundigen kennen er nog een, per priemgetal <i>p</i>: de <b>p-adische grootte</b>. Die kijkt alleen hoe vaak <i>p</i> in het getal zit. Hoe vaker, hoe kleiner het getal voor <i>p</i>.</p>
+    <p class="en">The ordinary answer to ‘how big is this number?’ is the absolute value. Mathematicians know another one for every prime <i>p</i>: the <b>p-adic size</b>. It only looks at how often <i>p</i> occurs in the number. The more often, the smaller the number is for <i>p</i>.</p><p class="nl">Voorbeeld: 12 = 2² · 3. Voor <i>p</i> = 2 is de grootte 1/4 (want 2 zit er twee keer in), voor <i>p</i> = 3 is ze 1/3, voor elk ander priemgetal is ze 1. Voor een breuk telt een priemgetal in de noemer de andere kant op.</p>
+    <p class="en">Example: 12 = 2² · 3. For <i>p</i> = 2 the size is 1/4 (because 2 occurs twice), for <i>p</i> = 3 it is 1/3, for every other prime it is 1. For a fraction, a prime in the denominator counts the other way.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De productformule</span><span class="en">The product formula</span></h2>
+    <p class="nl">Neem een breuk <i>q</i> ≠ 0. Tel de logaritme van haar gewone grootte op bij de logaritmen van haar p-adische groottes voor alle priemgetallen. De som is <b>precies 0</b>. Dat is de productformule (in logaritmen). Probeer het zelf:</p>
+    <p class="en">Take a fraction <i>q</i> ≠ 0. Add the logarithm of its ordinary size to the logarithms of its p-adic sizes for all primes. The sum is <b>exactly 0</b>. That is the product formula (in logarithms). Try it yourself:</p><div class="figure"><div class="controls"><label><span class="nl">teller:</span><span class="en">numerator:</span> <input id="pn" type="number" min="1" max="999" value="12" oninput="pf()" style="width:5em"></label>
+        <label><span class="nl">noemer:</span><span class="en">denominator:</span> <input id="pd" type="number" min="1" max="999" value="35" oninput="pf()" style="width:5em"></label></div>
+        <div id="pfout" class="caption"></div></div><p class="nl">In Lean staat dit als <code>log_product_formula</code>: voor een rationaal getal <i>q</i> ≠ 0 waarvan teller en noemer kleiner zijn dan <i>M</i> is log|<i>q</i>| plus de som van log|<i>q</i>|ₚ over de priemgetallen <i>p</i> < <i>M</i> gelijk aan 0.</p>
+    <p class="en">In Lean this is <code>log_product_formula</code>: for a rational number <i>q</i> ≠ 0 whose numerator and denominator are smaller than <i>M</i>, log|<i>q</i>| plus the sum of log|<i>q</i>|ₚ over the primes <i>p</i> < <i>M</i> equals 0.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L26-L33">Heights.lean, regel 28</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L26-L33">Heights.lean, line 28</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Hoogte van een familie</span><span class="en">Height of a family</span></h2>
+    <p class="nl">In het bewijs gaat het niet om één getal maar om een <b>familie</b> complexe getallen, één voor elk priemgetal <i>l</i> en elke manier om de complexe getallen met de <i>l</i>-adische getallen te vergelijken. De bron zegt dat zo'n familie <b>hoogte hoogstens <i>c</i></b> heeft als er één getal <i>H</i> ≠ 0 is waarmee alle groottes samen, bij elkaar opgeteld in logaritmen, hoogstens <i>c</i> worden. Het is dus een gezamenlijke maat voor ‘hoe groot’ de familie is, over alle plaatsen tegelijk.</p>
+    <p class="en">In the proof it is not about one number but about a <b>family</b> of complex numbers, one for every prime <i>l</i> and every way of comparing the complex numbers with the <i>l</i>-adic numbers. The source says such a family has <b>height at most <i>c</i></b> if there is one number <i>H</i> ≠ 0 with which all the sizes together, added in logarithms, are at most <i>c</i>. So it is a joint measure of ‘how large’ the family is, over all places at once.</p><table class="nice"><tr><th><span class="nl">Regel in Lean</span><span class="en">Rule in Lean</span></th><th><span class="nl">Wat ze zegt</span><span class="en">What it says</span></th></tr>
+        <tr><td><code>HeightLe.mul</code></td><td><span class="nl">hoogte hoogstens <i>c</i> en <i>c′</i> voor twee families: het product heeft hoogte hoogstens <i>c</i> + <i>c′</i></span><span class="en">height at most <i>c</i> and <i>c′</i> for two families: the product has height at most <i>c</i> + <i>c′</i></span></td></tr>
+        <tr><td><code>HeightLe.pow</code></td><td><span class="nl">een <i>n</i>-de macht heeft hoogte hoogstens <i>n</i> · <i>c</i></span><span class="en">an <i>n</i>-th power has height at most <i>n</i> · <i>c</i></span></td></tr>
+        <tr><td><code>HeightLe.prod</code></td><td><span class="nl">hetzelfde voor een eindig product: de bovengrenzen worden opgeteld</span><span class="en">the same for a finite product: the upper bounds are added</span></td></tr>
+        <tr><td><code>HeightLe.mono</code></td><td><span class="nl">een familie die op elke plaats niet groter is, heeft een niet grotere hoogtegrens</span><span class="en">a family that is nowhere larger has no larger height bound</span></td></tr></table><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L21-L63">Heights.lean, 21–63</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L21-L63">Heights.lean, 21–63</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">De 1 kan geen negatieve hoogte hebben</span><span class="en">The number 1 cannot have a negative height</span></h2>
+    <p class="nl">De belangrijkste regel is de laatste in het bestand: als de constante familie 1 hoogte hoogstens <i>c</i> heeft, dan is <i>c</i> ≥ 0. De bron noemt dit zelf de productformule. Je kunt de grootte van de 1 niet ‘goedkoop’ maken: de gewone grootte en de p-adische groottes kunnen elkaar niet allemaal ver onder nul drukken.</p>
+    <p class="en">The most important rule is the last one in the file: if the constant family 1 has height at most <i>c</i>, then <i>c</i> ≥ 0. The source itself calls this the product formula. You cannot make the size of 1 ‘cheap’: the ordinary size and the p-adic sizes cannot all push each other far below zero.</p><pre>lemma HeightLe.nonneg (h : HeightLe c 1) : 0 ≤ c</pre><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L63-L65">HeightLe.nonneg, regel 65</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L63-L65">HeightLe.nonneg, line 65</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Waarvoor het dient: de ondergrens van stelling C</span><span class="en">What it is for: the lower limit of theorem C</span></h2>
+    <p class="nl">Het bewijs van stelling C (les 3.3) gebruikt een kunstgreep. Twee grootheden, <code>(𝔷θ/𝔷1)²</code> en <code>(𝔷1²/𝔷θ²)</code>, hebben als product precies 1. Hun hoogten tellen op (regel <code>mul</code>). De hoogte van 1 mag niet negatief zijn (<code>nonneg</code>). Dus de som van de twee hoogtegrenzen is niet negatief, en dat geeft de ondergrens <i>D</i>(<i>h</i>_main − 3<i>L</i>) ≤ <i>V</i> + 2<i>δ</i>.</p>
+    <p class="en">The proof of theorem C (lesson 3.3) uses a trick. Two quantities, <code>(𝔷θ/𝔷1)²</code> and <code>(𝔷1²/𝔷θ²)</code>, have product exactly 1. Their heights add (rule <code>mul</code>). The height of 1 may not be negative (<code>nonneg</code>). So the sum of the two height bounds is not negative, and that gives the lower limit <i>D</i>(<i>h</i>_main − 3<i>L</i>) ≤ <i>V</i> + 2<i>δ</i>.</p><p class="nl caption">Dat is het commentaar in de bron zelf: ‘heights add, and the height of 1 is ≥ 0’. Wat 𝔷 en θ precies zijn, valt buiten deze les.</p>
+    <p class="en caption">That is the comment in the source itself: ‘heights add, and the height of 1 is ≥ 0’. What 𝔷 and θ exactly are falls outside this lesson.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L73">integral_forms_long, 63–73</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L63-L73">integral_forms_long, 63–73</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is de p-adische grootte van 12 voor p = 2?</span><span class="en">What is the p-adic size of 12 for p = 2?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">12</span><span class="en">12</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">1/4</span><span class="en">1/4</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">2</span><span class="en">2</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat zegt de productformule?</span><span class="en">What does the product formula say?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">de logaritmen van alle groottes van een breuk tellen op tot 0</span><span class="en">the logarithms of all sizes of a fraction add up to 0</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">elke breuk is een priemgetal</span><span class="en">every fraction is a prime</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">de hoogte van 1 is negatief</span><span class="en">the height of 1 is negative</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Hoe leidt men de ondergrens in stelling C af?</span><span class="en">How is the lower limit in theorem C derived?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">door te raden</span><span class="en">by guessing</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">door Lean te herstarten</span><span class="en">by restarting Lean</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">twee grootheden met product 1: hoogten tellen op en de hoogte van 1 is niet negatief</span><span class="en">two quantities with product 1: heights add and the height of 1 is not negative</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+function pf(){var n=Math.max(1,Math.min(999,parseInt(document.getElementById('pn').value,10)||1)),d=Math.max(1,Math.min(999,parseInt(document.getElementById('pd').value,10)||1));
+function fac(m){var f={},p=2;while(m>1&&p<=m){while(m%p===0){f[p]=(f[p]||0)+1;m=m/p;}p++;}return f;}
+var fn=fac(n),fd=fac(d),ps={},k;for(k in fn)ps[k]=1;for(k in fd)ps[k]=1;
+var lq=Math.log(n/d),sum=lq,rows='<tr><td>∞</td><td>'+lq.toFixed(4)+'</td></tr>';
+Object.keys(ps).map(Number).sort(function(a,b){return a-b;}).forEach(function(p){var v=(fn[p]||0)-(fd[p]||0);var t=-v*Math.log(p);sum+=t;rows+='<tr><td>p = '+p+'</td><td>'+t.toFixed(4)+'</td></tr>';});
+document.getElementById('pfout').innerHTML='<table class="nice"><tr><th>plaats / place</th><th>log |q|</th></tr>'+rows+'<tr><td><b>som / sum</b></td><td><b>'+(Math.abs(sum)<1e-9?'0':sum.toFixed(6))+'</b></td></tr></table>';}
+document.addEventListener('DOMContentLoaded',pf);
+</script>
+</body>
+</html>
