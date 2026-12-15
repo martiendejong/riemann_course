@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 5.5 · Het bewijs in cijfers</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>5.5</b></div>
+    <h1 class="nl">Het bewijs in cijfers</h1><h1 class="en">The proof in numbers</h1>
+    <p class="lead nl">Hoe groot het bewijs is, waar de regels zitten, en waarom kort niet hetzelfde is als eenvoudig.</p><p class="lead en">How large the proof is, where the lines are, and why short is not the same as simple.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. De tellingen in deze les heb ik zelf gemaakt met een tekstanalyse van de gepinde bron (commit <code>72fead1</code>). Mijn totaal van 76 149 coderegels komt overeen met wat de README van de editie opgeeft; de rest is niet door anderen nageteld. Niets is gecompileerd. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. I made the counts in this lesson myself with a text analysis of the pinned source (commit <code>72fead1</code>). My total of 76,149 lines of code matches what the edition's README states; the rest has not been recounted by others. Nothing was compiled. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Drie versies van hetzelfde bewijs</span><span class="en">Three versions of the same proof</span></h2>
+    <p class="nl">Er bestaan drie Lean-versies die dezelfde vijf stellingen bewijzen. De eerste is de inzending van 20 november; de andere twee zijn herschrijvingen van 25 november.</p>
+    <p class="en">There are three Lean versions that prove the same five theorems. The first is the submission of 20 November; the other two are rewrites of 25 November.</p><table class="nice"><tr><th><span class="nl">Versie</span><span class="en">Version</span></th><th><span class="nl">Bestanden</span><span class="en">Files</span></th><th><span class="nl">Omvang</span><span class="en">Size</span></th></tr><tr><td><span class="nl">de inzending</span><span class="en">the submission</span></td><td>175 187</td><td>17 374 215 <span class="nl">regels</span><span class="en">lines</span></td></tr><tr><td><span class="nl">de leesbare editie</span><span class="en">the readable edition</span></td><td>803</td><td>299 902 <span class="nl">coderegels</span><span class="en">lines of code</span></td></tr><tr><td><span class="nl">de compacte editie (deze cursus)</span><span class="en">the compact edition (this course)</span></td><td>794</td><td>76 149 <span class="nl">coderegels</span><span class="en">lines of code</span></td></tr></table><p class="nl">Volgens riemann-rev is de compacte editie in regels 154 keer korter dan de inzending. Van leesbaar naar compact is het nog eens een factor 3,9. Ongeveer de helft daarvan komt uit minder stellingen (23 841 declaraties werden er 10 951), de andere helft uit kortere stellingen.</p>
+    <p class="en">According to riemann-rev the compact edition is 154 times shorter in lines than the submission. From readable to compact it is another factor of 3.9. About half of that comes from fewer theorems (23,841 declarations became 10,951), the other half from shorter ones.</p><p class="src"><span class="nl"><a href="https://github.com/nasqret/riemann-rev#readme">README van riemann-rev</a> · eigen telling van beide edities</span><span class="en"><a href="https://github.com/nasqret/riemann-rev#readme">riemann-rev README</a> · own count of both editions</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Hoe lang zou je erover lezen?</span><span class="en">How long would reading it take?</span></h2>
+    <p class="nl">De compacte editie telt 76 149 regels code. Stel dat je er elke dag een vast aantal echt doorwerkt:</p>
+    <p class="en">The compact edition has 76,149 lines of code. Suppose you really work through a fixed number each day:</p><div class="figure"><div class="controls"><label><span class="nl">regels per dag:</span><span class="en">lines per day:</span> <input id="rd" type="range" min="20" max="1000" step="20" value="100" oninput="rdt()"> <b id="rdv">100</b></label></div>
+        <p id="rdo" class="caption"></p></div><p class="nl">En dat zijn dichte regels: gemiddeld 77 tekens, bij een maximum van 100. De README zegt het zelf: ‘The proofs are written to be short, not to be easy to read.’</p>
+    <p class="en">And those are dense lines: 77 characters on average, with a maximum of 100. The README says it itself: ‘The proofs are written to be short, not to be easy to read.’</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md">README van de compacte editie</a></span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md">README of the compact edition</a></span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Veel korte stellingen, een paar lange</span><span class="en">Many short theorems, a few long ones</span></h2>
+    <p class="nl">De editie bevat ongeveer 7 100 lemma's en stellingen. De helft is <b>hoogstens 3 regels</b> lang en twee derde hoogstens 5. Maar de 679 lemma's van meer dan 20 regels bevatten samen de helft van alle bewijsregels. De langste is 155 regels (<code>ribet_first_order</code>, uit les 4.3).</p>
+    <p class="en">The edition holds about 7,100 lemmas and theorems. Half of them are <b>at most 3 lines</b> long and two thirds at most 5. But the 679 lemmas of more than 20 lines together hold half of all proof lines. The longest is 155 lines (<code>ribet_first_order</code>, from lesson 4.3).</p><p class="nl">Dat het zo kort kan, komt door automatisering (les 5.1): de tactiek <code>simp</code> komt ruim 12 000 keer voor en <code>grind</code> ruim 2 600 keer. De prijs is rekentijd: de README noemt één tot twee uur bouwen op 12 processorkernen, met 24 GB geheugen.</p>
+    <p class="en">That it can be so short is due to automation (lesson 5.1): the tactic <code>simp</code> occurs over 12,000 times and <code>grind</code> over 2,600 times. The price is computing time: the README mentions one to two hours of building on 12 processor cores, with 24 GB of memory.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Waar de regels zitten</span><span class="en">Where the lines are</span></h2>
+    <p class="nl">Twee derde van de code is achtergrond (<code>Lib</code>, 51 280 regels) en één derde is het eigenlijke argument (<code>New</code>, 24 914 regels). Hieronder staat per onderdeel hoeveel code <b>onbereikbaar wordt als je het weghaalt</b>. De percentages tellen niet op tot 100, omdat een grote gedeelde basis door alles wordt gebruikt.</p>
+    <p class="en">Two thirds of the code is background (<code>Lib</code>, 51,280 lines) and one third is the argument itself (<code>New</code>, 24,914 lines). Below is, per part, how much code <b>becomes unreachable if you remove it</b>. The percentages do not add up to 100, because a large shared base is used by everything.</p><div class="figure"><div style="display:flex;align-items:center;gap:.6em;margin:3px 0"><span style="width:17em;font-size:.85em"><span class="nl">Galois-representaties (les 4.4)</span><span class="en">Galois representations (lesson 4.4)</span></span><span style="display:inline-block;height:.95em;background:#a74;width:69.3%"></span><span style="font-size:.85em"><span class="nl">23,1 %</span><span class="en">23.1%</span></span></div><div style="display:flex;align-items:center;gap:.6em;margin:3px 0"><span style="width:17em;font-size:.85em"><span class="nl">stelling B (les 3.3)</span><span class="en">theorem B (lesson 3.3)</span></span><span style="display:inline-block;height:.95em;background:#49a;width:34.8%"></span><span style="font-size:.85em"><span class="nl">11,6 %</span><span class="en">11.6%</span></span></div><div style="display:flex;align-items:center;gap:.6em;margin:3px 0"><span style="width:17em;font-size:.85em"><span class="nl">stelling C, de kern (les 3.4)</span><span class="en">theorem C, the core (lesson 3.4)</span></span><span style="display:inline-block;height:.95em;background:#49a;width:33.0%"></span><span style="font-size:.85em"><span class="nl">11,0 %</span><span class="en">11.0%</span></span></div><div style="display:flex;align-items:center;gap:.6em;margin:3px 0"><span style="width:17em;font-size:.85em"><span class="nl">stelling A (les 3.5)</span><span class="en">theorem A (lesson 3.5)</span></span><span style="display:inline-block;height:.95em;background:#49a;width:29.1%"></span><span style="font-size:.85em"><span class="nl">9,7 %</span><span class="en">9.7%</span></span></div><div style="display:flex;align-items:center;gap:.6em;margin:3px 0"><span style="width:17em;font-size:.85em"><span class="nl">de twists (lessen 4.1 tot 4.3)</span><span class="en">the twists (lessons 4.1 to 4.3)</span></span><span style="display:inline-block;height:.95em;background:#49a;width:27.9%"></span><span style="font-size:.85em"><span class="nl">9,3 %</span><span class="en">9.3%</span></span></div><div style="display:flex;align-items:center;gap:.6em;margin:3px 0"><span style="width:17em;font-size:.85em"><span class="nl">de analytische top (blok 1)</span><span class="en">the analytic top (block 1)</span></span><span style="display:inline-block;height:.95em;background:#4a9;width:4.8%"></span><span style="font-size:.85em"><span class="nl">1,6 %</span><span class="en">1.6%</span></span></div></div><p class="nl">De top, waar de Riemann-hypothese zelf uit volgt, is dus het kleinste onderdeel. Het werk zit in de diepte.</p>
+    <p class="en">So the top, from which the Riemann hypothesis itself follows, is the smallest part. The work is in the depth.</p><p class="nl caption">Geteld op het niveau van bestanden (welk bestand leest welk bestand). Een telling per stelling kan alleen met Lean zelf.</p>
+    <p class="en caption">Counted at the level of files (which file reads which file). A count per theorem can only be done with Lean itself.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Is er nog iets overbodigs?</span><span class="en">Is anything superfluous?</span></h2>
+    <p class="nl">Ik heb gezocht naar code die weg zou kunnen. De uitkomst: alle 794 bestanden worden gebruikt; er is één lemma van twee regels waarvan de naam nergens anders voorkomt; er zijn geen twee lemma's met dezelfde uitspraak en geen herhaalde bewijsstukken. Het bewijs is dus al tot op het bot ingekort.</p>
+    <p class="en">I searched for code that could go. The result: all 794 files are used; there is one lemma of two lines whose name occurs nowhere else; there are no two lemmas with the same statement and no repeated proof fragments. So the proof has already been trimmed to the bone.</p><p class="nl">Kort is hier niet hetzelfde als eenvoudig. Het bewijs is kort <i>opgeschreven</i>, maar het steunt op klassenlichamentheorie, Galois-representaties en p-adische Hodge-theorie, en het vraagt uren rekentijd om te controleren.</p>
+    <p class="en">Short is not the same as simple here. The proof is <i>written</i> short, but it rests on class field theory, Galois representations and p-adic Hodge theory, and it takes hours of computing to check.</p><p class="nl caption">De zoektocht naar ongebruikte namen is een ondergrens: een korte naam die elders toevallig voorkomt, telt als gebruikt.</p>
+    <p class="en caption">The search for unused names is a lower bound: a short name that happens to occur elsewhere counts as used.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Hoeveel coderegels heeft de compacte editie?</span><span class="en">How many lines of code does the compact edition have?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">ongeveer 17 miljoen</span><span class="en">about 17 million</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">ongeveer 76 000</span><span class="en">about 76,000</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">ongeveer 800</span><span class="en">about 800</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Welk onderdeel is het kleinst?</span><span class="en">Which part is the smallest?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">de Galois-representaties</span><span class="en">the Galois representations</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">stelling B</span><span class="en">theorem B</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">de analytische top, waar de Riemann-hypothese uit volgt</span><span class="en">the analytic top, from which the Riemann hypothesis follows</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat is de prijs van zo'n kort opgeschreven bewijs?</span><span class="en">What is the price of such a briefly written proof?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">veel rekentijd en minder leesbaarheid</span><span class="en">a lot of computing time and less readability</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">meer axioma's</span><span class="en">more axioms</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">geen</span><span class="en">none</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l5-4.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+function rdt(){var r=parseInt(document.getElementById('rd').value,10),n=76149,d=Math.ceil(n/r);document.getElementById('rdv').textContent=r;
+var y=(d/365).toFixed(1).replace('.',',');var ye=(d/365).toFixed(1);
+document.getElementById('rdo').innerHTML='<span class="nl">'+d+' dagen, dat is ongeveer '+y+' jaar zonder vrije dag.</span><span class="en">'+d+' days, that is about '+ye+' years without a day off.</span>';}
+document.addEventListener('DOMContentLoaded',rdt);
+</script>
+</body>
+</html>

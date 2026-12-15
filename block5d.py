@@ -55,8 +55,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
          [("omdat mensen niet kunnen lezen", "because humans cannot read"), ("omdat het niet nodig is", "because it is not needed"), ("omdat nog geen mens het hele argument heeft nagelezen", "because no human has yet read the whole argument")]),
         ("Mag je schrijven dat de Riemann-hypothese bewezen is?", "May you write that the Riemann hypothesis is proved?", "a",
          [("nee: de kop is een bewering van de auteurs", "no: the headline is a claim by the authors"), ("ja, altijd", "yes, always"), ("alleen als Lean het zegt", "only if Lean says so")])]))
-    L["l5-4"] = page("5.4", "l5-3.html", None,
+    L["l5-4"] = page("5.4", "l5-3.html", "l5-5.html",
         ("Wat er bestaat en hoe je bijdraagt", "What exists and how to contribute"),
         ("De hulpmiddelen van anderen, zes soorten zekerheid, vier regels voor wie het uitlegt, en hoe je zelf helpt.", "The tools of others, six kinds of certainty, four rules for whoever explains it, and how you can help."),
-        b, "", end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=STATUS5)
+        b, "", end=("Volgende: het bewijs in cijfers", "Next: the proof in numbers"), status=STATUS5)
     return L
