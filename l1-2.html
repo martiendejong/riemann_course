@@ -19,8 +19,8 @@
     <h1 class="nl">Eén stelling doet het zware werk</h1><h1 class="en">One theorem does the heavy work</h1>
     <p class="lead nl">Een spiegel verbergt de helft van het werk.</p><p class="lead en">A mirror hides half the work.</p>
   </div>
-  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev. Geen wiskundige heeft het argument gelezen.</p>
-    <p class="en">Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs. No mathematician has read the argument.</p></div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev en de gepinde Lean-bron (commit 72fead1). Geen wiskundige heeft het argument gelezen. Wat 'gecontroleerd' wel en niet betekent, staat in les 2.1.</p>
+    <p class="en">Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs and the pinned Lean source (commit 72fead1). No mathematician has read the argument. What 'checked' does and does not mean is in lesson 2.1.</p></div>
   <div class="subject">
     <h2><span class="snum">1</span><span class="nl">Waar het zware werk zit</span><span class="en">Where the heavy work sits</span></h2>
     <p class="nl">In les 1.1 stonden er vijf stellingen. Eén daarvan, <b>stelling 3</b>, zegt: <i>rechts van de lijn zit geen enkel nulpunt.</i> De andere vier volgen daar vrij snel uit. In deze les zie je hoe.</p>
@@ -49,7 +49,8 @@
   <div class="subject">
     <h2><span class="snum">4</span><span class="nl">Wat dit betekent</span><span class="en">What this means</span></h2>
     <p class="nl">Alle vijf stellingen komen uit <b>één</b> zware stelling plus een korte spiegelredenering. In de bron zijn dat <code>New.grh</code> (stelling 3) en de twee korte gevolgen <code>New.zeros_on_line</code> en <code>New.zeta_zeros_on_line</code>. Alles wat nog komt in de cursus gaat over het bewijs van die ene stelling.</p>
-    <p class="en">All five theorems come from <b>one</b> heavy theorem plus a short mirror argument. In the source these are <code>New.grh</code> (theorem 3) and the two short consequences <code>New.zeros_on_line</code> and <code>New.zeta_zeros_on_line</code>. Everything still to come in the course is about proving that one theorem.</p><p><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174-L204">Main.lean, 174-204</a> · <a href="https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs">riemann-rev, units 154/155</a></p>
+    <p class="en">All five theorems come from <b>one</b> heavy theorem plus a short mirror argument. In the source these are <code>New.grh</code> (theorem 3) and the two short consequences <code>New.zeros_on_line</code> and <code>New.zeta_zeros_on_line</code>. Everything still to come in the course is about proving that one theorem.</p><p class="nl caption">In de leeskaart van riemann-rev is dit stap 1 ("Reflection") van de route.</p>
+    <p class="en caption">In riemann-rev's reading map this is step 1 ("Reflection") of the route.</p><p><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L174-L204">Main.lean, 174-204</a> · <a href="https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs">riemann-rev, units 154/155</a></p>
   </div>
   <div class="subject">
     <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
@@ -72,6 +73,7 @@
 <button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
   </div>
 
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
   <div class="lesson-nav"><a href="l1-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l1-3.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
 </div>
 <script>

@@ -19,8 +19,8 @@
     <h1 class="nl">De sandwich</h1><h1 class="en">The sandwich</h1>
     <p class="lead nl">Een volume tussen plafond en vloer dwingt de fout klein te zijn.</p><p class="lead en">A volume between ceiling and floor forces the error to be small.</p>
   </div>
-  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev. Geen wiskundige heeft het argument gelezen.</p>
-    <p class="en">Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs. No mathematician has read the argument.</p></div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev en de gepinde Lean-bron (commit 72fead1). Geen wiskundige heeft het argument gelezen. Wat 'gecontroleerd' wel en niet betekent, staat in les 2.1.</p>
+    <p class="en">Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs and the pinned Lean source (commit 72fead1). No mathematician has read the argument. What 'checked' does and does not mean is in lesson 2.1.</p></div>
   <div class="subject">
     <h2><span class="snum">1</span><span class="nl">Het probleem dat nog overblijft</span><span class="en">The problem that remains</span></h2>
     <p class="nl">Uit les 1.3: we moeten laten zien dat de restfout van de priemsom klein is. Hoe bewijs je dat? Dit bewijs doet het met een <b>sandwich</b>: één getal wordt tussen een plafond en een vloer geklemd. Dan kan het plafond niet lager zijn dan de vloer, en dat dwingt de fout klein te zijn.</p>
@@ -36,8 +36,8 @@
   </div>
   <div class="subject">
     <h2><span class="snum">3</span><span class="nl">Waarom het werkt: het grote getal valt weg</span><span class="en">Why it works: the big number cancels</span></h2>
-    <p class="nl">Het blok heeft een grote hoofdgrootte. Die komt <b>zowel in het plafond als in de vloer</b> voor, en verdwijnt dus als je ze naast elkaar legt. Wat overblijft is een kleine ongelijkheid, <b>(⋆)</b>: de restfout (maal het aantal stappen) is hoogstens een kleine marge.</p>
-    <p class="en">The block has a large main size. It appears <b>in both the ceiling and the floor</b>, so it disappears when you set them side by side. What remains is a small inequality, <b>(⋆)</b>: the remainder (times the number of steps) is at most a small margin.</p><p class="nl">Verschuif de hoofdgrootte hieronder: plafond en vloer bewegen samen, en het gat ertussen blijft even groot. De getallen zijn <b>alleen ter illustratie</b>, niet uit het bewijs.</p>
+    <p class="nl">Het blok heeft een grote hoofdgrootte. Die komt <b>zowel in het plafond als in de vloer</b> voor, en verdwijnt dus als je ze naast elkaar legt. Wat overblijft is een kleine ongelijkheid, <b>(⋆)</b>: de restfout (maal het aantal theta-liften <i>m</i>, ongeveer √x) is hoogstens een kleine marge.</p>
+    <p class="en">The block has a large main size. It appears <b>in both the ceiling and the floor</b>, so it disappears when you set them side by side. What remains is a small inequality, <b>(⋆)</b>: the remainder (times the number of theta lifts <i>m</i>, about √x) is at most a small margin.</p><p class="nl">Verschuif de hoofdgrootte hieronder: plafond en vloer bewegen samen, en het gat ertussen blijft even groot. De getallen zijn <b>alleen ter illustratie</b>, niet uit het bewijs.</p>
     <p class="en">Move the main size below: ceiling and floor move together, and the gap between them stays the same. The numbers are <b>illustration only</b>, not from the proof.</p><div class="figure"><svg viewBox="0 0 560 220"><rect x="60" y="10" width="440" height="200" fill="none" stroke="currentColor" stroke-opacity=".3"/>
       <rect id="gap" x="60" y="80" width="440" height="40" fill="#36c3"/>
       <line id="ceil" x1="60" y1="80" x2="500" y2="80" stroke="#d33" stroke-width="3"/><line id="flr" x1="60" y1="120" x2="500" y2="120" stroke="#3a3" stroke-width="3"/>
@@ -46,7 +46,13 @@
     <p class="caption"><span class="nl">De blauwe strook is het gat; de ongelijkheid (⋆) zegt dat dit gat niet negatief kan zijn.</span><span class="en">The blue band is the gap; inequality (⋆) says this gap cannot be negative.</span></p></div>
   </div>
   <div class="subject">
-    <h2><span class="snum">4</span><span class="nl">Wat we hier nog niet uitleggen</span><span class="en">What we do not explain yet</span></h2>
+    <h2><span class="snum">4</span><span class="nl">Waarom een wortel?</span><span class="en">Why a square root?</span></h2>
+    <p class="nl">De leeskaart van riemann-rev geeft hier een verklaring. Er zijn twee kosten. De ene is ongeveer <i>x</i>/<i>m</i> en wordt kleiner als je meer liften gebruikt. De andere is ongeveer <i>m</i> en wordt groter. Ze zijn even groot bij <i>m</i> ≈ √<i>x</i>. Daar komt de wortel in de Riemann-hypothese vandaan, volgens die leeskaart. Ik heb dit niet zelf uitgewerkt.</p>
+    <p class="en">riemann-rev's reading map gives an explanation here. There are two costs. One is about <i>x</i>/<i>m</i> and shrinks when you use more lifts. The other is about <i>m</i> and grows. They are equal at <i>m</i> ≈ √<i>x</i>. That is where the square root in the Riemann hypothesis comes from, according to that reading map. I have not worked this out myself.</p><p class="nl caption">In de Lean-tekst staat een bijpassende opmerking: de eerste term is hoogstens een constante maal log<sup>6</sup> <i>b</i> / √<i>x</i>.</p>
+    <p class="en caption">The Lean text has a matching remark: the first term is at most a constant times log<sup>6</sup> <i>b</i> / √<i>x</i>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat we hier nog niet uitleggen</span><span class="en">What we do not explain yet</span></h2>
     <p class="nl">Wát de vormen precies zijn, en waarom de stellingen A, B en C waar zijn, vraagt veel meer wiskunde (theta-liften, hoogten en Galois-representaties). Dat komt in latere blokken, of we behandelen het als zwarte doos met bron. Deze les geeft alleen de <b>vorm</b> van de redenering.</p>
     <p class="en">What the forms are exactly, and why theorems A, B and C are true, takes much more mathematics (theta lifts, heights and Galois representations). That comes in later blocks, or we treat it as a black box with a source. This lesson gives only the <b>shape</b> of the reasoning.</p><p><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean">Main.lean (⋆)</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean">ShortAndEnough.lean (A, B)</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean">LongForms.lean (C)</a> · <a href="https://github.com/nasqret/riemann-rev/tree/main/writeup/structured-proofs">riemann-rev, units 151/154</a></p>
   </div>
@@ -71,6 +77,7 @@
 <button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
   </div>
 
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
   <div class="lesson-nav"><a href="l1-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l1-5.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
 </div>
 <script>

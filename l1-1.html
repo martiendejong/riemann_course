@@ -65,7 +65,9 @@
     <h2><span class="snum">3</span><span class="nl">Een getal is ook een punt op een kaart</span><span class="en">A number is also a point on a map</span></h2>
     <p class="nl">De functie werkt niet alleen voor 2, 3 en 4. Ze werkt voor een hele <b>kaart</b> van getallen: links en rechts is één richting, omhoog en omlaag is een tweede. Elk punt op die kaart is een getal.</p>
     <p class="en">The function works for more than 2, 3 and 4. It works on a whole <b>map</b> of numbers: left and right is one direction, up and down is a second. Every point on that map is a number.</p>
+    <p class="nl">Een eerlijke kanttekening: de som van stukjes werkt alleen netjes voor getallen ver genoeg naar rechts. Voor de rest van de kaart gebruikt men de enige logische voortzetting van de functie, en de nulpunten uit dit verhaal liggen juist in dat gebied. Dat hoef je nu niet te begrijpen.</p>
     <p class="nl">Een <b>nulpunt</b> is een punt waar de functie 0 geeft. Dat zijn de bijzondere punten uit de claim.</p>
+    <p class="en">An honest remark: the sum of pieces only works neatly for numbers far enough to the right. For the rest of the map one uses the one logical continuation of the function, and the zeros in this story lie exactly in that region. You do not need to understand that now.</p>
     <p class="en">A <b>zero</b> is a point where the function gives 0. Those are the special points in the claim.</p>
 
     <div class="figure">
@@ -79,9 +81,9 @@
           <circle cx="220" cy="285" r="5"/><circle cx="220" cy="326" r="5"/><circle cx="220" cy="350" r="5"/>
         </g>
         <g fill="currentColor" fill-opacity=".6">
-          <circle cx="190" cy="200" r="3"/><circle cx="160" cy="200" r="3"/><circle cx="130" cy="200" r="3"/><circle cx="100" cy="200" r="3"/>
+          <circle cx="140" cy="200" r="3"/><circle cx="115" cy="200" r="3"/><circle cx="90" cy="200" r="3"/><circle cx="65" cy="200" r="3"/>
         </g>
-        <text x="20" y="190" font-size="12" fill="currentColor">-2, -4, -6 …</text>
+        <text x="30" y="190" font-size="12" fill="currentColor">-6, -4, -2</text>
         <text x="285" y="115" font-size="12" fill="currentColor">14,1</text>
         <text x="285" y="74" font-size="12" fill="currentColor">21,0</text>
         <text x="285" y="50" font-size="12" fill="currentColor">25,0</text>
@@ -95,10 +97,10 @@
 
   <div class="subject">
     <h2><span class="snum">4</span><span class="nl">Wat is er nu nieuw?</span><span class="en">So what is new?</span></h2>
-    <p class="nl">In november 2026 meldde Levent Alpöge een bewijs, geschreven met een AI (Claude). Het staat niet als een gewone wiskundetekst, maar als een bestand in <b>Lean</b>: een programma dat elke stap van een bewijs nakijkt, zonder te vermoeien en zonder stappen over te slaan. Lean zegt: ja, dit klopt.</p>
-    <p class="en">In November 2026 Levent Alpöge announced a proof, written with an AI (Claude). It is not an ordinary maths paper but a file in <b>Lean</b>: a program that checks every step of a proof, never gets tired, and never skips a step. Lean says: yes, this holds.</p>
-    <p class="nl">Het probleem: het bestand is enorm, en <b>niemand begrijpt nog waarom het waar is</b>. Een computer die zegt "het klopt" is iets anders dan een mens die ziet <i>waarom</i>. Deze cursus probeert dat gat te dichten.</p>
-    <p class="en">The problem: the file is huge, and <b>nobody yet understands why it is true</b>. A computer saying "it checks out" is different from a person seeing <i>why</i>. This course tries to close that gap.</p>
+    <p class="nl">Op 20 november 2026 meldde Levent Alpöge een bewijs, geschreven met een AI (Claude). Het staat niet als een gewone wiskundetekst, maar als een bestand in <b>Lean</b>: een programma dat elke stap van een bewijs nakijkt, zonder te vermoeien en zonder stappen over te slaan. Lean zegt: ja, dit klopt. Sindsdien hebben meerdere mensen buiten de auteurs het bestand zelf laten nakijken (les 2.2), en volgens nieuwsberichten bevestigden de Lean FRO en het Mathlib Initiative op 21 november dat de stellingen en het bewijs kloppen.</p>
+    <p class="en">On 20 November 2026 Levent Alpöge announced a proof, written with an AI (Claude). It is not an ordinary maths paper but a file in <b>Lean</b>: a program that checks every step of a proof, never gets tired, and never skips a step. Lean says: yes, this holds. Since then several people outside the authors have had the file checked themselves (lesson 2.2), and according to news reports the Lean FRO and the Mathlib Initiative confirmed on 21 November that the statements and the proof are correct.</p>
+    <p class="nl">Het probleem: het bestand is enorm, en <b>er bestaat nog geen leesbaar bewijs dat een wiskundige heeft nagelezen</b>. Een computer die zegt "het klopt" is iets anders dan een mens die ziet <i>waarom</i>. Deze cursus probeert dat gat te dichten.</p>
+    <p class="en">The problem: the file is huge, and <b>there is not yet a readable proof that a mathematician has checked</b>. A computer saying "it checks out" is different from a person seeing <i>why</i>. This course tries to close that gap.</p>
   </div>
 
   <div class="subject">
@@ -129,13 +131,14 @@
         <p class="qq"><span class="nl">Waarom is "Lean zegt dat het klopt" nog niet genoeg?</span><span class="en">Why is "Lean says it checks out" not enough yet?</span></p>
         <label><input type="radio" name="q3" value="a"> <span class="nl">Lean is onbetrouwbaar</span><span class="en">Lean is unreliable</span></label>
         <label><input type="radio" name="q3" value="b"> <span class="nl">het bestand is te klein</span><span class="en">the file is too small</span></label>
-        <label><input type="radio" name="q3" value="c"> <span class="nl">niemand begrijpt nog waarom het waar is, en geen wiskundige heeft het gelezen</span><span class="en">nobody yet understands why it is true, and no mathematician has read it</span></label>
+        <label><input type="radio" name="q3" value="c"> <span class="nl">er is nog geen leesbaar bewijs dat een wiskundige heeft nagelezen</span><span class="en">there is not yet a readable proof that a mathematician has checked</span></label>
       </div>
       <button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button>
       <div class="quiz-result"></div>
     </div>
   </div>
 
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
   <div class="lesson-nav">
     <a href="index.html">← <span class="nl">Index</span><span class="en">Index</span></a>
     <a href="l1-2.html"><span class="nl">Volgende les: hoe één stelling de rest oplevert</span><span class="en">Next lesson: how one theorem gives the rest</span> →</a>

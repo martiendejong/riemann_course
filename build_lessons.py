@@ -35,8 +35,8 @@ def quiz(qs):
 
 STATUS = ('<div class="callout warn"><div class="title">%s</div>%s</div>' % (
     N("Eerlijk vooraf", "Honest up front"),
-    P("Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev. Geen wiskundige heeft het argument gelezen.",
-      "Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs. No mathematician has read the argument.")))
+    P("Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev en de gepinde Lean-bron (commit 72fead1). Geen wiskundige heeft het argument gelezen. Wat 'gecontroleerd' wel en niet betekent, staat in les 2.1.",
+      "Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs and the pinned Lean source (commit 72fead1). No mathematician has read the argument. What 'checked' does and does not mean is in lesson 2.1.")))
 
 
 def page(num, prev_href, next_href, title, lead, body, script="", end=("Einde van blok 1", "End of block 1"), status=None):
@@ -66,6 +66,7 @@ def page(num, prev_href, next_href, title, lead, body, script="", end=("Einde va
   </div>
   {status}
 {body}
+  <p class="src">{fb}</p>
   <div class="lesson-nav"><a href="{prev}">← {vorige}</a> {nxt}</div>
 </div>
 <script>
@@ -74,6 +75,7 @@ def page(num, prev_href, next_href, title, lead, body, script="", end=("Einde va
 </body>
 </html>
 """.format(num=num, nl_t=nl_t, en_t=en_t, nl_l=nl_l, en_l=en_l, status=(status or STATUS), body=body, script=script,
+           fb=N("Fout gevonden of iets onduidelijk? <a href=\"https://github.com/martiendejong/riemann_course/issues\">Meld het als issue</a>.", "Found a mistake or something unclear? <a href=\"https://github.com/martiendejong/riemann_course/issues\">Report it as an issue</a>."),
            prev=prev_href, nxt=nxt, cursus=N("Cursus", "Course"), vorige=N("Vorige les", "Previous lesson"))
 
 
@@ -106,6 +108,7 @@ b += subject(3, "Het trucje", "The trick",
 b += subject(4, "Wat dit betekent", "What this means",
   P("Alle vijf stellingen komen uit <b>één</b> zware stelling plus een korte spiegelredenering. In de bron zijn dat <code>New.grh</code> (stelling 3) en de twee korte gevolgen <code>New.zeros_on_line</code> en <code>New.zeta_zeros_on_line</code>. Alles wat nog komt in de cursus gaat over het bewijs van die ene stelling.",
     "All five theorems come from <b>one</b> heavy theorem plus a short mirror argument. In the source these are <code>New.grh</code> (theorem 3) and the two short consequences <code>New.zeros_on_line</code> and <code>New.zeta_zeros_on_line</code>. Everything still to come in the course is about proving that one theorem.")
+  + P("In de leeskaart van riemann-rev is dit stap 1 (\"Reflection\") van de route.", "In riemann-rev's reading map this is step 1 (\"Reflection\") of the route.", "caption")
   + '<p><a href="%sNew/Main.lean#L174-L204">Main.lean, 174-204</a> · <a href="%s">riemann-rev, units 154/155</a></p>' % (GH, RR))
 b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
     ("Waarom is er rechts van de lijn niets, links ook niets?", "Why is there nothing left of the line if there is nothing right of it?", "b",
@@ -141,15 +144,15 @@ b += subject(2, "Het idee in één beeld", "The idea in one picture",
 b += subject(3, "Wat het bewijs precies telt", "What the proof actually counts",
   P("Het bewijs telt niet gewoon priemgetallen. Het kiest een speciaal priemgetal <i>d</i> en geeft elke macht van een priemgetal een gewicht: het gewicht is 0 voor priemgetallen van de ene soort (die in het getalstelsel van ℚ(√−d) 'splitsen') en positief voor de andere. Daarna kijkt het naar het verschil tussen wat die som zou moeten zijn en wat ze is: de <b>restfout</b>.",
     "The proof does not just count primes. It picks a special prime <i>d</i> and gives each power of a prime a weight: weight 0 for primes of one kind (those that 'split' in the number system of ℚ(√−d)) and positive for the others. Then it looks at the difference between what that sum should be and what it is: the <b>remainder</b>.")
-  + P("Belangrijk: alle gewichten zijn niet-negatief. Daardoor hoeft men maar naar <b>één kant</b> van de fout te kijken: een bovengrens is genoeg (dit is een oud lemma van Landau uit 1905).",
-      "Important: all the weights are non-negative. Because of that one only needs to look at <b>one side</b> of the error: an upper bound is enough (this is an old lemma of Landau from 1905)."))
+  + P("Belangrijk: alle gewichten zijn niet-negatief. Daardoor hoeft men maar naar <b>één kant</b> van de fout te kijken: een bovengrens is genoeg (dit is een oud lemma van Landau).",
+      "Important: all the weights are non-negative. Because of that one only needs to look at <b>one side</b> of the error: an upper bound is enough (this is an old lemma of Landau)."))
 b += subject(4, "De omzetting: kleine fout geeft geen nulpunt", "The switch: small error means no zero",
   P("Het kernlemma (<code>entireL_ne_zero_of_primeError_le</code>) zegt, in gewone taal: als de restfout voor grote x hoogstens <i>x</i> tot de macht (β − 1) is, waarbij β iets boven ½ ligt, dan heeft geen enkele van de L-functies een nulpunt rechts van β. Hoe kleiner de toegestane fout, hoe verder naar links de uitgesloten zone reikt.",
     "The key lemma (<code>entireL_ne_zero_of_primeError_le</code>) says, in plain words: if the remainder for large x is at most <i>x</i> to the power (β − 1), with β a little above ½, then none of the L-functions has a zero to the right of β. The smaller the allowed error, the further left the excluded zone reaches.")
   + P("Het bewijs laat daarna zien dat de fout klein genoeg is: hoogstens x tot de macht (8ε − ½), met ε zo klein als je wilt. Zo kom je bij elk β boven ½. Dat is stelling 3.",
       "The proof then shows the error is small enough: at most x to the power (8ε − ½), with ε as small as you like. That gets you to any β above ½. That is theorem 3.")
-  + P("Eén extra detail: het lemma werkt voor een passend gekozen priemgetal <i>d</i>. Het bewijs laat zelf zien dat zo'n <i>d</i> bestaat.",
-      "One extra detail: the lemma works for a suitably chosen prime <i>d</i>. The proof shows by itself that such a <i>d</i> exists.")
+  + P("Eén extra detail: het lemma werkt voor een passend gekozen priemgetal <i>d</i>. Het bewijs laat zelf zien dat zo'n <i>d</i> bestaat, met een stelling over hoe vaak zulke functies nulpunten hebben (les 2.5).",
+      "One extra detail: the lemma works for a suitably chosen prime <i>d</i>. The proof shows by itself that such a <i>d</i> exists, using a theorem about how often such functions have zeros (lesson 2.5).")
   + '<p><a href="%sNew/Endgame/OneSidedCriterion.lean">OneSidedCriterion.lean</a> · <a href="%sNew/Endgame/PrimeError.lean">PrimeError.lean</a> · <a href="%s">riemann-rev, unit 151</a></p>' % (GH, GH, RR))
 b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
     ("Waarom is één bovengrens voor de fout genoeg?", "Why is one upper bound on the error enough?", "c",
@@ -183,8 +186,8 @@ b += subject(2, "Plafond en vloer", "Ceiling and floor",
       N("genoeg vormen", "enough forms"), N("Er zijn er genoeg om het blok echt te vullen, zodat het plafond meetelt.", "There are enough of them to really fill the block, so the ceiling counts."),
       N("gehele vormen zijn lang", "integral forms are long"), N("Vormen die aan een gehelen-eis voldoen kunnen niet klein zijn. Dat geeft een <b>vloer</b>.", "Forms that satisfy an integrality requirement cannot be small. That gives a <b>floor</b>.")))
 b += subject(3, "Waarom het werkt: het grote getal valt weg", "Why it works: the big number cancels",
-  P("Het blok heeft een grote hoofdgrootte. Die komt <b>zowel in het plafond als in de vloer</b> voor, en verdwijnt dus als je ze naast elkaar legt. Wat overblijft is een kleine ongelijkheid, <b>(⋆)</b>: de restfout (maal het aantal stappen) is hoogstens een kleine marge.",
-    "The block has a large main size. It appears <b>in both the ceiling and the floor</b>, so it disappears when you set them side by side. What remains is a small inequality, <b>(⋆)</b>: the remainder (times the number of steps) is at most a small margin.")
+  P("Het blok heeft een grote hoofdgrootte. Die komt <b>zowel in het plafond als in de vloer</b> voor, en verdwijnt dus als je ze naast elkaar legt. Wat overblijft is een kleine ongelijkheid, <b>(⋆)</b>: de restfout (maal het aantal theta-liften <i>m</i>, ongeveer √x) is hoogstens een kleine marge.",
+    "The block has a large main size. It appears <b>in both the ceiling and the floor</b>, so it disappears when you set them side by side. What remains is a small inequality, <b>(⋆)</b>: the remainder (times the number of theta lifts <i>m</i>, about √x) is at most a small margin.")
   + P("Verschuif de hoofdgrootte hieronder: plafond en vloer bewegen samen, en het gat ertussen blijft even groot. De getallen zijn <b>alleen ter illustratie</b>, niet uit het bewijs.",
       "Move the main size below: ceiling and floor move together, and the gap between them stays the same. The numbers are <b>illustration only</b>, not from the proof.")
   + '''<div class="figure"><svg viewBox="0 0 560 220"><rect x="60" y="10" width="440" height="200" fill="none" stroke="currentColor" stroke-opacity=".3"/>
@@ -194,7 +197,11 @@ b += subject(3, "Waarom het werkt: het grote getal valt weg", "Why it works: the
     <div class="controls"><label>%s <input id="H" type="range" min="0" max="100" value="50" oninput="sand()"> <b id="hv">50</b></label></div>
     <p class="caption">%s</p></div>''' % (N("Hoofdgrootte:", "Main size:"),
         N("De blauwe strook is het gat; de ongelijkheid (⋆) zegt dat dit gat niet negatief kan zijn.", "The blue band is the gap; inequality (⋆) says this gap cannot be negative.")))
-b += subject(4, "Wat we hier nog niet uitleggen", "What we do not explain yet",
+b += subject(4, "Waarom een wortel?", "Why a square root?",
+  P("De leeskaart van riemann-rev geeft hier een verklaring. Er zijn twee kosten. De ene is ongeveer <i>x</i>/<i>m</i> en wordt kleiner als je meer liften gebruikt. De andere is ongeveer <i>m</i> en wordt groter. Ze zijn even groot bij <i>m</i> ≈ √<i>x</i>. Daar komt de wortel in de Riemann-hypothese vandaan, volgens die leeskaart. Ik heb dit niet zelf uitgewerkt.",
+    "riemann-rev's reading map gives an explanation here. There are two costs. One is about <i>x</i>/<i>m</i> and shrinks when you use more lifts. The other is about <i>m</i> and grows. They are equal at <i>m</i> ≈ √<i>x</i>. That is where the square root in the Riemann hypothesis comes from, according to that reading map. I have not worked this out myself.")
+  + P("In de Lean-tekst staat een bijpassende opmerking: de eerste term is hoogstens een constante maal log<sup>6</sup> <i>b</i> / √<i>x</i>.", "The Lean text has a matching remark: the first term is at most a constant times log<sup>6</sup> <i>b</i> / √<i>x</i>.", "caption"))
+b += subject(5, "Wat we hier nog niet uitleggen", "What we do not explain yet",
   P("Wát de vormen precies zijn, en waarom de stellingen A, B en C waar zijn, vraagt veel meer wiskunde (theta-liften, hoogten en Galois-representaties). Dat komt in latere blokken, of we behandelen het als zwarte doos met bron. Deze les geeft alleen de <b>vorm</b> van de redenering.",
     "What the forms are exactly, and why theorems A, B and C are true, takes much more mathematics (theta lifts, heights and Galois representations). That comes in later blocks, or we treat it as a black box with a source. This lesson gives only the <b>shape</b> of the reasoning.")
   + '<p><a href="%sNew/Main.lean">Main.lean (⋆)</a> · <a href="%sNew/Endgame/ShortAndEnough.lean">ShortAndEnough.lean (A, B)</a> · <a href="%sNew/Endgame/LongForms.lean">LongForms.lean (C)</a> · <a href="%s">riemann-rev, units 151/154</a></p>' % (GH, GH, GH, RR))
@@ -233,23 +240,32 @@ b += subject(1, "De hele route in vijf stappen", "The whole route in five steps"
     N("4 · Het plafond: korte en genoeg vormen (A en B)", "4 · The ceiling: short and enough forms (A and B)"), P("Dit komt uit zware theorie over vormen op rijke wiskundige objecten. Hier begint de moeilijke wiskunde.", "This comes from heavy theory about forms on rich mathematical objects. This is where the hard mathematics begins."),
     N("5 · De vloer: gehele vormen zijn lang (C)", "5 · The floor: integral forms are long (C)"), P("Het bewijs gebruikt hoogten en een productformule, met een aangepaste keuze per priemgetal via Galois-representaties en Selmer-groepen. Ook dit is zwaar.", "The proof uses heights and a product formula, with a tailored choice per prime via Galois representations and Selmer groups. This is also heavy.")))
 b += subject(2, "Waar de acht hoofdstukken bij horen", "Where the eight chapters fit",
-  P("De bestaande leeskaart (riemann-rev) verdeelt het formele bewijs in acht hoofdstukken. Aan de titels zie je waar je in de route zit:",
-    "The existing reading map (riemann-rev) splits the formal proof into eight chapters. From the titles you can see where you are on the route:")
-  + '''<table class="nice"><tr><th>#</th><th>%s</th><th>%s</th></tr>
-    <tr><td>I</td><td>Final theorems</td><td>%s</td></tr><tr><td>II</td><td>Primes and zeros</td><td>%s</td></tr>
-    <tr><td>III</td><td>Fields and scales</td><td>%s</td></tr><tr><td>IV</td><td>Twisted lattices</td><td>%s</td></tr>
-    <tr><td>V</td><td>Short forms</td><td>%s</td></tr><tr><td>VI</td><td>Enough forms</td><td>%s</td></tr>
-    <tr><td>VII</td><td>Integral forms</td><td>%s</td></tr><tr><td>VIII</td><td>Twists and lifting</td><td>%s</td></tr></table>''' % (
-    N("Hoofdstuk", "Chapter"), N("Past bij", "Fits"),
-    N("lessen 1.1 en 1.2", "lessons 1.1 and 1.2"), N("les 1.3", "lesson 1.3"), N("achtergrond bij de sandwich (nog niet behandeld)", "background to the sandwich (not yet covered)"),
-    N("achtergrond (nog niet behandeld)", "background (not yet covered)"), N("stelling A, het plafond (volgens de titel)", "theorem A, the ceiling (by the title)"),
-    N("stelling B (volgens de titel)", "theorem B (by the title)"), N("stelling C, de vloer (volgens de titel)", "theorem C, the floor (by the title)"), N("de keuze per priemgetal (nog niet behandeld)", "the choice per prime (not yet covered)"))
-  + P("De koppeling van V, VI en VII aan A, B en C volgt uit de titels; ik heb ze niet tegen de bestanden gecontroleerd.", "The link between V, VI, VII and A, B, C follows from the titles; I have not checked them against the files.", "caption"))
+  P("De leeskaart van riemann-rev verdeelt de compacte editie in acht hoofdstukken. De titels en paginatallen hieronder komen uit het bestand <code>MANIFEST.json</code> van edition 40 (5 december 2026). Let op hoe de pagina's verdeeld zijn: bijna alles zit in de hoofdstukken V tot en met VIII.",
+    "riemann-rev's reading map splits the compact edition into eight chapters. The titles and page counts below come from the file <code>MANIFEST.json</code> of edition 40 (5 December 2026). Note how the pages are distributed: nearly everything is in chapters V to VIII.")
+  + '''<table class="nice"><tr><th>#</th><th>%s</th><th>%s</th><th>%s</th></tr>
+    <tr><td>I</td><td>The theorems, and what one must trust</td><td>32</td><td>%s</td></tr>
+    <tr><td>II</td><td>From a one-sided bound for primes to a zero-free half-plane</td><td>37</td><td>%s</td></tr>
+    <tr><td>III</td><td>The data: parameters, fields and scales</td><td>38</td><td>%s</td></tr>
+    <tr><td>IV</td><td>Heights and twisted lattices</td><td>22</td><td>%s</td></tr>
+    <tr><td>V</td><td>Theorem A: short forms</td><td>270</td><td>%s</td></tr>
+    <tr><td>VI</td><td>Theorem B: enough forms</td><td>388</td><td>%s</td></tr>
+    <tr><td>VII</td><td>Theorem C: integral forms are long</td><td>283</td><td>%s</td></tr>
+    <tr><td>VIII</td><td>The twists: congruences, Selmer groups, lifting</td><td>206</td><td>%s</td></tr></table>''' % (
+    N("Titel (zoals in de bron)", "Title (as in the source)"), N("Pagina's", "Pages"), N("Past bij", "Fits"),
+    N("lessen 1.1 en 1.2, en blok 2", "lessons 1.1 and 1.2, and block 2"), N("les 1.3", "lesson 1.3"),
+    N("nog niet behandeld (gepland)", "not yet covered (planned)"), N("nog niet behandeld (gepland)", "not yet covered (planned)"),
+    N("stelling A, het plafond (gepland)", "theorem A, the ceiling (planned)"), N("stelling B (gepland)", "theorem B (planned)"),
+    N("stelling C, de vloer (gepland)", "theorem C, the floor (planned)"), N("de keuze per priemgetal en de prijs van deelbaarheid (gepland)", "the choice per prime and the price of divisibility (planned)"))
+  + P("Dus: de lessen 1.1 tot en met 2.6 gaan over ruim 100 pagina's van de ruim 1300; de diepe wiskunde zit in ongeveer 1150 pagina's die deze cursus nog niet behandelt.",
+      "So: lessons 1.1 to 2.6 cover a little over 100 pages out of more than 1300; the deep mathematics sits in roughly 1150 pages that this course does not yet cover.")
+  + P("Eén waarschuwing: de zevenstappenroute in de README van riemann-rev beschrijft het <b>oorspronkelijke archief</b>. De compacte editie volgt dezelfde methode, maar bewijst veel stappen op een andere manier (zo zegt de gids van de compacte editie zelf). Deze lessen volgen de compacte editie.",
+      "One warning: the seven-step route in riemann-rev's README describes the <b>original archive</b>. The compact edition follows the same method but proves many steps in a different way (so the compact edition's own guide says). These lessons follow the compact edition.")
+  + '<p class="src"><a href="https://github.com/nasqret/riemann-rev/blob/main/writeup/MANIFEST.json">MANIFEST.json</a> · <a href="%sGUIDE.md">GUIDE.md</a></p>' % GH[:-len("src/")])
 b += subject(3, "Wat gecontroleerd is, en wat niet", "What is checked, and what is not",
   '''<table class="nice"><tr><th>%s</th><th>%s</th></tr>
     <tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td><b>%s</b></td></tr></table>''' % (
     N("Wat", "What"), N("Status", "Status"),
-    N("Lean accepteert alle vijf stellingen", "Lean accepts all five theorems"), N("door de auteurs gemeld; herhaald door onafhankelijke checkers", "reported by the authors; repeated by independent checkers"),
+    N("Lean accepteert alle vijf stellingen", "Lean accepts all five theorems"), N("door de auteurs gemeld; herhaald door onafhankelijke checkers (les 2.2)", "reported by the authors; repeated by independent checkers (lesson 2.2)"),
     N("De formele tekst is Mathlib's eigen uitspraak", "The formal text is Mathlib's own statement"), N("vergeleken door programma's en een tweede lezer", "compared by programs and a second reader"),
     N("Het wiskundige argument en deze lessen", "The mathematical argument and these lessons"), N("nog niet door een mens gelezen", "not yet read by a human")))
 b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
@@ -269,6 +285,15 @@ lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 
 # ---------------------------------------------------------------- index
+ROADMAP = (
+    P("Nog niet geschreven. Het plan is hieronder; de volgorde volgt de hoofdstukken van riemann-rev (zie les 1.5). Deze delen worden bewust beschrijvend: wat elk resultaat zegt, waarvoor het dient en waar je het kunt lezen. Afleiden doen we hier niet.",
+      "Not written yet. The plan is below; the order follows riemann-rev's chapters (see lesson 1.5). These parts are deliberately descriptive: what each result says, what it is for and where to read it. We do not derive anything here.", "caption")
+    + '<p><b>%s</b>: %s</p>' % (N("Blok 3 (7 lessen)", "Block 3 (7 lessons)"), N("de gegevens (hoofdstuk III), hoogten en deelbaarheid (IV), theta-liften, stelling A (V), stelling B (VI), stelling C (VII), de ongelijkheid (\u22c6) samengesteld", "the data (chapter III), heights and divisibility (IV), theta lifts, theorem A (V), theorem B (VI), theorem C (VII), the inequality (\u22c6) assembled"))
+    + '<p><b>%s</b>: %s</p>' % (N("Blok 4 (5 lessen)", "Block 4 (5 lessons)"), N("Galois-representaties, Selmer-groepen, Iwasawa-theorie en het venster, Taylor\u2013Wiles-priemgetallen, de automorfe basis (hoofdstuk VIII)", "Galois representations, Selmer groups, Iwasawa theory and the window, Taylor\u2013Wiles primes, the automorphic foundation (chapter VIII)"))
+    + '<p><b>%s</b>: %s</p>' % (N("Blok 5 (4 lessen)", "Block 5 (4 lessons)"), N("een Lean-bewijs lezen, <code>Lib</code> en <code>New</code> en de catalogus, de 17 lagen, wat anderen al hebben gemaakt en hoe je kunt bijdragen", "reading a Lean proof, <code>Lib</code> and <code>New</code> and the catalogue, the 17 layers, what others have already made and how you can contribute")))
+
+
+
 def idx():
     b1 = [("l1-1.html", "1.1", "Waar gaat het over?", "What is this about?"),
           ("l1-2.html", "1.2", "Eén stelling doet het zware werk", "One theorem does the heavy work"),
@@ -296,8 +321,10 @@ def idx():
 %s</div>
 <div class="subject"><h2><span class="snum">2</span>%s</h2>
 %s</div>
+<div class="subject"><h2><span class="snum">3</span>%s</h2>%s</div>
 <p style="opacity:.6">%s</p></div></body></html>
 """ % (N("De bovenkant", "The top"), li(b1), N("Wat 'gecontroleerd' betekent, en de discussies", "What 'checked' means, and the debates"), li(b2),
+       N("Gepland: de diepere lagen", "Planned: the deeper layers"), ROADMAP,
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",
          "Sources: github.com/lsernau/grh-lean (commit 72fead1) and github.com/nasqret/riemann-rev. Report mistakes as an issue in this course's repository."))
 
