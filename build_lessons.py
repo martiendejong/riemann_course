@@ -280,11 +280,12 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block3, block4, block4b, glossary
+import block2, block3, block4, block4b, block5, glossary
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4b.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block5.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 
 # ---------------------------------------------------------------- index
@@ -293,7 +294,7 @@ ROADMAP = (
       "Not written yet. The order follows riemann-rev's chapters (see lesson 1.5). These parts stay descriptive: what each result says, what it is for and where to read it. We do not derive anything here. The list is updated whenever something changes in the sources.", "caption")
     + '<p><b>%s</b>: %s</p>' % (N("Rest van blok 3", "Rest of block 3"), N("de bewijsidee van stelling A (V), van stelling B (VI), en van stelling C (VII)", "the idea behind the proof of theorem A (V), of theorem B (VI), and of theorem C (VII)"))
     + '<p><b>%s</b>: %s</p>' % (N("Blok 4 (5 lessen)", "Block 4 (5 lessons)"), N("Galois-representaties, Iwasawa-theorie en het venster, Taylor\u2013Wiles-priemgetallen, de automorfe basis (hoofdstuk VIII; lessen 4.1 en 4.2 over twists, Selmer-groepen en kristallijne verliezen zijn geschreven)", "Galois representations, Iwasawa theory and the window, Taylor\u2013Wiles primes, the automorphic foundation (chapter VIII; lessons 4.1 and 4.2 on twists, Selmer groups and crystalline losses are written)"))
-    + '<p><b>%s</b>: %s</p>' % (N("Blok 5 (4 lessen)", "Block 5 (4 lessons)"), N("een Lean-bewijs lezen, <code>Lib</code> en <code>New</code> en de catalogus, de 17 lagen, wat anderen al hebben gemaakt en hoe je kunt bijdragen", "reading a Lean proof, <code>Lib</code> and <code>New</code> and the catalogue, the 17 layers, what others have already made and how you can contribute")))
+    + '<p><b>%s</b>: %s</p>' % (N("Rest van blok 5 (3 lessen)", "Rest of block 5 (3 lessons)"), N("<code>Lib</code> en <code>New</code> en de catalogus, de 17 lagen, wat anderen al hebben gemaakt en hoe je kunt bijdragen", "<code>Lib</code> and <code>New</code> and the catalogue, the 17 layers, what others have already made and how you can contribute")))
 
 
 def idx():
@@ -315,6 +316,7 @@ def idx():
           ("l3-5.html", "3.5", "Rijen, kolommen en de keten van liften", "Rows, columns and the chain of lifts")]
     b4 = [("l4-1.html", "4.1", "Twists, congruenties en Selmer-groepen", "Twists, congruences and Selmer groups"),
           ("l4-2.html", "4.2", "Kristallijne verliezen en Kisin-modules", "Crystalline losses and Kisin modules")]
+    b5 = [("l5-1.html", "5.1", "Een Lean-regel lezen", "Reading a Lean line")]
 
     def li(items):
         return "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
@@ -332,12 +334,14 @@ def idx():
 %s</div>
 <div class="subject"><h2><span class="snum">3</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">4</span>%s</h2>%s</div>
+<div class="subject"><h2><span class="snum">5</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">+</span>%s</h2>%s</div>
 <p><a href="woordenlijst.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
 """ % (N("De bovenkant", "The top"), li(b1), N("Wat 'gecontroleerd' betekent, en de discussies", "What 'checked' means, and the debates"), li(b2),
        N("De schatting (begonnen)", "The estimate (begun)"), li(b3),
        N("De prijs van deelbaarheid (begonnen)", "The price of divisibility (begun)"), li(b4),
+       N("Zelf lezen (begonnen)", "Reading it yourself (begun)"), li(b5),
        N("Gepland: de diepere lagen", "Planned: the deeper layers"), ROADMAP,
        N("Woordenlijst", "Glossary"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",
