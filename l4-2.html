@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 4.2 · Kristallijne verliezen en Kisin-modules</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>4.2</b></div>
+    <h1 class="nl">Kristallijne verliezen en Kisin-modules</h1><h1 class="en">Crystalline losses and Kisin modules</h1>
+    <p class="lead nl">Hoe het bewijs het verlies bij kleine priemgetallen begrenst, en waarom de kosten niet van rang of vertakking mogen afhangen.</p><p class="lead en">How the proof bounds the loss at small primes, and why the costs must not depend on rank or ramification.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les geeft weer wat de koppen van de Lean-bestanden in <code>New/Lift</code> zeggen (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). Het is een van de technisch zwaarste delen en ik leg alleen de rol uit, niet het werk zelf. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson reports what the headers of the Lean files in <code>New/Lift</code> say (commit <code>72fead1</code>, read as text, nothing built). It is one of the technically heaviest parts and I only explain the role, not the work itself. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De rol van dit onderdeel</span><span class="en">The role of this part</span></h2>
+    <p class="nl">In les 4.1 gaf een Selmer-groep een maat voor de noemers. De bron zegt dat een deel van die Selmer-grens het <b>verlies boven <i>l</i></b> betreft: wat er gebeurt bij priemgetallen <i>l</i> die klein zijn vergeleken met de gewichten die voorkomen. De bestanden in <code>New/Lift</code> beperken dat verlies. In hun koppen staat dat steeds: ‘these tools bound the loss above ℓ in the Selmer bound’.</p>
+    <p class="en">In lesson 4.1 a Selmer group gave a measure of the denominators. The source says that part of that Selmer bound concerns the <b>loss above <i>l</i></b>: what happens at primes <i>l</i> that are small compared with the weights that occur. The files in <code>New/Lift</code> limit that loss. Their headers keep saying: ‘these tools bound the loss above ℓ in the Selmer bound’.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/LongGap.lean">LongGap.lean</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/LongGap.lean">LongGap.lean</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Een paar woorden</span><span class="en">A few words</span></h2>
+    <ul><li><span class="nl"><b>Gewicht (jump):</b> in de bron noemt men een sprong een Hodge–Tate-gewicht. Dat zijn gehele getallen die bij een rooster horen.</span><span class="en"><b>Weight (jump):</b> in the source a jump is a Hodge–Tate weight. These are integers that belong to a lattice.</span></li><li><span class="nl"><b>Kristallijn:</b> een eigenschap van Galois-representaties die in dit deel van het bewijs alle klassen krijgen waar het om gaat (de ‘kristallijne klassen’).</span><span class="en"><b>Crystalline:</b> a property of Galois representations that the classes of interest in this part of the proof have (the ‘crystalline classes’).</span></li><li><span class="nl"><b>Kisin-module (Breuil–Kisin-module):</b> een algebraïsch hulpmiddel om kristallijne roosters te beschrijven. De bron noemt dit een bekend resultaat.</span><span class="en"><b>Kisin module (Breuil–Kisin module):</b> an algebraic tool for describing crystalline lattices. The source calls this a known result.</span></li></ul><p class="nl caption">Dit zijn korte vertalingen van termen uit de koppen, geen volledige definities.</p>
+    <p class="en caption">These are short translations of terms from the headers, not full definitions.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Wat de resultaten zeggen</span><span class="en">What the results say</span></h2>
+    <ul><li><span class="nl"><b>Cokernels worden gedood.</b> Expliciete machten van <i>p</i> en van het Eisenstein-polynoom doden de cokernels van Kisin-modules op kristallijne uitbreidingen (<code>LongGap</code>).</span><span class="en"><b>Cokernels are killed.</b> Explicit powers of <i>p</i> and of the Eisenstein polynomial kill the cokernels of Kisin modules on crystalline extensions (<code>LongGap</code>).</span></li><li><span class="nl"><b>Cupproducten verdwijnen, tot op een macht van <i>l</i>.</b> Een wandeling langs Frobenius-banen maakt cupproducten van kristallijne klassen nul (<code>LongGap</code>).</span><span class="en"><b>Cup products vanish, up to a power of <i>l</i>.</b> A walk along Frobenius orbits makes cup products of crystalline classes zero (<code>LongGap</code>).</span></li><li><span class="nl"><b>Een lengtegrens.</b> Kristallijne klassen die niet met congruente duale roosters tot nul cuppen, hebben lengte O(groot gewicht/<i>l</i>) per laag gewicht plus O(rang × vensterbreedte), en lengte nul als er geen kleine negatieve gewichten zijn (<code>ExponentTheorems</code>).</span><span class="en"><b>A length bound.</b> Crystalline classes that do not cup to zero with congruent dual lattices have length O(large weight/<i>l</i>) per low weight plus O(rank × window width), and length zero when there are no small negative weights (<code>ExponentTheorems</code>).</span></li></ul><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/ExponentTheorems.lean">ExponentTheorems.lean</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/ExponentTheorems.lean">ExponentTheorems.lean</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Waarom ‘onafhankelijk van rang’ telt</span><span class="en">Why ‘independent of the rank’ matters</span></h2>
+    <p class="nl">De bron benadrukt twee dingen: de exponent is <b>onafhankelijk van de vertakkingsindex</b> (voor tame typen) en er zijn <b>rangvrije</b> exponenten (<code>SparseThickLetters</code>). Mijn lezing van waarom dat uitmaakt: het aantal rijen <i>r</i> is ongeveer <i>x</i>⁵ (les 3.1) en groeit dus met <i>x</i>. Een kost die met de rang meegroeit zou niet betaalbaar zijn. Dat is mijn interpretatie en staat zo niet in de bron.</p>
+    <p class="en">The source stresses two things: the exponent is <b>independent of the ramification index</b> (for tame types) and there are <b>rank-free</b> exponents (<code>SparseThickLetters</code>). My reading of why that matters: the number of rows <i>r</i> is about <i>x</i>⁵ (lesson 3.1) and therefore grows with <i>x</i>. A cost that grows with the rank would not be affordable. That is my interpretation and it is not stated like this in the source.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/SparseThickLetters.lean">SparseThickLetters.lean</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Lift/SparseThickLetters.lean">SparseThickLetters.lean</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">De acht bestanden</span><span class="en">The eight files</span></h2>
+    <table class="nice"><tr><th><span class="nl">Bestand</span><span class="en">File</span></th><th><span class="nl">Wat de kop zegt</span><span class="en">What the header says</span></th></tr>
+        <tr><td><code>CokernelKillers</code></td><td><span class="nl">lage en verre gewichtsvensters; machten van <i>p</i> en het Eisenstein-polynoom doden cokernels</span><span class="en">low and far weight windows; powers of <i>p</i> and of the Eisenstein polynomial kill cokernels</span></td></tr>
+        <tr><td><code>CupProductBound</code></td><td><span class="nl">een cupproduct is een coketen als de klassen lifts hebben waarvan de verschillen netjes paren</span><span class="en">a cup product is a coboundary if the classes have lifts whose differences pair nicely</span></td></tr>
+        <tr><td><code>ExponentLattices</code></td><td><span class="nl">roosters met voorgeschreven exponenten en de kosten van Galois-stappen</span><span class="en">lattices with prescribed exponents and the cost of Galois steps</span></td></tr>
+        <tr><td><code>ExponentTheorems</code></td><td><span class="nl">de uiteindelijke exponent- en lengtegrenzen tegen congruente duale roosters</span><span class="en">the final exponent and length bounds against congruent dual lattices</span></td></tr>
+        <tr><td><code>FewLowJumps</code></td><td><span class="nl">een kolengtegrens; cupproducten verdwijnen op die deelmodule</span><span class="en">a colength bound; cup products vanish on that submodule</span></td></tr>
+        <tr><td><code>HodgeExpansion</code></td><td><span class="nl">Galois-operatoren verdiepen elementen van Kisin-modules tegen expliciete kosten in <i>p</i></span><span class="en">Galois operators deepen elements of Kisin modules at explicit cost in <i>p</i></span></td></tr>
+        <tr><td><code>LongGap</code></td><td><span class="nl">punten, strikte paren en de wandeling langs Frobenius-banen die cupproducten doodt</span><span class="en">points, strictness, safe pairs and the walk along Frobenius orbits that kills cup products</span></td></tr>
+        <tr><td><code>SparseThickLetters</code></td><td><span class="nl">een polynoom in de tame generator doodt cokernels onafhankelijk van de vertakkingsindex; rangvrije exponenten</span><span class="en">a polynomial in the tame generator kills cokernels independently of the ramification index; rank-free exponents</span></td></tr></table>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">6</span><span class="nl">Wat bekend is</span><span class="en">What is known</span></h2>
+    <p class="nl">De koppen vermelden dat veel onderdelen bekend zijn: nul cokernel voor gewichten van één teken, cupproducten via Ext, torsiegrenzen via Sen-operatoren. Verwant werk volgens de bron: Čoupek–Gazaki–Marmora (2026), Gao–Liu (2024), Chang–Diamond (2011) en Iovita–Marmora (2015). Nieuw is volgens de bron het samenstellen, met expliciete machten en exponenten die niet van vertakking of rang afhangen.</p>
+    <p class="en">The headers mention that many components are known: zero cokernel for weights of one sign, cup products via Ext, torsion bounds via Sen operators. Related work according to the source: Čoupek–Gazaki–Marmora (2026), Gao–Liu (2024), Chang–Diamond (2011) and Iovita–Marmora (2015). New according to the source is the assembly, with explicit powers and exponents that do not depend on ramification or rank.</p><p class="nl caption">Of ‘nieuw’ klopt, kan ik niet beoordelen.</p>
+    <p class="en caption">Whether ‘new’ is right I cannot judge.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waarvoor dienen de bestanden in New/Lift in het bewijs?</span><span class="en">What are the files in New/Lift for in the proof?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">om priemgetallen te tellen</span><span class="en">to count primes</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">om Lean te testen</span><span class="en">to test Lean</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">om het verlies boven l in de Selmer-grens te begrenzen</span><span class="en">to bound the loss above l in the Selmer bound</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat bedoelt de bron met een ‘jump’?</span><span class="en">What does the source mean by a ‘jump’?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">een Hodge–Tate-gewicht</span><span class="en">a Hodge–Tate weight</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">een fout in het bewijs</span><span class="en">an error in the proof</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">een sprong in de grafiek van ζ</span><span class="en">a jump in the graph of ζ</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Waarom is een rangvrije exponent nuttig volgens mijn lezing?</span><span class="en">Why is a rank-free exponent useful in my reading?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">omdat de rang klein is</span><span class="en">because the rank is small</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">omdat de rang ongeveer x⁵ groeit en kosten daar niet van mogen afhangen</span><span class="en">because the rank grows about x⁵ and costs must not depend on it</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">omdat Lean het eist</span><span class="en">because Lean demands it</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l4-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

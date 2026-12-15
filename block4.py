@@ -65,8 +65,8 @@ var out=document.getElementById('cr');if(!(m>=1)||isNaN(a)||isNaN(b)){out.textCo
 var d=a-b,ok=(d%m===0);
 out.innerHTML='<span class="nl">verschil = '+d+'; '+(ok?'dat is een veelvoud van '+m+', dus a ≡ b (mod '+m+').':'dat is geen veelvoud van '+m+', dus a is niet congruent met b (mod '+m+').')+'</span><span class="en">difference = '+d+'; '+(ok?'that is a multiple of '+m+', so a ≡ b (mod '+m+').':'that is not a multiple of '+m+', so a is not congruent to b (mod '+m+').')+'</span>';}
 document.addEventListener('DOMContentLoaded',cg);"""
-    L["l4-1"] = page("4.1", "l3-5.html", None,
+    L["l4-1"] = page("4.1", "l3-5.html", "l4-2.html",
         ("Twists, congruenties en Selmer-groepen", "Twists, congruences and Selmer groups"),
         ("Waarom het bewijs een twist nodig heeft en wat de Selmer-groepen daarmee te maken hebben.", "Why the proof needs a twist and what the Selmer groups have to do with it."),
-        b, js, end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=STATUS4)
+        b, js, end=("Volgende: kristallijne verliezen en Kisin-modules", "Next: crystalline losses and Kisin modules"), status=STATUS4)
     return L
