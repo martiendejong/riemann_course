@@ -24,7 +24,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
     b += subject(2, "Twee getallen: N₀ en d", "Two numbers: N₀ and d",
         P("In Lean staat het zo: <code>N₀</code> is deelbaar door 18480, <code>d</code> is een priemgetal, en <i>d</i> is congruent met <i>N</i>₀/2 − 1 modulo <i>N</i>₀. Dat laatste betekent dat <i>N</i>₀ deelt 2(<i>d</i> + 1), maar niet <i>d</i> + 1. Uit die eisen volgt dat <i>d</i> bij deling door 8 rest 7 geeft; Lean heeft dat als aparte stap.",
           "In Lean it reads: <code>N₀</code> is divisible by 18480, <code>d</code> is a prime, and <i>d</i> is congruent to <i>N</i>₀/2 − 1 modulo <i>N</i>₀. That last condition means that <i>N</i>₀ divides 2(<i>d</i> + 1) but not <i>d</i> + 1. From these conditions it follows that <i>d</i> leaves remainder 7 when divided by 8; Lean has that as a separate step.")
-        + '<pre>structure Parameters where\n  (N₀ d : ℕ)\n  dvd_N₀ : 18480 ∣ N₀\n  d_prime : d.Prime\n  d_congr : N₀ ∣ 2 * (d + 1) ∧ ¬ N₀ ∣ d + 1</pre>'
+        + '<pre>structure Parameters where\n  (N₀ d : ℕ)\n  dvd_N₀ : 18480 ∣ N₀\n  d_prime : d.Prime\n  d_congr : N₀ ∣ 2 * (d + 1) ∧ ¬N₀ ∣ d + 1</pre>'
+        + P("Ingekort: in de bron staat er een attribuut voor (<code>@[local grind]</code>) en een commentaarregel boven de laatste regel.", "Abridged: in the source there is an attribute in front (<code>@[local grind]</code>) and a comment line above the last line.", "caption")
         + P("Waarom precies 18480? Dat is 2⁴ · 3 · 5 · 7 · 11. Waarom dit nodig is, staat niet in de bron die ik heb gelezen, en ik ga het niet raden.",
             "Why exactly 18480? That is 2⁴ · 3 · 5 · 7 · 11. Why this is needed is not in the source I read, and I will not guess.")
         + src('<a href="%sNew/Data/Different.lean#L23-L28">Different.lean, 23–28</a> · zelf gelezen', '<a href="%sNew/Data/Different.lean#L23-L28">Different.lean, 23–28</a> · read by me', GH))
@@ -80,10 +81,10 @@ document.addEventListener('DOMContentLoaded',scales);"""
     b += subject(3, "De keten van ongelijkheden", "The chain of inequalities",
         P("Volgens het commentaar in de bron geldt, tot op kleine fouten na, voor een familie van doelformen met kwadraat-covolume <i>e</i>^<i>V</i> en index <i>δ</i>:",
           "According to the comment in the source, up to small errors, for a family of target forms with squared covolume <i>e</i>^<i>V</i> and index <i>δ</i>:")
-        + '<pre>h_main  ≤  (V + 2δ) / rowDim  ≤  h_main − m · remainder</pre>'
+        + '<pre>h_main  ≤  (V + 2 δ) / rowDim  ≤  h_main - m remainder</pre>'
         + P("Links staat het onderste (stelling C), rechts het bovenste (A en B samen). De hoofdgrootte <i>h</i>_main staat aan beide kanten en valt weg. Wat overblijft is een bovengrens voor <i>m</i> · remainder: dat is (⋆).",
             "On the left is the lower one (theorem C), on the right the upper one (A and B together). The main amount <i>h</i>_main is on both sides and cancels. What remains is an upper bound for <i>m</i> · remainder: that is (⋆).")
-        + '<pre>lemma star_inequality :\n  D.m * D.remainder ≤ D.logB ^ 2 * D.budget</pre>'
+        + '<pre>lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget</pre>'
         + src('<a href="%sNew/Main.lean#L117-L121">star_inequality, regel 121</a> · zelf gelezen', '<a href="%sNew/Main.lean#L117-L121">star_inequality, line 121</a> · read by me', GH))
     b += subject(4, "Wat valt waar weg", "What cancels where",
         P("De bron somt op wat er tegen elkaar wegvalt. In gewone taal:", "The source lists what cancels against what. In plain words:")

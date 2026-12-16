@@ -4,6 +4,9 @@ A practice taken over from the Collatz course of the same author, where retracte
 Add new entries at the top of ENTRIES; never remove one."""
 
 ENTRIES = [
+    ("2026-12-16", "lessen 3.1 en 3.2", "lessons 3.1 and 3.2",
+     "Drie aangehaalde Lean-regels weken af van de bron. In les 3.2 had ik bij <code>star_inequality</code> de argumenten <code>{P} {D : Data P}</code> weggelaten en in de keten van ongelijkheden de tekens verfraaid; in les 3.1 stond een spatie te veel. Ze staan er nu letterlijk, en bij de ingekorte definitie in les 3.1 staat dat ze ingekort is. Gevonden door alle aangehaalde regels automatisch naast de bron te leggen.",
+     "Three quoted Lean lines deviated from the source. In lesson 3.2 I had dropped the arguments <code>{P} {D : Data P}</code> of <code>star_inequality</code> and prettified the symbols in the chain of inequalities; in lesson 3.1 there was one space too many. They are now verbatim, and the abridged definition in lesson 3.1 says that it is abridged. Found by automatically laying all quoted lines beside the source."),
     ("2026-12-15", "les 4.3 en het plan", "lesson 4.3 and the plan",
      "Ik had een aparte les over Iwasawa-theorie gepland, naar de zevenstappenroute van riemann-rev. Die route beschrijft het oorspronkelijke archief. In de compacte bron komt Iwasawa-theorie niet als stap voor; de les is geschrapt.",
      "I had planned a separate lesson on Iwasawa theory, after riemann-rev's seven-step route. That route describes the original archive. In the compact source Iwasawa theory does not occur as a step; the lesson was dropped."),
