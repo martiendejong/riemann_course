@@ -283,13 +283,14 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, glossary, kaart, correcties
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, glossary, kaart, correcties
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3c.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3d.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block3e.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4c.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -331,7 +332,8 @@ def idx():
           ("l3-5.html", "3.5", "Rijen, kolommen en de keten van liften", "Rows, columns and the chain of lifts"),
           ("l3-6.html", "3.6", "Het idee achter stelling B", "The idea behind theorem B"),
           ("l3-7.html", "3.7", "Het idee achter stelling A", "The idea behind theorem A"),
-          ("l3-8.html", "3.8", "Het idee achter stelling C", "The idea behind theorem C")]
+          ("l3-8.html", "3.8", "Het idee achter stelling C", "The idea behind theorem C"),
+          ("l3-9.html", "3.9", "Van (\u22c6) naar de priemfout", "From (\u22c6) to the prime error")]
     b4 = [("l4-1.html", "4.1", "Twists, congruenties en Selmer-groepen", "Twists, congruences and Selmer groups"),
           ("l4-2.html", "4.2", "Kristallijne verliezen en Kisin-modules", "Crystalline losses and Kisin modules"),
           ("l4-3.html", "4.3", "Ribet, Taylor\u2013Wiles en de even klassen", "Ribet, Taylor\u2013Wiles and the even classes"),

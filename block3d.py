@@ -62,8 +62,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
 document.getElementById('bmv').textContent=m;document.getElementById('bkv').textContent=k;document.getElementById('buv').textContent=u;
 document.getElementById('bout').innerHTML='<span class="nl">per lift: k · U = '+(k*u)+'. Over '+m+' liften: m · k · U = <b>'+(m*k*u)+'</b> = h_main.</span><span class="en">per lift: k · U = '+(k*u)+'. Over '+m+' lifts: m · k · U = <b>'+(m*k*u)+'</b> = h_main.</span>';}
 document.addEventListener('DOMContentLoaded',bk);"""
-    L["l3-8"] = page("3.8", "l3-7.html", "l4-1.html",
+    L["l3-8"] = page("3.8", "l3-7.html", "l3-9.html",
         ("Het idee achter stelling C", "The idea behind theorem C"),
         ("Welke twee volumes tegen elkaar worden gewogen, en hoe de hoofdgrootte ook in de vloer terechtkomt.", "Which two volumes are weighed against each other, and how the main amount ends up in the floor as well."),
-        b, js, end=("Volgende: blok 4, de prijs van deelbaarheid", "Next: block 4, the price of divisibility"), status=STATUS3)
+        b, js, end=("Volgende: van (\u22c6) naar de priemfout", "Next: from (\u22c6) to the prime error"), status=STATUS3)
     return L
