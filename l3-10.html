@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.10 · Het bewijs van (⋆), regel voor regel</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>3.10</b></div>
+    <h1 class="nl">Het bewijs van (⋆), regel voor regel</h1><h1 class="en">The proof of (⋆), line by line</h1>
+    <p class="lead nl">Hoe de hoofdongelijkheid uit de stellingen A, B en C volgt: een plafond, een vloer, een grove grens, en delen.</p><p class="lead en">How the main inequality follows from theorems A, B and C: a ceiling, a floor, a crude bound, and dividing.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs van de Riemann-hypothese, en niet door een mens nagekeken. Deze les volgt één rekening uit de gepinde Lean-bron (commit <code>72fead1</code>): hoe de hoofdongelijkheid (⋆) uit de stellingen A, B en C volgt. Die drie stellingen en een grove grens worden als gegeven genomen. De aangehaalde regels staan letterlijk in de bron; de uitleg is mijn lezing en door geen Lean-kenner nagekeken. Door AI geschreven.</p>
+    <p class="en">Not a proof of the Riemann hypothesis, and not checked by a human. This lesson follows one calculation from the pinned Lean source (commit <code>72fead1</code>): how the main inequality (⋆) follows from theorems A, B and C. Those three theorems and a crude bound are taken as given. The quoted lines stand verbatim in the source; the explanation is my reading and has not been checked by anyone who knows Lean. Written by AI.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat we gaan narekenen</span><span class="en">What we are going to check</span></h2>
+    <p class="nl">In les 3.2 stond (⋆) als uitkomst. Nu de stellingen A, B en C bekend zijn (lessen 3.3 en 3.6 tot 3.8), kunnen we de rekening zelf volgen. Ze is 25 regels lang, en na de drie stellingen is het alleen nog optellen, aftrekken en delen.</p>
+    <p class="en">In lesson 3.2 (⋆) appeared as an outcome. Now that theorems A, B and C are known (lessons 3.3 and 3.6 to 3.8), we can follow the calculation itself. It is 25 lines long, and after the three theorems it is only adding, subtracting and dividing.</p><pre>lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget :=</pre><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L145">New/Main.lean, regels 121 tot 145</a> · letterlijk aangehaald, zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L145">New/Main.lean, lines 121 to 145</a> · quoted verbatim, read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Het vertrekpunt: één familie vormen</span><span class="en">The starting point: one family of forms</span></h2>
+    <p class="nl">De rekening begint met een familie van <i>n</i> rijen die uit de stellingen A en B samen komt (<code>Data.exists_family_covolumeSq_le</code>). De toelichting zegt wat die familie kan. Schrijf <i>D</i> voor de dimensie van de rijen:</p>
+    <p class="en">The calculation starts from a family of <i>n</i> rows that comes from theorems A and B together (<code>Data.exists_family_covolumeSq_le</code>). The docstring says what this family can do. Write <i>D</i> for the dimension of the rows:</p><ol><li><span class="nl">ze is onafhankelijk en <b>bijna volledig</b>: <i>n</i> ≥ (1 − 4/<i>b</i>²) · <i>D</i>;</span><span class="en">it is independent and <b>almost complete</b>: <i>n</i> ≥ (1 − 4/<i>b</i>²) · <i>D</i>;</span></li><li><span class="nl">haar <b>index</b> (de noemers) is klein: hoogstens 5 · <i>D</i> · log(1 + <i>b</i>²) · ℬ;</span><span class="en">its <b>index</b> (the denominators) is small: at most 5 · <i>D</i> · log(1 + <i>b</i>²) · ℬ;</span></li><li><span class="nl">haar liften zijn <b>klein</b>: het kwadraat-covolume is hoogstens exp(<i>n</i> · <i>h</i>), met <i>h</i> = <i>h</i>_main − <i>m</i> · rest + <i>L</i>.</span><span class="en">its lifts are <b>small</b>: the squared covolume is at most exp(<i>n</i> · <i>h</i>), with <i>h</i> = <i>h</i>_main − <i>m</i> · remainder + <i>L</i>.</span></li></ol><p class="nl">Hier is ℬ het budget en <i>L</i> = log <i>b</i> · ℬ de ‘eenheid van fout’. In Lean:</p>
+    <p class="en">Here ℬ is the budget and <i>L</i> = log <i>b</i> · ℬ is the ‘unit of error’. In Lean:</p><pre>  set h := D.mainHeight - D.m * D.remainder + L with def_h</pre><p class="nl caption">Dit is het <b>plafond</b> van les 1.4. Hoe de familie uit A en B wordt gemaakt (een basis kiezen onder de verschoven vormen) heb ik niet gevolgd.</p>
+    <p class="en caption">This is the <b>ceiling</b> of lesson 1.4. How the family is made from A and B (choosing a basis among the translated forms) I have not followed.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L75-L81">LongForms.lean, regels 75 tot 81</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L75-L81">LongForms.lean, lines 75 to 81</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">De vloer, en een scheef randje</span><span class="en">The floor, and an awkward edge</span></h2>
+    <p class="nl">Stelling C geeft de <b>vloer</b>: voor zo'n familie geldt <i>D</i> · (<i>h</i>_main − 3<i>L</i>) ≤ <i>V</i> + 2<i>δ</i>, waarbij e<sup><i>V</i></sup> het covolume begrenst en <i>δ</i> de index. Vul het plafond in: <i>V</i> = <i>n</i> · <i>h</i>.</p>
+    <p class="en">Theorem C gives the <b>floor</b>: for such a family <i>D</i> · (<i>h</i>_main − 3<i>L</i>) ≤ <i>V</i> + 2<i>δ</i>, where e<sup><i>V</i></sup> bounds the covolume and <i>δ</i> the index. Fill in the ceiling: <i>V</i> = <i>n</i> · <i>h</i>.</p><p class="nl">Nu zit er een scheef randje aan. De vloer telt <i>D</i> dimensies, het plafond maar <i>n</i>. De rekening schrijft daarom <i>n</i> · <i>h</i> = <i>D</i> · <i>h</i> + (<i>D</i> − <i>n</i>) · (−<i>h</i>) en moet het laatste stuk, de <b>ontbrekende dimensies</b>, apart begrenzen. Daarvoor is een grove grens genoeg:</p>
+    <p class="en">Now there is an awkward edge. The floor counts <i>D</i> dimensions, the ceiling only <i>n</i>. So the calculation writes <i>n</i> · <i>h</i> = <i>D</i> · <i>h</i> + (<i>D</i> − <i>n</i>) · (−<i>h</i>) and has to bound the last piece, the <b>missing dimensions</b>, separately. A crude bound is enough for that:</p><pre>  have crude : -h ≤ D.b ^ 2 * D.x ^ 99 := by</pre><p class="nl">Die grens is reusachtig: <i>b</i>² · <i>x</i>⁹⁹. Maar er ontbreekt maar een deel 4/<i>b</i>² van de dimensies, en 4/<i>b</i>² maal <i>b</i>² · <i>x</i>⁹⁹ is slechts 4<i>x</i>⁹⁹ per dimensie. Probeer het: hoe groter <i>b</i>, hoe grover de grens, maar ook hoe kleiner het deel waarop ze wordt toegepast.</p>
+    <p class="en">That bound is enormous: <i>b</i>² · <i>x</i>⁹⁹. But only a share 4/<i>b</i>² of the dimensions is missing, and 4/<i>b</i>² times <i>b</i>² · <i>x</i>⁹⁹ is only 4<i>x</i>⁹⁹ per dimension. Try it: the larger <i>b</i>, the cruder the bound, but also the smaller the share it is applied to.</p><div class="figure"><div class="controls"><label>b = 10<sup>k</sup>, k = <input id="bk" type="range" min="1" max="30" value="6" oninput="crude()"> <b id="bkv">6</b></label></div>
+        <div id="cout"></div><p class="caption"><span class="nl">De grove grens is hier uitgedrukt in eenheden van x⁹⁹. Alleen de machten van tien zijn uitgerekend.</span><span class="en">The crude bound is expressed here in units of x⁹⁹. Only the powers of ten are computed.</span></p></div><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L72-L74">ShortAndEnough.lean, regels 72 tot 74 (de grove grens)</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L145">Main.lean, regels 128 tot 140</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L72-L74">ShortAndEnough.lean, lines 72 to 74 (the crude bound)</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L121-L145">Main.lean, lines 128 to 140</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Alles op één regel</span><span class="en">Everything on one line</span></h2>
+    <p class="nl">Vul ook de grens voor de index in (2<i>δ</i> ≤ 10 · <i>D</i> · log(1 + <i>b</i>²) · ℬ). Dan staat er, met aan beide kanten een factor <i>D</i>:</p>
+    <p class="en">Also fill in the bound for the index (2<i>δ</i> ≤ 10 · <i>D</i> · log(1 + <i>b</i>²) · ℬ). Then it reads, with a factor <i>D</i> on both sides:</p><p style="text-align:center"><i>D</i> · (<b><i>h</i>_main</b> − 3<i>L</i>) ≤ <i>D</i> · (<b><i>h</i>_main</b> − <i>m</i> · rest + <i>L</i> + 4<i>x</i>⁹⁹ + 10 · log(1 + <i>b</i>²) · ℬ)</p><p class="nl">Deel door <i>D</i>. De hoofdgrootheid <i>h</i>_main staat links en rechts en <b>valt weg</b>. De bron zegt het in een commentaarregel:</p>
+    <p class="en">Divide by <i>D</i>. The main amount <i>h</i>_main stands on the left and on the right and <b>cancels</b>. The source says it in a comment line:</p><pre>  -- divide by `d`; `h_main` cancels
+  calc D.m * D.remainder ≤ 4 * L + 4 * D.x ^ 99 + 10 * log (1 + D.b ^ 2) * D.budget := by
+        linarith [le_of_mul_le_mul_left both d0]
+    _ ≤ _ := D.le_of_hasLogBound</pre><p class="nl">Wat overblijft: <i>m</i> · rest ≤ 4<i>L</i> + 4<i>x</i>⁹⁹ + 10 · log(1 + <i>b</i>²) · ℬ. Drie soorten fout: de fouttermen van de stellingen zelf, de ontbrekende dimensies, en de index.</p>
+    <p class="en">What remains: <i>m</i> · remainder ≤ 4<i>L</i> + 4<i>x</i>⁹⁹ + 10 · log(1 + <i>b</i>²) · ℬ. Three kinds of error: the error terms of the theorems themselves, the missing dimensions, and the index.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">De laatste regel</span><span class="en">The last line</span></h2>
+    <p class="nl">De laatste regel zegt dat die drie fouten samen hoogstens (log <i>b</i>)² · ℬ zijn. Dat is boekhouding van de schalen (<code>le_of_hasLogBound</code>). Mijn lezing van waarom het past: 4<i>L</i> is 4 · log <i>b</i> · ℬ; de indexterm is ongeveer 20 · log <i>b</i> · ℬ; en 4<i>x</i>⁹⁹ valt weg tegen het budget, omdat het budget een factor <i>a</i> ≈ <i>x</i> · <i>b</i> bevat en <i>b</i> veel groter is dan elke macht van <i>x</i> die hier voorkomt. Samen ruim binnen log <i>b</i> maal log <i>b</i> · ℬ, zodra log <i>b</i> groot is. De bron legt deze stap niet in woorden uit.</p>
+    <p class="en">The last line says that these three errors together are at most (log <i>b</i>)² · ℬ. That is bookkeeping of the scales (<code>le_of_hasLogBound</code>). My reading of why it fits: 4<i>L</i> is 4 · log <i>b</i> · ℬ; the index term is about 20 · log <i>b</i> · ℬ; and 4<i>x</i>⁹⁹ vanishes against the budget, because the budget contains a factor <i>a</i> ≈ <i>x</i> · <i>b</i> and <i>b</i> is far larger than any power of <i>x</i> occurring here. Together well within log <i>b</i> times log <i>b</i> · ℬ, once log <i>b</i> is large. The source does not explain this step in words.</p><p class="nl">En daarmee staat er (⋆): <i>m</i> · rest ≤ (log <i>b</i>)² · ℬ.</p>
+    <p class="en">And with that it reads (⋆): <i>m</i> · remainder ≤ (log <i>b</i>)² · ℬ.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">6</span><span class="nl">Wat je hier ziet</span><span class="en">What you see here</span></h2>
+    <ol><li><span class="nl"><b>Het wegvallen is echt een aftreksom.</b> De hoofdgrootheid staat aan beide kanten en verdwijnt bij het delen. Dat is geen cirkel (les 2.4): beide kanten komen uit aparte stellingen, het plafond uit A en B, de vloer uit C.</span><span class="en"><b>The cancelling really is a subtraction.</b> The main amount stands on both sides and disappears on dividing. That is not a circle (lesson 2.4): the two sides come from separate theorems, the ceiling from A and B, the floor from C.</span></li><li><span class="nl"><b>Grof is goed genoeg als het over weinig gaat.</b> De reusachtige grens kost bijna niets, omdat ze alleen de ontbrekende dimensies raakt.</span><span class="en"><b>Crude is good enough when it concerns little.</b> The enormous bound costs almost nothing, because it touches only the missing dimensions.</span></li><li><span class="nl"><b>De rekening zelf is eenvoudig.</b> Al het zware werk zit in de drie stellingen die hier als gegeven zijn genomen, en daaronder (blok 4).</span><span class="en"><b>The calculation itself is simple.</b> All the heavy work is in the three theorems taken as given here, and below them (block 4).</span></li></ol><p class="nl">Of de drie stellingen kloppen zegt deze les niet. Ze laat alleen zien dat (⋆) eruit volgt als ze kloppen, zoals de bron het opschrijft.</p>
+    <p class="en">Whether the three theorems hold, this lesson does not say. It only shows that (⋆) follows from them if they hold, as the source writes it down.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Waarom is de grove grens b² · x⁹⁹ niet erg?</span><span class="en">Why is the crude bound b² · x⁹⁹ not a problem?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">omdat b klein is</span><span class="en">because b is small</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">omdat ze alleen het deel 4/b² van de dimensies raakt</span><span class="en">because it touches only the share 4/b² of the dimensions</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">omdat ze nooit gebruikt wordt</span><span class="en">because it is never used</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat gebeurt er met h_main bij het delen door D?</span><span class="en">What happens to h_main on dividing by D?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">het staat aan beide kanten en valt weg</span><span class="en">it stands on both sides and cancels</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">het wordt verdubbeld</span><span class="en">it is doubled</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">het wordt nul gesteld</span><span class="en">it is set to zero</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Welke drie soorten fout blijven over?</span><span class="en">Which three kinds of error remain?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">priemgetallen, nulpunten en twists</span><span class="en">primes, zeros and twists</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">geen enkele</span><span class="en">none</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">de fouttermen van de stellingen, de ontbrekende dimensies en de index</span><span class="en">the error terms of the theorems, the missing dimensions and the index</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-9.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l4-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function crude(){var k=parseInt(document.getElementById('bk').value,10);document.getElementById('bkv').textContent=k;
+document.getElementById('cout').innerHTML='<table class="nice">'
++'<tr><td><span class="nl">ontbrekend deel 4/b²</span><span class="en">missing share 4/b²</span></td><td>4 · 10<sup>−'+(2*k)+'</sup></td></tr>'
++'<tr><td><span class="nl">grove grens b² (× x⁹⁹)</span><span class="en">crude bound b² (× x⁹⁹)</span></td><td>10<sup>'+(2*k)+'</sup></td></tr>'
++'<tr><td><span class="nl">product, per dimensie</span><span class="en">product, per dimension</span></td><td><b>4</b> (× x⁹⁹)</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',crude);
+</script>
+</body>
+</html>

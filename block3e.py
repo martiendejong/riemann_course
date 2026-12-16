@@ -80,8 +80,8 @@ document.getElementById('eout').innerHTML='<table class="nice">'
 +'<tr><td><span class="nl">geen nulpunt rechts van</span><span class="en">no zero to the right of</span></td><td>β = '+be.toFixed(4)+'</td></tr>'
 +'<tr><td><span class="nl">afstand tot de lijn ½</span><span class="en">distance to the line ½</span></td><td>'+(8*e).toFixed(4)+'</td></tr></table>';}
 document.addEventListener('DOMContentLoaded',eps);"""
-    L["l3-9"] = page("3.9", "l3-8.html", "l4-1.html",
+    L["l3-9"] = page("3.9", "l3-8.html", "l3-10.html",
         ("Van (⋆) naar de priemfout", "From (⋆) to the prime error"),
         ("De middelste stap van de ruggengraat: gegevens die bestaan, een mengsel van drie fouten, een goed punt in elk venster, en delen.", "The middle step of the spine: data that exist, a mixture of three errors, a good point in every window, and dividing."),
-        b, js, end=("Volgende: blok 4, de prijs van deelbaarheid", "Next: block 4, the price of divisibility"), status=status)
+        b, js, end=("Volgende: het bewijs van (⋆), regel voor regel", "Next: the proof of (⋆), line by line"), status=status)
     return L
