@@ -9,7 +9,7 @@ statements and docstrings, not proofs. Nothing here says that the Riemann hypoth
 # lesson id -> sentence it belongs to (used for the breadcrumb on lesson pages)
 LESSON_OF = {}
 for _n, _ids in ((1, "l1-1 l1-2"), (2, "l1-3 l2-5 l3-11 l3-12 l3-13"), (3, "l1-4 l3-1 l3-3 l3-4 l3-5 l3-6 l3-7 l3-8 l6-1 l6-2 l6-3 l6-4"),
-                 (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5 l7-1 l7-2 l7-3 l7-4 l7-5"),
+                 (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5 l7-1 l7-2 l7-3 l7-4 l7-5 l7-6"),
                  (7, "l2-1 l2-2 l2-3 l2-4 l2-6 l2-7 l5-1 l5-4")):
     for _i in _ids.split():
         LESSON_OF[_i] = _n
@@ -165,7 +165,7 @@ DEEP = {
         ("Stelling A bewijzen: klein door deelbaarheid", "Proving theorem A: small through divisibility",
          "Te bewijzen: elke lift van een geschikte vorm is kort. De bron haalt dat uit deelbaarheid: afgeleiden (‘jets’) van de vormen zijn deelbaar door machten van de priemgetallen die niet splitsen, en die deelbaarheid wordt omgezet in kortheid. Waar de deelbaarheid tekortschiet zijn reparaties nodig. Ongeveer 10 procent van de code.",
          "To prove: every lift of a suitable form is short. The source gets that from divisibility: derivatives (‘jets’) of the forms are divisible by powers of the primes that do not split, and that divisibility is turned into shortness. Where the divisibility falls short, repairs are needed. About 10 per cent of the code.",
-         [L("7.4", "grootte min deelbaarheid, de rekening gevolgd", "size minus divisibility, the calculation followed"), L("3.7", "het idee achter A", "the idea behind A")],
+         [L("7.4", "grootte min deelbaarheid, de rekening gevolgd", "size minus divisibility, the calculation followed"), L("7.6", "de priemsom per priemgetal", "the prime sum per prime"), L("3.7", "het idee achter A", "the idea behind A")],
          [("New/Endgame/ShortAndEnough.lean#L134-L141", "Data.short_forms"), ("New/Endgame/ShortAndEnough.lean#L46-L71", "Data.heightPerRow_le"), ("New/Curve/JetDivisibility.lean", "JetDivisibility.lean")]),
         ("Stelling B bewijzen: bijna alles gevuld", "Proving theorem B: almost everything filled",
          "Te bewijzen: de korte vormen vullen met weinig verschuivingen bijna alle rijen. Dat gaat in twee delen. Een stuk lineaire algebra zegt: als de beelden goed ‘gespreid’ liggen, volstaan weinig verschuivingen. Het zware deel is aantonen dat ze gespreid liggen, met een gemiddelde over alle vormen. Ongeveer 12 procent van de code.",

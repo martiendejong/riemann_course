@@ -66,8 +66,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
          [("omdat het er maar weinig zijn: hoogstens het deel 4/b² van de dimensies", "because there are only few of them: at most the share 4/b² of the dimensions"), ("omdat ze niet meetellen", "because they do not count"), ("omdat ze klein zijn", "because they are small")]),
         ("Waar komt de 2δ vandaan?", "Where does the 2δ come from?", "c",
          [("uit de twee hoogtegrenzen", "from the two height bounds"), ("uit de factor 2 in 2√x", "from the factor 2 in 2√x"), ("uit de index, die dubbel telt omdat het om een volume in het kwadraat gaat", "from the index, which counts double because this is about a squared volume")])]))
-    L["l7-5"] = page("7.5", "l7-4.html", None,
+    L["l7-5"] = page("7.5", "l7-4.html", "l7-6.html",
         ("Stelling C: de eerste hoogtegrens", "Theorem C: the first height bound"),
         ("Hoe klein volume en kleine noemers samen de verhouding van twee volumes begrenzen: aanvullen, grove rijen, Hadamard en één determinant.", "How small volume and small denominators together bound the ratio of two volumes: completing, crude rows, Hadamard and one determinant."),
-        b, "", end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=status)
+        b, "", end=("Volgende: de priemsom per priemgetal", "Next: the prime sum per prime"), status=status)
     return L

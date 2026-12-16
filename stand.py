@@ -22,6 +22,7 @@ ROWS = [
     ("Van de restterm naar de priemsom", "From the remainder to the prime sum", B, [("l3-9.html", "3.9")]),
     ("Het plafond: één familie uit A en B", "The ceiling: one family from A and B", B, [("l7-3.html", "7.3")]),
     ("Stelling A: de rekening grootte min deelbaarheid", "Theorem A: the calculation size minus divisibility", A, [("l7-4.html", "7.4")]),
+    ("Stelling A: de priemsom uitgesplitst per priemgetal", "Theorem A: the prime sum split per prime", B, [("l7-6.html", "7.6")]),
     ("Stelling A: dat de vormen werkelijk zo deelbaar zijn", "Theorem A: that the forms really are that divisible", C, [("l3-7.html", "3.7"), ("l3-5.html", "3.5")]),
     ("Stelling B: weinig verschuivingen volstaan", "Theorem B: few translates suffice", A, [("l7-1.html", "7.1")]),
     ("Stelling B: dat de beelden gespreid liggen", "Theorem B: that the images are spread", C, [("l3-6.html", "3.6")]),

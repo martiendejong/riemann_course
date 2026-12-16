@@ -67,8 +67,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
             "Short is not the same as simple here. The proof is <i>written</i> short, but it rests on class field theory, Galois representations and p-adic Hodge theory, and it takes hours of computing to check.")
         + P("De zoektocht naar ongebruikte namen is een ondergrens: een korte naam die elders toevallig voorkomt, telt als gebruikt.", "The search for unused names is a lower bound: a short name that happens to occur elsewhere counts as used.", "caption"))
     b += subject(6, "Hoeveel hiervan behandelt deze cursus?", "How much of this does the course cover?",
-        P("Eerlijk antwoord: <b>weinig, gemeten in regels</b>. Op 16 december 2026, met zeven blokken en 43 lessen geschreven, heb ik geteld wat de lessen aanhalen:",
-          "Honest answer: <b>little, measured in lines</b>. On 16 December 2026, with seven blocks and 43 lessons written, I counted what the lessons cite:")
+        P("Eerlijk antwoord: <b>weinig, gemeten in regels</b>. Op 16 december 2026, met zeven blokken en 44 lessen geschreven, heb ik geteld wat de lessen aanhalen:",
+          "Honest answer: <b>little, measured in lines</b>. On 16 December 2026, with seven blocks and 44 lessons written, I counted what the lessons cite:")
         + '<table class="nice"><tr><th>%s</th><th>%s</th></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr></table>' % (
             N("Maat", "Measure"), N("Uitkomst", "Result"),
             N("bronbestanden waar een les naar linkt", "source files a lesson links to"), N("41 van de 794 (5,2 %); daarin staat 6,8 % van de code", "41 of 794 (5.2%); they hold 6.8% of the code"),
