@@ -87,8 +87,8 @@ def build(N, P, GH):
 <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div></div>
 <div class="wrap"><div class="lesson-header"><div class="crumbs"><a href="index.html">%s</a> › <b>%s</b></div>
 <h1 class="nl">De kaart: het bewijs in zes delen</h1><h1 class="en">The map: the proof in six parts</h1>
-<p class="lead nl">Het hele bewijs is te veel om in één keer te begrijpen. Het bestaat uit zes delen die elkaar in de hoofdlijn via \u00e9\u00e9n uitspraak raken (op bestandsniveau lopen er meer verbindingen, zie onder). Kies één deel en neem de rest als gegeven aan.</p>
-<p class="lead en">The whole proof is too much to understand in one go. It consists of six parts that touch each other, in the main line, through one statement (at file level there are more connections, see below). Pick one part and take the rest as given.</p></div>
+<p class="lead nl">Het hele bewijs is te veel om in één keer te begrijpen. Het bestaat uit zes delen die elkaar in de hoofdlijn via \u00e9\u00e9n uitspraak raken (op bestandsniveau lopen er meer verbindingen, zie onder). Kies één deel en neem de rest als gegeven aan. Liever eerst een paar zinnen? Zie <a href=\"kort.html\">het bewijs in het kort</a>.</p>
+<p class="lead en">The whole proof is too much to understand in one go. It consists of six parts that touch each other, in the main line, through one statement (at file level there are more connections, see below). Pick one part and take the rest as given. Prefer a few sentences first? See <a href=\"kort.html\">the proof in brief</a>.</p></div>
 <div class="callout warn"><div class="title">%s</div>%s</div>
 <div class="subject"><h2>%s</h2>%s
 <div class="figure">%s<p class="caption">%s</p></div></div>

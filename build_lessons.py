@@ -283,7 +283,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, glossary, kaart, correcties
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, glossary, kaart, correcties, kort
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -389,7 +389,12 @@ for k, v in lessons.items():
     with io.open(k + ".html", "w", encoding="utf-8", newline="\n") as f:
         f.write(v)
 with io.open("index.html", "w", encoding="utf-8", newline="\n") as f:
-    f.write(idx())
+    _i = idx()
+    _m = '<div class="subject"><h2><span class="snum">1</span>'
+    assert _m in _i
+    f.write(_i.replace(_m, kort.fragment(N, P) + '\n' + _m, 1))
+with io.open("kort.html", "w", encoding="utf-8", newline="\n") as f:
+    f.write(kort.build(N, P))
 with io.open("woordenlijst.html", "w", encoding="utf-8", newline="\n") as f:
     f.write(glossary.build(N))
 with io.open("kaart.html", "w", encoding="utf-8", newline="\n") as f:
