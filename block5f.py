@@ -69,7 +69,26 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
         + P("De Riemann-hypothese is een vraag uit de analytische getaltheorie, maar dat vak levert hier maar 15 van de 460 benoemde resultaten. Het zwaartepunt ligt bij automorfe vormen. Dat past bij wat les 5.3 voor de compacte editie liet zien.",
             "The Riemann hypothesis is a question from analytic number theory, but that field supplies only 15 of the 460 named results here. The centre of gravity lies with automorphic forms. That fits what lesson 5.3 showed for the compact edition.")
         + P("Voorbeelden uit de tabel, met de namen zoals de catalogus ze geeft: de stelling van Chebotarev, basisverandering van Arthur en Clozel, de lokale Langlands-correspondentie, de dualiteit van Howe, de functionaalvergelijking van Hecke, en een vergelijkingsstelling van Bhatt en Scholze.",
-            "Examples from the table, with the names as the catalogue gives them: Chebotarev's theorem, base change of Arthur and Clozel, the local Langlands correspondence, Howe duality, Hecke's functional equation, and a comparison theorem of Bhatt and Scholze.", "caption"))
+            "Examples from the table, with the names as the catalogue gives them: Chebotarev's theorem, base change of Arthur and Clozel, the local Langlands correspondence, Howe duality, Hecke's functional equation, and a comparison theorem of Bhatt and Scholze.", "caption")
+        + P("De 15 uit de analytische getaltheorie, met de titels die de catalogus ze geeft:", "The 15 from analytic number theory, with the titles the catalogue gives them:")
+        + table([("Titel volgens de catalogus", "Title according to the catalogue"), ("Vorm", "Form"), ("Gebruikt door de hoofdlijn", "Used by the main line")], [
+            ("Deligne–Ribet translation congruence for ray values modulo l", ('precies', 'exact'), ('ja', 'yes')),
+            ("Entire continuation of Hecke L-functions for unitary CM characters", ('precies', 'exact'), ('ja', 'yes')),
+            ("Entireness and nonvanishing at one of Hecke L-functions for unitary characters", ('precies', 'exact'), ('ja', 'yes')),
+            ("Holomorphic continuation of Hecke L-functions and zeta function off finite set", ('precies', 'exact'), ('ja', 'yes')),
+            ("Ideal-lattice invariants form one Galois orbit for quadratic fields", ('precies', 'exact'), ('ja', 'yes')),
+            ("Linnik's theorem on the least prime in an arithmetic progression", ('precies', 'exact'), ('ja', 'yes')),
+            ("Functional equation for partial zeta functions of totally real number fields", ('precies', 'exact'), ('ja', 'yes')),
+            ("Existence of abelian ray class field with Frobenius density and ideal criterion", ('precies', 'exact'), ('ja', 'yes')),
+            ("Siegel-Klingen and Deligne-Ribet results for totally real fields", ('als conclusie', 'as conclusion'), ('ja', 'yes')),
+            ("Arithmetic volume bounds self-intersection for nef Hermitian line bundles", ('als conclusie', 'as conclusion'), ('ja', 'yes')),
+            ("Volume of a nef arithmetic line bundle equals its self-intersection", ('als conclusie', 'as conclusion'), ('ja', 'yes')),
+            ("Absolute Siegel lemma for Hermitian lattices over number fields", ('als conclusie', 'as conclusion'), ('nee', 'no')),
+            ("Matrix lemma bounding reciprocal squared minima by height and genus", ('als conclusie', 'as conclusion'), ('nee', 'no')),
+            ("Singular moduli generate Hilbert class field of imaginary quadratic field", ('als conclusie', 'as conclusion'), ('nee', 'no')),
+            ("Uniqueness of torsion forms up to exactness under flat fibration", ('als conclusie', 'as conclusion'), ('nee', 'no')),
+        ])
+        + P("Drie dingen vallen op. De indeling in vakgebieden is door een model gemaakt en klopt niet overal: een paar van deze titels horen eerder bij meetkunde dan bij analytische getaltheorie. Er staat een zware stelling tussen, die van Linnik, in de vorm \u2018precies\u2019. En de twee analytische bouwstenen waar de compacte editie op leunt, het lemma van Landau en de telling voor de twists (les 3.12), komen in de hele tabel van 460 niet bij naam voor. Dat laatste heb ik met een zoekopdracht op die namen nagegaan; het zegt alleen iets over de namen in de tabel, niet over wat de eerste versie gebruikt.", "Three things stand out. The classification into fields was made by a model and is not right everywhere: a few of these titles belong to geometry rather than to analytic number theory. There is a heavy theorem among them, Linnik's, in the form \u2018exact\u2019. And the two analytic ingredients the compact edition leans on, Landau's lemma and the count for the twists (lesson 3.12), do not occur by name anywhere in the table of 460. I checked the latter with a search for those names; it only says something about the names in the table, not about what the first version uses.", "caption"))
     b += subject(4, "Genoemd is niet hetzelfde als bewezen", "Named is not the same as proved",
         P("De tabel zegt bij elk resultaat <b>in welke vorm</b> het in het bewijs voorkomt. Mijn telling:", "For each result the table says <b>in which form</b> it occurs in the proof. My tally:")
         + table([("Vorm", "Form"), ("Aantal", "Number"), ("Betekenis volgens de catalogus", "Meaning according to the catalogue")], [
