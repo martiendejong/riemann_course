@@ -30,9 +30,9 @@ ROWS = [
     ("IsPolar.exists_window_sub_mul_le", "New/Endgame/OneSidedCriterion.lean#L69-L75", OK,
      "Het venster [t, t²], de grens e^(−t) en het bereik van X (van 0 tot e^t) komen overeen.",
      "The window [t, t²], the bound e^(−t) and the range of X (from 0 to e^t) agree."),
-    ("exists_data", "New/Data/DataExist.lean#L47-L51", PART,
-     "De schalen komen overeen. Voor het aantal dikke plaatsen schrijft de toelichting ‘3^c 2^s / log b’ en de uitspraak ‘towerDeg s / log b’; of die twee gelijk zijn hangt af van de definitie van towerDeg, die ik niet heb gelezen.",
-     "The scales agree. For the number of thick places the docstring writes ‘3^c 2^s / log b’ and the statement ‘towerDeg s / log b’; whether these are equal depends on the definition of towerDeg, which I have not read."),
+    ("exists_data", "New/Data/DataExist.lean#L47-L51", OK,
+     "De schalen komen overeen. Voor het aantal dikke plaatsen schrijft de toelichting ‘3^c 2^s / log b’ en de uitspraak ‘towerDeg s / log b’. In de definitie staat towerDeg s = 3^(log₃ s + 5) · 2^s, dus dat is hetzelfde met c = log₃ s + 5.",
+     "The scales agree. For the number of thick places the docstring writes ‘3^c 2^s / log b’ and the statement ‘towerDeg s / log b’. The definition has towerDeg s = 3^(log₃ s + 5) · 2^s, so that is the same with c = log₃ s + 5."),
     ("Data.short_forms", "New/Endgame/ShortAndEnough.lean#L134-L141", OK,
      "Beide onderdelen komen overeen: de grens per lift met h_main − m · rest + budget · log b, en de index hoogstens |t| · dim(kolommen) · budget.",
      "Both parts agree: the bound per lift with h_main − m · remainder + budget · log b, and the index at most |t| · dim(columns) · budget."),
@@ -42,9 +42,9 @@ ROWS = [
     ("Data.exists_family_covolumeSq_le", "New/Endgame/LongForms.lean#L75-L81", OK,
      "De drie eigenschappen (bijna volledig, kleine index, klein covolume) staan met dezelfde getallen in de uitspraak.",
      "The three properties (almost complete, small index, small covolume) are in the statement with the same numbers."),
-    ("Data.integral_forms_long", "New/Endgame/LongForms.lean#L60-L64", PART,
-     "De conclusie komt overeen: D · (h_main − 3 · f · a · log⁴ b) ≤ V + 2δ. De voorwaarden uit de toelichting (n rijen, index, covolume) staan niet in de kop van het lemma maar eerder in het bestand, als gedeelde aannames. Die heb ik niet stuk voor stuk vergeleken.",
-     "The conclusion agrees: D · (h_main − 3 · f · a · log⁴ b) ≤ V + 2δ. The hypotheses from the docstring (n rows, index, covolume) are not in the header of the lemma but earlier in the file, as shared assumptions. I have not compared those one by one."),
+    ("Data.integral_forms_long", "New/Endgame/LongForms.lean#L60-L64", OK,
+     "De conclusie komt overeen: D · (h_main − 3 · f · a · log⁴ b) ≤ V + 2δ. De voorwaarden staan niet in de kop van het lemma maar bovenaan het bestand als gedeelde aannames (regel 13 en 14). Daar staan precies de vier uit de toelichting: onafhankelijk, n ≥ (1 − 4/b²) · D, index hoogstens δ, en covolume hoogstens e^V bij elke σ.",
+     "The conclusion agrees: D · (h_main − 3 · f · a · log⁴ b) ≤ V + 2δ. The hypotheses are not in the header of the lemma but at the top of the file as shared assumptions (lines 13 and 14). They are exactly the four from the docstring: independent, n ≥ (1 − 4/b²) · D, index at most δ, and covolume at most e^V at every σ."),
     ("Data.abs_mainHeight_add_remainder_le", "New/Endgame/ShortAndEnough.lean#L72-L75", OK,
      "Letterlijk gelijk: |h_main| + m · |rest| ≤ b² · x⁹⁹.", "Literally the same: |h_main| + m · |remainder| ≤ b² · x⁹⁹."),
     ("IsPolar.landau", "Lib/Analytic/Landau/PolarLandau.lean#L84-L89", OK,
@@ -56,12 +56,12 @@ ROWS = [
     ("exists_entireL_quadTwist_ne_zero", "Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L189-L196", OK,
      "Komt overeen: één priemgetal in de klasse waarvoor geen twist een nulpunt heeft in het genoemde gebied.",
      "Agrees: one prime in the class for which no twist has a zero in the region named."),
-    ("exists_mFoldTwist_selmerLengthLe", "New/Selmer/TwistForRows.lean#L8-L19", PART,
-     "De grens 9 · crudeUnit staat in de uitspraak. De grens (10 · f · rang + 1) · crudeUnit staat niet in de uitspraak zelf maar in de definitie SelmerLengthLe waar ze naar verwijst; daar heb ik haar gelezen en ze klopt. Het eerste onderdeel (IsAuxTwist) heb ik niet vergeleken.",
-     "The bound 9 · crudeUnit is in the statement. The bound (10 · f · rank + 1) · crudeUnit is not in the statement itself but in the definition SelmerLengthLe it refers to; I read it there and it is right. The first part (IsAuxTwist) I have not compared."),
+    ("exists_mFoldTwist_selmerLengthLe", "New/Selmer/TwistForRows.lean#L8-L19", OK,
+     "De grens 9 · crudeUnit staat in de uitspraak. De twee andere grenzen staan in definities waar de uitspraak naar verwijst, en daar kloppen ze: (10 · f · rang + 1) · crudeUnit in SelmerLengthLe, en de som hoogstens crudeUnit in IsAuxTwist. De begrippen dieper in die definities heb ik niet gelezen.",
+     "The bound 9 · crudeUnit is in the statement. The two other bounds are in definitions the statement refers to, and they are right there: (10 · f · rank + 1) · crudeUnit in SelmerLengthLe, and the sum at most crudeUnit in IsAuxTwist. The notions deeper inside those definitions I have not read."),
     ("exists_isFitFamily", "New/Selmer/FitTwistsExist.lean#L19-L24", PART,
-     "De uitspraak is kort en verwijst naar de definitie IsFitFamily. Wat ‘fit’ precies inhoudt staat daar; die definitie heb ik niet gelezen.",
-     "The statement is short and refers to the definition IsFitFamily. What ‘fit’ means exactly is there; I have not read that definition."),
+     "De uitspraak verwijst naar de definitie IsFitFamily (in FitTwists.lean). Twee van de drie onderdelen daarvan komen overeen met de toelichting: het niveau is onderling ondeelbaar met het priemgetal, en de omgekeerde verhoudingen hebben hoogte hoogstens x⁹⁹⁹. Bij het derde (de noemers) kon ik de factor r uit de toelichting en het bereik van j niet in de tekst terugvinden zonder nog dieper te lezen.",
+     "The statement refers to the definition IsFitFamily (in FitTwists.lean). Two of its three parts agree with the docstring: the level is coprime to the prime, and the inverse ratios have height at most x⁹⁹⁹. For the third (the denominators) I could not find the factor r from the docstring and the range of j in the text without reading deeper still."),
 ]
 
 LABEL = {OK: ("komt overeen", "agrees"), PART: ("deels vergeleken", "partly compared"), NAME: ("alleen een naam", "only a name")}
@@ -93,7 +93,7 @@ def build(N, P, GH):
         "For comparison: a paper that went through the whole compact edition (arXiv 2612.13303) reports 32 issues in names and commentary, none of them a logical error. That I found none on the main line does not contradict that: my sample is small and concerns the most-read theorems.", "caption") + u"""
 <div style="overflow-x:auto"><table class="nice"><tr><th>""" + N("Stelling", "Theorem") + u"""</th><th>""" + N("Oordeel", "Verdict") + u"""</th><th>""" + N("Wat ik vergeleek", "What I compared") + u"""</th></tr>""" + rows + u"""</table></div></div>
 <div class="subject"><h2>""" + N("Wat dit leert", "What this teaches") + u"""</h2>""" + P(
-        "De plekken waar een vergelijking stokt zijn steeds dezelfde: een uitspraak die kort is omdat het echte werk in een <b>definitie</b> zit, of voorwaarden die <b>elders in het bestand</b> staan. Wie het bewijs wil nalezen moet dus ook de definities lezen, niet alleen de stellingen.",
-        "The places where a comparison stalls are always the same: a statement that is short because the real work is in a <b>definition</b>, or hypotheses that stand <b>elsewhere in the file</b>. So whoever wants to check the proof also has to read the definitions, not only the theorems.") + u"""</div>
+        "Bij een deel van de stellingen stond de inhoud niet in de uitspraak zelf: de uitspraak is kort omdat het echte werk in een <b>definitie</b> zit, of de voorwaarden staan <b>elders in het bestand</b>. Waar ik die definitie of die aannames las, klopte het; bij \u00e9\u00e9n moest ik nog dieper. Wie het bewijs wil nalezen moet dus ook de definities lezen, niet alleen de stellingen.",
+        "For part of the theorems the content was not in the statement itself: the statement is short because the real work is in a <b>definition</b>, or the hypotheses stand <b>elsewhere in the file</b>. Where I read that definition or those assumptions, it was right; in one I would have to go deeper still. So whoever wants to check the proof also has to read the definitions, not only the theorems.") + u"""</div>
 <div class="lesson-nav"><a href="k7.html">← """ + N("zin 7", "sentence 7") + u"""</a><a href="wegwijzer.html">""" + N("De wegwijzer", "The signpost") + u""" →</a></div></div></body></html>
 """
