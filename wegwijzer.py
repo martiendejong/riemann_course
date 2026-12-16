@@ -33,7 +33,7 @@ ROWS = [
      [("l3-6.html", "3.6"), ("l7-1.html", "7.1"), ("k6.html", "zin 6")], [("New/Endgame/ShortAndEnough.lean#L173", "Data.enough_forms")],
      "", "", "Facts 9 en 10 (aangehaald)", "Facts 9 and 10 (quoted)", "vak 2 (stelling 3, 18 stellingen)", "box 2 (theorem 3, 18 theorems)"),
     ("Stelling C: gehele vormen zijn lang", "Theorem C: integral forms are long",
-     [("l3-8.html", "3.8"), ("l3-4.html", "3.4"), ("k6.html", "zin 6")], [("New/Endgame/LongForms.lean#L63", "Data.integral_forms_long"), ("New/Heights/Heights.lean#L21-L28", "HeightLe")],
+     [("l3-8.html", "3.8"), ("l7-2.html", "7.2"), ("l3-4.html", "3.4"), ("k6.html", "zin 6")], [("New/Endgame/LongForms.lean#L63", "Data.integral_forms_long"), ("New/Heights/Heights.lean#L21-L28", "HeightLe")],
      "§4 (hoogten) en §9.1", "§4 (heights) and §9.1", "stelling 7.7; Facts 11 tot 14", "Theorem 7.7; Facts 11 to 14", "vak 3 (stelling 4, 67 stellingen)", "box 3 (theorem 4, 67 theorems)"),
     ("De twists per priemgetal", "The twists per prime",
      [("l4-1.html", "4.1"), ("l4-3.html", "4.3")], [("New/Selmer/FitTwistsExist.lean#L24", "exists_isFitFamily")],

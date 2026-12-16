@@ -283,7 +283,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, block7, glossary, kaart, correcties, kort, diep, wegwijzer, proef
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, block7, block7b, glossary, kaart, correcties, kort, diep, wegwijzer, proef
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -305,6 +305,7 @@ lessons.update(block5d.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5e.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block6.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block7.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block7b.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 
 # ---------------------------------------------------------------- index
@@ -354,7 +355,8 @@ def idx():
           ("l6-2.html", "6.2", "E\u00e9n maat groter: krommen over eindige lichamen", "One size up: curves over finite fields"),
           ("l6-3.html", "6.3", "E\u00e9n echt Lean-bewijs, stap voor stap", "One real Lean proof, step by step"),
           ("l6-4.html", "6.4", "Wat het grote bewijs erbij moet doen", "What the big proof has to add")]
-    b7 = [("l7-1.html", "7.1", "Stelling B: weinig verschuivingen volstaan", "Theorem B: few translates suffice")]
+    b7 = [("l7-1.html", "7.1", "Stelling B: weinig verschuivingen volstaan", "Theorem B: few translates suffice"),
+          ("l7-2.html", "7.2", "Stelling C: de slotzet, regel voor regel", "Theorem C: the final move, line by line")]
 
     def li(items):
         return "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)

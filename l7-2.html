@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 7.2 · Stelling C: de slotzet, regel voor regel</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <a href="k6.html"><span class="nl">zin 6</span><span class="en">sentence 6</span></a> › <b>7.2</b></div>
+    <h1 class="nl">Stelling C: de slotzet, regel voor regel</h1><h1 class="en">Theorem C: the final move, line by line</h1>
+    <p class="lead nl">Vijf regels: twee verhoudingen met product 1, hoogten die optellen, en de productformule.</p><p class="lead en">Five lines: two ratios with product 1, heights that add, and the product formula.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs van de Riemann-hypothese, en niet door een mens nagekeken. Deze les volgt de vijf regels waarmee stelling C in de gepinde Lean-bron (commit <code>72fead1</code>) wordt afgemaakt. De aangehaalde regels staan letterlijk in de bron, en de rekensom heb ik zelf met de hand overgedaan. De twee hoogtegrenzen die de rekensom combineert zijn als gegeven genomen: daar zit het echte werk van stelling C. Door AI geschreven.</p>
+    <p class="en">Not a proof of the Riemann hypothesis, and not checked by a human. This lesson follows the five lines with which theorem C is finished in the pinned Lean source (commit <code>72fead1</code>). The quoted lines stand verbatim in the source, and I redid the calculation by hand myself. The two height bounds that the calculation combines are taken as given: that is where the real work of theorem C is. Written by AI.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat stelling C zegt</span><span class="en">What theorem C says</span></h2>
+    <pre>lemma Data.integral_forms_long : D.rowDim * (D.mainHeight - 3 * (D.logB * D.budget)) ≤
+  V + 2 * δ := by</pre><p class="nl">In woorden: neem een bijna volledige familie rijen met kleine noemers (index hoogstens <i>δ</i>), waarvan het volume van de liften hoogstens e<sup><i>V</i></sup> is. Dan kan <i>V</i> niet klein zijn: <i>D</i> · (<i>h</i>_main − 3<i>L</i>) ≤ <i>V</i> + 2<i>δ</i>, met <i>D</i> de dimensie van de rijen en <i>L</i> = log <i>b</i> · ℬ de eenheid van fout. Dit is de <b>vloer</b> van les 3.10. De voorwaarden staan bovenaan het bestand, als gedeelde aannames.</p>
+    <p class="en">In words: take an almost complete family of rows with small denominators (index at most <i>δ</i>), whose lifts have volume at most e<sup><i>V</i></sup>. Then <i>V</i> cannot be small: <i>D</i> · (<i>h</i>_main − 3<i>L</i>) ≤ <i>V</i> + 2<i>δ</i>, with <i>D</i> the dimension of the rows and <i>L</i> = log <i>b</i> · ℬ the unit of error. This is the <b>floor</b> of lesson 3.10. The hypotheses are at the top of the file, as shared assumptions.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L60-L71">LongForms.lean, regels 60 tot 71</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L13-L14">de aannames, regels 13 en 14</a> · letterlijk aangehaald, zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L60-L71">LongForms.lean, lines 60 to 71</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L13-L14">the assumptions, lines 13 and 14</a> · quoted verbatim, read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De truc: twee verhoudingen met product 1</span><span class="en">The trick: two ratios with product 1</span></h2>
+    <pre>  -- one twist `θ ι` for each `ι`, with the congruence bounds; the volumes do not vanish
+  -- `(𝔷 θ / 𝔷 1)² (𝔷 1² / 𝔷 θ²) = 1`, heights add, and the height of `1` is `≥ 0`</pre><p class="nl">Schrijf 𝔷(1) voor het volume van de familie zoals ze is, en 𝔷(<i>θ</i>) voor het volume na een <b>twist</b> <i>θ</i>. Het bewijs kiest bij elk priemgetal een eigen twist (dat zulke twists bestaan is les 4.1). Het kent geen van beide volumes. Het kent alleen grenzen voor twee <b>verhoudingen</b>:</p>
+    <p class="en">Write 𝔷(1) for the volume of the family as it is, and 𝔷(<i>θ</i>) for the volume after a <b>twist</b> <i>θ</i>. The proof chooses its own twist at each prime (that such twists exist is lesson 4.1). It knows neither volume. It only knows bounds for two <b>ratios</b>:</p><pre>lemma Data.heightLe_volume_rows {θ} (o : D.IsFitFamily θ) :
+    HeightLe (V + 2 * δ + D.rowDim * D.b) fun ι ↦ D.𝔷 (θ ι) / D.𝔷 (1 : D.MFoldTwist) := by</pre><p class="nl"><b>Eerste verhouding</b>, getwist gedeeld door ongetwist: hoogte hoogstens <i>V</i> + 2<i>δ</i> + <i>D</i> · <i>b</i>. Hier komen de aannames van stelling C binnen: het kleine volume <i>V</i> en de kleine index <i>δ</i>.</p>
+    <p class="en"><b>First ratio</b>, twisted divided by untwisted: height at most <i>V</i> + 2<i>δ</i> + <i>D</i> · <i>b</i>. This is where the hypotheses of theorem C enter: the small volume <i>V</i> and the small index <i>δ</i>.</p><pre>lemma Data.heightLe_volume_ratio_sq {θ} (o : D.IsFitFamily θ) : HeightLe (2 * D.rowDim *
+  (2 * (D.logB * D.budget) - D.mainHeight)) fun ι ↦ D.𝔷 (1 : D.MFoldTwist) ^ 2 / D.𝔷 (θ ι) ^ 2 := by</pre><p class="nl"><b>Tweede verhouding</b>, ongetwist gedeeld door getwist, in het kwadraat: hoogte hoogstens 2<i>D</i> · (2<i>L</i> − <i>h</i>_main). Hier staat de hoofdgrootheid met een <b>min</b>teken. Volgens het commentaar in de bron komt dat van de <i>m</i> liften in de keten, die elk hun deel bijdragen.</p>
+    <p class="en"><b>Second ratio</b>, untwisted divided by twisted, squared: height at most 2<i>D</i> · (2<i>L</i> − <i>h</i>_main). Here the main amount appears with a <b>minus</b> sign. According to the comment in the source that comes from the <i>m</i> lifts in the chain, each contributing its share.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L36-L40">regels 36 tot 40</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L16-L20">regels 16 tot 20</a> · letterlijk aangehaald</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L36-L40">lines 36 to 40</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L16-L20">lines 16 to 20</a> · quoted verbatim</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">De rekensom</span><span class="en">The calculation</span></h2>
+    <p class="nl">Nu de slotzet. Neem de eerste verhouding in het kwadraat en vermenigvuldig met de tweede:</p>
+    <p class="en">Now the final move. Take the first ratio squared and multiply by the second:</p><p style="text-align:center">(𝔷(<i>θ</i>)/𝔷(1))² · (𝔷(1)²/𝔷(<i>θ</i>)²) = 1</p><p class="nl">Hoogten tellen op bij vermenigvuldigen, en verdubbelen bij kwadrateren (les 6.3). Het getal 1 heeft dus hoogte hoogstens</p>
+    <p class="en">Heights add under multiplication, and double under squaring (lesson 6.3). So the number 1 has height at most</p><p style="text-align:center">2 · (<i>V</i> + 2<i>δ</i> + <i>D</i><i>b</i>) + 2<i>D</i> · (2<i>L</i> − <i>h</i>_main)</p><pre>lemma HeightLe.nonneg (h : HeightLe c 1) : 0 ≤ c := by</pre><p class="nl">Dat is de <b>productformule</b>: het getal 1 kan geen negatieve hoogtegrens hebben. De som hierboven is dus niet negatief. Deel door 2 en breng <i>h</i>_main naar links:</p>
+    <p class="en">That is the <b>product formula</b>: the number 1 cannot have a negative height bound. So the sum above is not negative. Divide by 2 and move <i>h</i>_main to the left:</p><p style="text-align:center"><i>D</i> · <i>h</i>_main ≤ <i>V</i> + 2<i>δ</i> + <i>D</i><i>b</i> + 2<i>D</i><i>L</i></p><p class="nl">De laatste regel van het bewijs gebruikt dat <i>b</i> ≤ <i>L</i> (boekhouding van de schalen). Dan is <i>D</i><i>b</i> + 2<i>D</i><i>L</i> ≤ 3<i>D</i><i>L</i>, en er staat:</p>
+    <p class="en">The last line of the proof uses that <i>b</i> ≤ <i>L</i> (bookkeeping of the scales). Then <i>D</i><i>b</i> + 2<i>D</i><i>L</i> ≤ 3<i>D</i><i>L</i>, and it reads:</p><p style="text-align:center"><b><i>D</i> · (<i>h</i>_main − 3<i>L</i>) ≤ <i>V</i> + 2<i>δ</i></b></p><p class="nl">Precies stelling C. Je ziet ook waar de 3 vandaan komt: 2 uit de tweede verhouding en 1 uit de eerste. Reken mee met eigen getallen:</p>
+    <p class="en">Exactly theorem C. You also see where the 3 comes from: 2 from the second ratio and 1 from the first. Compute along with your own numbers:</p><div class="figure"><div class="controls">
+        <label>D <input id="cD" type="number" value="10" style="width:5em" oninput="cc()"></label>
+        <label>h_main <input id="ch" type="number" value="1000" style="width:6em" oninput="cc()"></label>
+        <label>L <input id="cL" type="number" value="20" style="width:5em" oninput="cc()"></label>
+        <label>b <input id="cb" type="number" value="15" style="width:5em" oninput="cc()"></label>
+        <label>δ <input id="cd" type="number" value="30" style="width:5em" oninput="cc()"></label>
+        <label>V <input id="cV" type="number" value="9500" style="width:6em" oninput="cc()"></label></div>
+        <div id="cout"></div><p class="caption"><span class="nl">Verzonnen getallen, alleen om de rekensom te volgen. Maak V kleiner en kijk wanneer de hoogte van 1 negatief zou worden: dat kan niet, dus zo klein kan V niet zijn.</span><span class="en">Made-up numbers, only to follow the calculation. Make V smaller and watch when the height of 1 would become negative: that is impossible, so V cannot be that small.</span></p></div><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L62-L65">Heights.lean, regels 62 tot 65</a> · letterlijk aangehaald; de rekensom is mijn eigen narekening van de regels 67 tot 71 van LongForms.lean</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L62-L65">Heights.lean, lines 62 to 65</a> · quoted verbatim; the calculation is my own recomputation of lines 67 to 71 of LongForms.lean</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Wat hier slim aan is</span><span class="en">What is clever about this</span></h2>
+    <p class="nl">Het bewijs hoeft de volumes zelf nooit uit te rekenen. Het vergelijkt alleen: hoeveel verandert het volume als je twist? Die vraag wordt op twee manieren beantwoord. De ene manier gebruikt dat de familie klein en bijna geheel is; de andere gebruikt alleen de twists en de keten van liften. Omdat de twee antwoorden over hetzelfde getal gaan, moeten ze elkaar verdragen, en dat levert de ongelijkheid.</p>
+    <p class="en">The proof never has to compute the volumes themselves. It only compares: how much does the volume change when you twist? That question is answered in two ways. One way uses that the family is small and almost integral; the other uses only the twists and the chain of lifts. Because the two answers are about the same number, they have to be compatible, and that yields the inequality.</p><p class="nl caption">Dit is dezelfde slotzet als in het kleine bewijs van les 6.1 (‘een positief geheel getal is minstens 1’), maar nu voor een verhouding van volumes en bij alle priemgetallen tegelijk.</p>
+    <p class="en caption">This is the same final move as in the small proof of lesson 6.1 (‘a positive integer is at least 1’), but now for a ratio of volumes and at all primes at once.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat als gegeven is genomen</span><span class="en">What is taken as given</span></h2>
+    <ol><li><span class="nl"><b>De eerste hoogtegrens.</b> Haar bewijs vult de familie aan tot een basis met ‘grove rijen’ en gebruikt de index. Niet gevolgd.</span><span class="en"><b>The first height bound.</b> Its proof completes the family to a basis with ‘crude rows’ and uses the index. Not followed.</span></li><li><span class="nl"><b>De tweede hoogtegrens.</b> Zij steunt op de eis dat de twists ‘fit’ zijn: weinig congruenties, beheerste noemers. Niet gevolgd.</span><span class="en"><b>The second height bound.</b> It rests on the requirement that the twists are ‘fit’: few congruences, denominators under control. Not followed.</span></li><li><span class="nl"><b>Dat fitte twists bestaan</b> (les 4.1 en 4.3), met daaronder de Galois-representaties (les 4.4). Dit is in mijn telling ruim 30 procent van de code.</span><span class="en"><b>That fit twists exist</b> (lessons 4.1 and 4.3), with the Galois representations underneath (lesson 4.4). In my count this is over 30 per cent of the code.</span></li><li><span class="nl"><b>De productformule zelf</b>, als lemma over hoogten.</span><span class="en"><b>The product formula itself</b>, as a lemma about heights.</span></li></ol><p class="nl">De vijf regels van deze les zijn dus het dunne laagje bovenop. Maar ze laten zien <b>hoe</b> de zware onderdelen samenkomen, en waarom de hoofdgrootheid met een minteken verschijnt en later tegen het plafond wegvalt.</p>
+    <p class="en">So the five lines of this lesson are the thin layer on top. But they show <b>how</b> the heavy parts come together, and why the main amount appears with a minus sign and later cancels against the ceiling.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat is het product van de twee verhoudingen?</span><span class="en">What is the product of the two ratios?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">het volume van de familie</span><span class="en">the volume of the family</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">de hoofdgrootheid</span><span class="en">the main amount</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">precies 1</span><span class="en">exactly 1</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Welke regel maakt er een ongelijkheid van?</span><span class="en">Which rule turns it into an inequality?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">de productformule: het getal 1 kan geen negatieve hoogtegrens hebben</span><span class="en">the product formula: the number 1 cannot have a negative height bound</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">het lemma van Landau</span><span class="en">Landau's lemma</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">de keuze van ε</span><span class="en">the choice of ε</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Waar komt de 3 in stelling C vandaan?</span><span class="en">Where does the 3 in theorem C come from?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">uit het aantal stellingen</span><span class="en">from the number of theorems</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">2 uit de tweede verhouding en 1 uit de eerste</span><span class="en">2 from the second ratio and 1 from the first</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">uit 18480</span><span class="en">from 18480</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l7-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+function cc(){function g(i){return parseFloat(document.getElementById(i).value);}
+var D=g('cD'),h=g('ch'),Lv=g('cL'),bb=g('cb'),d=g('cd'),V=g('cV'),o=document.getElementById('cout');
+if([D,h,Lv,bb,d,V].some(isNaN)){o.textContent='';return;}
+var h1=2*(V+2*d+D*bb)+2*D*(2*Lv-h),lhs=D*(h-3*Lv),rhs=V+2*d;
+function ok(c){return c?'\u2713':'\u2717';}
+o.innerHTML='<table class="nice">'
++'<tr><td><span class="nl">hoogte van 1: 2(V + 2\u03b4 + Db) + 2D(2L \u2212 h_main)</span><span class="en">height of 1: 2(V + 2\u03b4 + Db) + 2D(2L \u2212 h_main)</span></td><td>'+h1+'</td><td>\u2265 0 '+ok(h1>=0)+'</td></tr>'
++'<tr><td>b \u2264 L</td><td>'+bb+' \u2264 '+Lv+'</td><td>'+ok(bb<=Lv)+'</td></tr>'
++'<tr><td><span class="nl">stelling C: D(h_main \u2212 3L) \u2264 V + 2\u03b4</span><span class="en">theorem C: D(h_main \u2212 3L) \u2264 V + 2\u03b4</span></td><td>'+lhs+' \u2264 '+rhs+'</td><td>'+ok(lhs<=rhs)+'</td></tr>'
++'<tr><td><span class="nl">kleinste V die nog kan</span><span class="en">smallest V still possible</span></td><td colspan="2">'+(D*(h-2*Lv)-2*d-D*bb)+'</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',cc);
+</script>
+</body>
+</html>

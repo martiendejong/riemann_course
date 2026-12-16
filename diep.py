@@ -9,7 +9,7 @@ statements and docstrings, not proofs. Nothing here says that the Riemann hypoth
 # lesson id -> sentence it belongs to (used for the breadcrumb on lesson pages)
 LESSON_OF = {}
 for _n, _ids in ((1, "l1-1 l1-2"), (2, "l1-3 l2-5 l3-11 l3-12"), (3, "l1-4 l3-1 l3-3 l3-4 l3-5 l3-6 l3-7 l3-8 l6-1 l6-2 l6-3 l6-4"),
-                 (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5 l7-1"),
+                 (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5 l7-1 l7-2"),
                  (7, "l2-1 l2-2 l2-3 l2-4 l2-6 l2-7 l5-1 l5-4")):
     for _i in _ids.split():
         LESSON_OF[_i] = _n
@@ -175,7 +175,7 @@ DEEP = {
         ("Stelling C bewijzen: de kern", "Proving theorem C: the core",
          "Te bewijzen: een bijna volledige familie met kleine noemers heeft geen klein volume. De kern is de productformule, toegepast op een verhouding van twee volumes. Daarvoor moet de familie bij <b>elk priemgetal apart</b> ‘bijna geheel’ zijn, en dat is waar het werk zit. De kern zelf is ongeveer 11 procent van de code.",
          "To prove: an almost complete family with small denominators does not have a small volume. The core is the product formula, applied to a ratio of two volumes. For that the family has to be ‘almost integral’ at <b>each prime separately</b>, and that is where the work is. The core itself is about 11 per cent of the code.",
-         [L("3.8", "het idee achter C", "the idea behind C"), L("3.4", "hoogten en de productformule", "heights and the product formula"), L("6.3", "één echt Lean-bewijs, stap voor stap", "one real Lean proof, step by step")],
+         [L("7.2", "de slotzet van C, regel voor regel", "the final move of C, line by line"), L("3.8", "het idee achter C", "the idea behind C"), L("3.4", "hoogten en de productformule", "heights and the product formula")],
          [("New/Endgame/LongForms.lean#L63", "Data.integral_forms_long"), ("New/Endgame/ShortAndEnough.lean#L128-L132", "Data.IndexLe")]),
         ("Onder C: bij elk priemgetal een andere twist", "Under C: a different twist at each prime",
          "Om bij elk priemgetal geheelheid te krijgen wordt de constructie per priemgetal ‘gedraaid’ met een twist, zo gekozen dat er weinig ongewenste samenvallen (congruenties) zijn. Of dat lukt wordt gemeten met Selmer-groepen; één goed gekozen twist houdt die voor alle benodigde machten kort. De methoden dragen de namen van Ribet en van Taylor en Wiles. Ongeveer 9 procent van de code.",
