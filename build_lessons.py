@@ -256,6 +256,7 @@ b += subject(2, "Waar de acht hoofdstukken bij horen", "Where the eight chapters
     N("nog niet behandeld (gepland)", "not yet covered (planned)"), N("nog niet behandeld (gepland)", "not yet covered (planned)"),
     N("stelling A, het plafond (gepland)", "theorem A, the ceiling (planned)"), N("stelling B (gepland)", "theorem B (planned)"),
     N("stelling C, de vloer (gepland)", "theorem C, the floor (planned)"), N("de keuze per priemgetal en de prijs van deelbaarheid (gepland)", "the choice per prime and the price of divisibility (planned)"))
+  + P("Een overzicht in zes delen staat op <a href='kaart.html'>de kaart</a>.", "An overview in six parts is on <a href='kaart.html'>the map</a>.")
   + P("Dus: de lessen 1.1 tot en met 2.6 gaan over ruim 100 pagina's van de ruim 1300; de diepe wiskunde zit in ongeveer 1150 pagina's die deze cursus nog niet behandelt.",
       "So: lessons 1.1 to 2.6 cover a little over 100 pages out of more than 1300; the deep mathematics sits in roughly 1150 pages that this course does not yet cover.")
   + P("Eén waarschuwing: de zevenstappenroute in de README van riemann-rev beschrijft het <b>oorspronkelijke archief</b>. De compacte editie volgt dezelfde methode, maar bewijst veel stappen op een andere manier (zo zegt de gids van de compacte editie zelf). Deze lessen volgen de compacte editie.",
@@ -280,7 +281,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block3, block3b, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, glossary
+import block2, block3, block3b, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, glossary, kaart
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3b.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -341,7 +342,9 @@ def idx():
 <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div></div>
 <div class="wrap"><div class="lesson-header"><h1 class="nl">Het Lean-bewijs van de Riemann-hypothese, in lessen</h1><h1 class="en">The Lean proof of the Riemann hypothesis, in lessons</h1>
 <p class="lead nl">Door AI geschreven uit de gestructureerde bewijzen van riemann-rev en de gepinde Lean-bron; nog niet door een wiskundige gelezen. Dit is geen bewijs dat de Riemann-hypothese waar is.</p>
-<p class="lead en">Written by AI from riemann-rev's structured proofs and the pinned Lean source; not yet read by a mathematician. This is not a proof that the Riemann hypothesis is true.</p></div>
+<p class="lead en">Written by AI from riemann-rev's structured proofs and the pinned Lean source; not yet read by a mathematician. This is not a proof that the Riemann hypothesis is true.</p>
+<p class="nl">Te veel om in één keer te lezen? Begin bij <a href="kaart.html"><b>de kaart</b></a>: het bewijs in zes delen, elk met wat het nodig heeft en wat het oplevert.</p>
+<p class="en">Too much to read in one go? Start at <a href="kaart.html"><b>the map</b></a>: the proof in six parts, each with what it needs and what it delivers.</p></div>
 <div class="subject"><h2><span class="snum">1</span>%s</h2>
 %s</div>
 <div class="subject"><h2><span class="snum">2</span>%s</h2>
@@ -350,14 +353,14 @@ def idx():
 <div class="subject"><h2><span class="snum">4</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">5</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">+</span>%s</h2>%s</div>
-<p><a href="woordenlijst.html">%s</a></p>
+<p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
 """ % (N("De bovenkant", "The top"), li(b1), N("Wat 'gecontroleerd' betekent, en de discussies", "What 'checked' means, and the debates"), li(b2),
        N("De schatting (begonnen)", "The estimate (begun)"), li(b3),
        N("De prijs van deelbaarheid (begonnen)", "The price of divisibility (begun)"), li(b4),
        N("Zelf lezen (begonnen)", "Reading it yourself (begun)"), li(b5),
        N("Gepland: de diepere lagen", "Planned: the deeper layers"), ROADMAP,
-       N("Woordenlijst", "Glossary"),
+       N("De kaart: het bewijs in zes delen", "The map: the proof in six parts"), N("Woordenlijst", "Glossary"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",
          "Sources: github.com/lsernau/grh-lean (commit 72fead1) and github.com/nasqret/riemann-rev. Report mistakes as an issue in this course's repository."))
 
@@ -370,4 +373,6 @@ with io.open("index.html", "w", encoding="utf-8", newline="\n") as f:
     f.write(idx())
 with io.open("woordenlijst.html", "w", encoding="utf-8", newline="\n") as f:
     f.write(glossary.build(N))
+with io.open("kaart.html", "w", encoding="utf-8", newline="\n") as f:
+    f.write(kaart.build(N, P, GH))
 print("written:", ", ".join(sorted(lessons)) + ", index")
