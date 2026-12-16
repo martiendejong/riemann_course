@@ -80,7 +80,7 @@ document.getElementById('cout').innerHTML='<table class="nice">'
 +'<tr><td><span class="nl">grove grens b² (× x⁹⁹)</span><span class="en">crude bound b² (× x⁹⁹)</span></td><td>10<sup>'+(2*k)+'</sup></td></tr>'
 +'<tr><td><span class="nl">product, per dimensie</span><span class="en">product, per dimension</span></td><td><b>4</b> (× x⁹⁹)</td></tr></table>';}
 document.addEventListener('DOMContentLoaded',crude);"""
-    L["l3-10"] = page("3.10", "l3-9.html", "l4-1.html",
+    L["l3-10"] = page("3.10", "l3-9.html", "l3-11.html",
         ("Het bewijs van (⋆), regel voor regel", "The proof of (⋆), line by line"),
         ("Hoe de hoofdongelijkheid uit de stellingen A, B en C volgt: een plafond, een vloer, een grove grens, en delen.", "How the main inequality follows from theorems A, B and C: a ceiling, a floor, a crude bound, and dividing."),
         b, js, end=("Volgende: blok 4, de prijs van deelbaarheid", "Next: block 4, the price of divisibility"), status=status)

@@ -8,7 +8,7 @@ statements and docstrings, not proofs. Nothing here says that the Riemann hypoth
 
 # lesson id -> sentence it belongs to (used for the breadcrumb on lesson pages)
 LESSON_OF = {}
-for _n, _ids in ((1, "l1-1 l1-2"), (2, "l1-3 l2-5"), (3, "l1-4 l3-1 l3-3 l3-4 l3-5 l3-6 l3-7 l3-8 l6-1 l6-2 l6-3 l6-4"),
+for _n, _ids in ((1, "l1-1 l1-2"), (2, "l1-3 l2-5 l3-11"), (3, "l1-4 l3-1 l3-3 l3-4 l3-5 l3-6 l3-7 l3-8 l6-1 l6-2 l6-3 l6-4"),
                  (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5"),
                  (7, "l2-1 l2-2 l2-3 l2-4 l2-6 l2-7 l5-1 l5-4")):
     for _i in _ids.split():
@@ -40,7 +40,7 @@ DEEP = {
         ("Een hele familie functies tegelijk", "A whole family of functions at once",
          "Het bewijs gaat niet alleen over de zèta-functie maar over alle Dirichlet-L-functies. De centrale stelling zegt: zo'n functie heeft geen nulpunt met reëel deel groter dan ½ (de pool van de zèta-functie bij 1 uitgezonderd). In de Lean-tekst heet ze <code>New.grh</code> en ze heeft geen voorwaarden.",
          "The proof is not only about the zeta function but about all Dirichlet L-functions. The central theorem says: such a function has no zero with real part greater than ½ (the pole of the zeta function at 1 excepted). In the Lean text it is called <code>New.grh</code> and it has no hypotheses.",
-         [L("1.2", "één stelling doet het zware werk", "one theorem does the heavy work")],
+         [L("1.2", "één stelling doet het zware werk", "one theorem does the heavy work"), L("3.11", "de eindstelling regel voor regel", "the final theorem line by line")],
          [("New/Main.lean#L169-L174", "New.grh")]),
         ("Van ‘rechts niets’ naar ‘alles op de lijn’", "From ‘nothing on the right’ to ‘everything on the line’",
          "Een bekende symmetrie (de functionaalvergelijking) spiegelt een nulpunt links van de lijn naar een nulpunt rechts ervan. Als er rechts niets ligt, ligt er dus links ook niets, en blijft alleen de lijn zelf over. Dat zijn twee korte lemma's aan het eind van hetzelfde bestand.",
@@ -72,7 +72,7 @@ DEEP = {
         ("De grens die het bewijs levert", "The bound the proof delivers",
          "De rest van het bewijs dient om precies zo'n bovengrens te leveren: de restfout is hoogstens <i>x</i> tot de macht 8<i>ε</i> − ½, voor elke kleine <i>ε</i>. Daarmee kom je willekeurig dicht bij de lijn ½.",
          "The rest of the proof serves to deliver exactly such an upper bound: the remainder is at most <i>x</i> to the power 8<i>ε</i> − ½, for every small <i>ε</i>. That gets you arbitrarily close to the line ½.",
-         [L("3.9", "van de ongelijkheid naar de priemsom", "from the inequality to the prime sum")],
+         [L("3.9", "van de ongelijkheid naar de priemsom", "from the inequality to the prime sum"), L("3.11", "de eindstelling regel voor regel", "the final theorem line by line")],
          [("New/Main.lean#L146-L150", "eventually_primeError_le_rpow")]),
     ],
     3: [
