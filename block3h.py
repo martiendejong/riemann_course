@@ -73,7 +73,7 @@ var nl=p>0?'positief: een gewoon nulpunt hier zou een positief residu geven':(p<
 var en=p>0?'positive: a plain zero here would give a positive residue':(p<0?'negative, but to the right of 1 the L-functions have no zeros: the residue is zero there':'zero');
 o.innerHTML='s · (1 − s) = '+p.toFixed(4)+' → <span class="nl">'+nl+'</span><span class="en">'+en+'</span>';}
 document.addEventListener('DOMContentLoaded',sgn);"""
-    L["l3-12"] = page("3.12", "l3-11.html", "l4-1.html",
+    L["l3-12"] = page("3.12", "l3-11.html", "l3-13.html",
         ("Het criterium van binnen", "Inside the criterion"),
         ("De drie bouwstenen van het eenzijdige criterium: de priemsom kent de nulpunten, het lemma van Landau, en een priemgetal waarvoor de twists zwijgen.", "The three ingredients of the one-sided criterion: the prime sum knows the zeros, Landau's lemma, and a prime for which the twists are silent."),
         b, js, end=("Volgende: blok 4, de prijs van deelbaarheid", "Next: block 4, the price of divisibility"), status=status)

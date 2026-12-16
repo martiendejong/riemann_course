@@ -283,7 +283,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, block7, block7b, block7c, block7d, block7e, glossary, kaart, correcties, kort, diep, wegwijzer, proef
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block3i, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, block7, block7b, block7c, block7d, block7e, glossary, kaart, correcties, kort, diep, wegwijzer, proef
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -294,6 +294,7 @@ lessons.update(block3e.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3f.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3g.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3h.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block3i.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4c.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -340,7 +341,8 @@ def idx():
           ("l3-9.html", "3.9", "Van (\u22c6) naar de priemfout", "From (\u22c6) to the prime error"),
           ("l3-10.html", "3.10", "Het bewijs van (\u22c6), regel voor regel", "The proof of (\u22c6), line by line"),
           ("l3-11.html", "3.11", "De eindstelling, regel voor regel", "The final theorem, line by line"),
-          ("l3-12.html", "3.12", "Het criterium van binnen", "Inside the criterion")]
+          ("l3-12.html", "3.12", "Het criterium van binnen", "Inside the criterion"),
+          ("l3-13.html", "3.13", "Het lemma van Landau: waarom \u00e9\u00e9n kant genoeg is", "Landau's lemma: why one side is enough")]
     b4 = [("l4-1.html", "4.1", "Twists, congruenties en Selmer-groepen", "Twists, congruences and Selmer groups"),
           ("l4-2.html", "4.2", "Kristallijne verliezen en Kisin-modules", "Crystalline losses and Kisin modules"),
           ("l4-3.html", "4.3", "Ribet, Taylor\u2013Wiles en de even klassen", "Ribet, Taylor\u2013Wiles and the even classes"),

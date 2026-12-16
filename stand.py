@@ -16,7 +16,8 @@ LEVEL = {
 ROWS = [
     ("De eindstelling en de spiegeling naar de lijn", "The final theorem and the mirroring onto the line", A, [("l3-11.html", "3.11")]),
     ("Het criterium: een bovengrens geeft geen nulpunt", "The criterion: an upper bound gives no zero", B, [("l3-12.html", "3.12")]),
-    ("Het lemma van Landau en de telling voor de twists", "Landau's lemma and the count for the twists", D, [("l2-5.html", "2.5")]),
+    ("Het lemma van Landau", "Landau's lemma", C, [("l3-13.html", "3.13")]),
+    ("De telling voor de twists (weinig priemgetallen met een storend nulpunt)", "The count for the twists (few primes with a disturbing zero)", D, [("l2-5.html", "2.5")]),
     ("De hoofdongelijkheid uit plafond en vloer", "The main inequality from ceiling and floor", A, [("l3-10.html", "3.10")]),
     ("Van de restterm naar de priemsom", "From the remainder to the prime sum", B, [("l3-9.html", "3.9")]),
     ("Het plafond: één familie uit A en B", "The ceiling: one family from A and B", B, [("l7-3.html", "7.3")]),

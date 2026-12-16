@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.13 · Het lemma van Landau: waarom één kant genoeg is</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <a href="k2.html"><span class="nl">zin 2</span><span class="en">sentence 2</span></a> › <b>3.13</b></div>
+    <h1 class="nl">Het lemma van Landau: waarom één kant genoeg is</h1><h1 class="en">Landau's lemma: why one side is enough</h1>
+    <p class="lead nl">Een functie zonder mintekens kan zich niet verstoppen: haar getransformeerde loopt het eerst stuk op de reële as.</p><p class="lead en">A function without minus signs cannot hide: its transform breaks down first on the real axis.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs van de Riemann-hypothese, en niet door een mens nagekeken. Het lemma van Landau is bekende wiskunde (de bron noemt een artikel van Landau uit 1905) en verwijst ervoor naar de boeken van Montgomery en Vaughan en van Widder. Deze les geeft het <b>idee</b> en laat zien hoe de eerste regels van het Lean-bewijs (commit <code>72fead1</code>) dat idee opzetten. Het Lean-bewijs zelf, ongeveer veertig regels complexe analyse, heb ik niet gevolgd. Door AI geschreven.</p>
+    <p class="en">Not a proof of the Riemann hypothesis, and not checked by a human. Landau's lemma is known mathematics (the source names a paper by Landau from 1905) and for it refers to the books of Montgomery and Vaughan and of Widder. This lesson gives the <b>idea</b> and shows how the first lines of the Lean proof (commit <code>72fead1</code>) set that idea up. The Lean proof itself, about forty lines of complex analysis, I have not followed. Written by AI.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De vraag</span><span class="en">The question</span></h2>
+    <p class="nl">Les 3.12 gebruikte het lemma van Landau als doos: een <b>bovengrens</b> voor de restfout is genoeg om nulpunten uit te sluiten. Dat is vreemd. Een nulpunt zou de restfout laten schommelen, soms omhoog en soms omlaag. Waarom is het dan genoeg om alleen de uitschieters omhoog te verbieden? Deze les legt het idee uit.</p>
+    <p class="en">Lesson 3.12 used Landau's lemma as a box: an <b>upper bound</b> for the remainder is enough to exclude zeros. That is odd. A zero would make the remainder oscillate, sometimes up and sometimes down. Why then is it enough to forbid only the excursions upward? This lesson explains the idea.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Een functie samenvatten in één formule</span><span class="en">Summarising a function in one formula</span></h2>
+    <p class="nl">Neem een functie <i>f</i>(<i>v</i>) en maak er een nieuwe functie van door haar tegen een dalende e-macht te wegen en op te tellen: <i>F</i>(<i>s</i>) = ∫ <i>f</i>(<i>v</i>) · e<sup>−<i>s</i><i>v</i></sup> d<i>v</i>. Dat heet de Laplace-getransformeerde. Voor grote <i>s</i> bestaat de som; maak je <i>s</i> kleiner, dan loopt ze op een gegeven moment uit de hand. De groei van <i>f</i> bepaalt waar.</p>
+    <p class="en">Take a function <i>f</i>(<i>v</i>) and make a new function from it by weighing it against a decaying exponential and adding up: <i>F</i>(<i>s</i>) = ∫ <i>f</i>(<i>v</i>) · e<sup>−<i>s</i><i>v</i></sup> d<i>v</i>. That is called the Laplace transform. For large <i>s</i> the sum exists; make <i>s</i> smaller, and at some point it gets out of hand. The growth of <i>f</i> determines where.</p><p class="nl">Twee voorbeelden die je met de hand kunt uitrekenen. Beide groeien als e<sup><i>c</i><i>v</i></sup>:</p>
+    <p class="en">Two examples you can work out by hand. Both grow like e<sup><i>c</i><i>v</i></sup>:</p><ol><li><span class="nl"><i>f</i>(<i>v</i>) = e<sup><i>c</i><i>v</i></sup>, <b>nergens negatief</b>. Dan is <i>F</i>(<i>s</i>) = 1/(<i>s</i> − <i>c</i>). Die wordt oneindig in het <b>reële</b> punt <i>s</i> = <i>c</i>.</span><span class="en"><i>f</i>(<i>v</i>) = e<sup><i>c</i><i>v</i></sup>, <b>nowhere negative</b>. Then <i>F</i>(<i>s</i>) = 1/(<i>s</i> − <i>c</i>). It becomes infinite at the <b>real</b> point <i>s</i> = <i>c</i>.</span></li><li><span class="nl"><i>f</i>(<i>v</i>) = e<sup><i>c</i><i>v</i></sup> · cos(<i>t</i><i>v</i>), <b>schommelend</b> tussen plus en min. Dan is <i>F</i>(<i>s</i>) = (<i>s</i> − <i>c</i>)/((<i>s</i> − <i>c</i>)² + <i>t</i>²). In het reële punt <i>s</i> = <i>c</i> is die gewoon 0. Ze wordt wel oneindig, maar in twee <b>niet-reële</b> punten, <i>c</i> ± <i>t</i>i.</span><span class="en"><i>f</i>(<i>v</i>) = e<sup><i>c</i><i>v</i></sup> · cos(<i>t</i><i>v</i>), <b>oscillating</b> between plus and minus. Then <i>F</i>(<i>s</i>) = (<i>s</i> − <i>c</i>)/((<i>s</i> − <i>c</i>)² + <i>t</i>²). At the real point <i>s</i> = <i>c</i> it is simply 0. It does become infinite, but at two <b>non-real</b> points, <i>c</i> ± <i>t</i>i.</span></li></ol><div class="figure"><div class="controls"><label>s − c = <input id="ld" type="range" min="1" max="200" value="40" oninput="lap()"> <b id="ldv"></b></label>
+        <label>t = <input id="lt" type="range" min="1" max="20" value="5" oninput="lap()"> <b id="ltv"></b></label></div>
+        <div id="lout"></div><p class="caption"><span class="nl">Schuif s naar c toe. De getransformeerde van de functie zonder mintekens schiet omhoog; die van de schommelende functie blijft rustig.</span><span class="en">Slide s towards c. The transform of the function without minus signs shoots up; that of the oscillating function stays calm.</span></p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Het lemma</span><span class="en">The lemma</span></h2>
+    <p class="nl">Dat is geen toeval. Het lemma van Landau zegt: is <i>f</i> <b>nergens negatief</b>, dan zit het eerste punt waar de getransformeerde stukloopt altijd <b>op de reële as</b>. Zonder mintekens kan er niets tegen elkaar wegvallen, dus de som moet daar echt oneindig worden.</p>
+    <p class="en">That is no coincidence. Landau's lemma says: if <i>f</i> is <b>nowhere negative</b>, then the first point where the transform breaks down always lies <b>on the real axis</b>. Without minus signs nothing can cancel, so the sum really has to become infinite there.</p><p class="nl">Draai het om. Weet je dat er op de reële as rechts van <i>β</i> <b>niets</b> misgaat, dan gaat er rechts van <i>β</i> nergens iets mis, ook niet in de niet-reële punten. En een nulpunt van een L-functie zou precies zo'n punt zijn waar het misgaat (les 3.12).</p>
+    <p class="en">Turn it around. If you know that on the real axis to the right of <i>β</i> <b>nothing</b> goes wrong, then nothing goes wrong anywhere to the right of <i>β</i>, not at the non-real points either. And a zero of an L-function would be exactly such a point where it goes wrong (lesson 3.12).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Waar de bovengrens voor dient</span><span class="en">What the upper bound is for</span></h2>
+    <p class="nl">De restfout zelf is niet ‘nergens negatief’. Maar de aanname is een bovengrens: de restfout is hoogstens <i>x</i><sup><i>β</i>−1</sup>. Dan is het <b>verschil</b> ‘bovengrens min restfout’ wél nergens negatief. De eerste regels van het Lean-bewijs bouwen precies dat verschil:</p>
+    <p class="en">The remainder itself is not ‘nowhere negative’. But the assumption is an upper bound: the remainder is at most <i>x</i><sup><i>β</i>−1</sup>. Then the <b>difference</b> ‘upper bound minus remainder’ is nowhere negative. The first lines of the Lean proof build exactly that difference:</p><pre>  let μ := (volume.restrict (Ioi 0)).withDensity fun v ↦ (K * (β * v).exp - E v * v.exp).toNNReal
+  let S := integrableExpSet (-|·|) μ; let Ψ s := K / (s - β) - Φ s</pre><p class="nl">Lees het zo. <code>K * (β * v).exp</code> is de bovengrens, <code>E v * v.exp</code> de restfout, en het verschil wordt als gewicht <code>μ</code> genomen. De getransformeerde van dat verschil is <code>Ψ</code>: de getransformeerde van de bovengrens, <i>K</i>/(<i>s</i> − <i>β</i>), min die van de restfout, <code>Φ</code>.</p>
+    <p class="en">Read it like this. <code>K * (β * v).exp</code> is the upper bound, <code>E v * v.exp</code> the remainder, and the difference is taken as a weight <code>μ</code>. The transform of that difference is <code>Ψ</code>: the transform of the upper bound, <i>K</i>/(<i>s</i> − <i>β</i>), minus that of the remainder, <code>Φ</code>.</p><p class="nl">Daarmee is dit waarom <b>één kant genoeg is</b>: een bovengrens maakt een functie zonder mintekens, en meer vraagt het lemma niet. Een ondergrens erbij zou niets toevoegen.</p>
+    <p class="en">That is why <b>one side is enough</b>: an upper bound makes a function without minus signs, and the lemma asks no more. A lower bound on top would add nothing.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L84-L93">PolarLandau.lean, regels 84 tot 93</a> · letterlijk aangehaald; de lezing is van mij</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L84-L93">PolarLandau.lean, lines 84 to 93</a> · quoted verbatim; the reading is mine</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Het slot, in grote lijnen</span><span class="en">The ending, in outline</span></h2>
+    <p class="nl">Hoe het daarna loopt, zoals ik het lees. De polen van <code>Φ</code> zijn de punten waar het mis kan gaan, en hun sterkte is het residu uit les 3.12. Op de reële as rechts van <i>β</i> is dat residu niet negatief (dat is de aanname van het lemma). Een pool daar zou <code>Ψ</code> naar <b>min</b> oneindig trekken, terwijl de getransformeerde van een gewicht zonder mintekens alleen naar <b>plus</b> oneindig kan gaan. Dat botst. Dus loopt <code>Ψ</code> rechts van <i>β</i> nergens stuk, en heeft <code>Φ</code> daar geen polen: het residu is overal nul.</p>
+    <p class="en">How it runs after that, as I read it. The poles of <code>Φ</code> are the points where things can go wrong, and their strength is the residue from lesson 3.12. On the real axis to the right of <i>β</i> that residue is not negative (that is the assumption of the lemma). A pole there would pull <code>Ψ</code> to <b>minus</b> infinity, whereas the transform of a weight without minus signs can only go to <b>plus</b> infinity. That clashes. So <code>Ψ</code> breaks down nowhere to the right of <i>β</i>, and <code>Φ</code> has no poles there: the residue is zero everywhere.</p><p class="nl caption">Dit is mijn samenvatting van hoe zulke bewijzen lopen en van wat ik in de opzet van het Lean-bewijs herken. De veertig regels zelf, met het voortzetten van functies over het complexe vlak, heb ik niet gevolgd.</p>
+    <p class="en caption">This is my summary of how such proofs run and of what I recognise in the set-up of the Lean proof. The forty lines themselves, with the continuation of functions over the complex plane, I have not followed.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L3-L6">de kop van het bestand, regels 3 tot 6</a>: ‘Known result: Landau's lemma on Dirichlet integrals of one sign’, met als bron Montgomery en Vaughan, lemma 15.1, en Widder</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L3-L6">the file header, lines 3 to 6</a>: ‘Known result: Landau's lemma on Dirichlet integrals of one sign’, with as source Montgomery and Vaughan, Lemma 15.1, and Widder</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waar loopt de getransformeerde van een functie zonder mintekens het eerst stuk?</span><span class="en">Where does the transform of a function without minus signs break down first?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">in een reëel punt</span><span class="en">at a real point</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">in een niet-reëel punt</span><span class="en">at a non-real point</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">nergens</span><span class="en">nowhere</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Hoe maakt het bewijs een functie zonder mintekens?</span><span class="en">How does the proof make a function without minus signs?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">door de restfout te kwadrateren</span><span class="en">by squaring the remainder</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">door de priemgetallen weg te laten</span><span class="en">by leaving out the primes</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">door de restfout van haar bovengrens af te trekken</span><span class="en">by subtracting the remainder from its upper bound</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Waarom is een ondergrens niet nodig?</span><span class="en">Why is a lower bound not needed?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">omdat de restfout altijd positief is</span><span class="en">because the remainder is always positive</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">omdat de bovengrens alleen al een functie zonder mintekens oplevert, en meer vraagt het lemma niet</span><span class="en">because the upper bound alone already yields a function without minus signs, and the lemma asks no more</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">omdat Lean dat niet kan</span><span class="en">because Lean cannot do that</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-12.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l4-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function lap(){var d=parseInt(document.getElementById('ld').value,10)/100,t=parseInt(document.getElementById('lt').value,10);
+document.getElementById('ldv').textContent=d.toFixed(2);document.getElementById('ltv').textContent=t;
+var a=1/d,b=d/(d*d+t*t);
+document.getElementById('lout').innerHTML='<table class="nice">'
++'<tr><td>f = e<sup>cv</sup></td><td>F(s) = 1/(s \u2212 c)</td><td><b>'+a.toFixed(2)+'</b></td></tr>'
++'<tr><td>f = e<sup>cv</sup> cos(tv)</td><td>F(s) = (s \u2212 c)/((s \u2212 c)\u00b2 + t\u00b2)</td><td><b>'+b.toFixed(4)+'</b></td></tr></table>';}
+document.addEventListener('DOMContentLoaded',lap);
+</script>
+</body>
+</html>
