@@ -25,7 +25,7 @@ def build(N, P, GH):
          "Een familie vormen met een kleine lift en een kleine index.", "A family of forms with a small lift and a small index.",
          a("New/Endgame/ShortAndEnough.lean#L138", "Data.short_forms"),
          "theta-functies van een elliptische kromme met complexe vermenigvuldiging; unitaire groepen", "theta functions of an elliptic curve with complex multiplication; unitary groups",
-         les("3.3", "3.5")),
+         les("3.3", "3.5", "3.7")),
         ("B", "#49a", "Stelling B: genoeg vormen", "Theorem B: enough forms", "11,6 %", "11.6%",
          "De gegevens en dezelfde Poincaré-reeks die A gebruikt.", "The data and the same Poincaré series that A uses.",
          "Weinig verschuivingen vullen bijna alle rijen: minstens (1 − 4/b²) van de dimensie.", "A few shifts fill almost all rows: at least (1 − 4/b²) of the dimension.",

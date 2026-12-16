@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.7 · Het idee achter stelling A</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>3.7</b></div>
+    <h1 class="nl">Het idee achter stelling A</h1><h1 class="en">The idea behind theorem A</h1>
+    <p class="lead nl">Waar de deelbaarheid vandaan komt, hoe ze gerepareerd wordt, en hoe de priemsom in het plafond terechtkomt.</p><p class="lead en">Where the divisibility comes from, how it is repaired, and how the prime sum ends up in the ceiling.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les geeft weer wat de koppen van de Lean-bestanden zeggen (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). De bewijzen heb ik niet doorgewerkt; het rekenvoorbeeld is een illustratie. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson reports what the headers of the Lean files say (commit <code>72fead1</code>, read as text, nothing built). I have not worked through the proofs; the worked example is an illustration. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat stelling A moet leveren</span><span class="en">What theorem A has to deliver</span></h2>
+    <p class="nl">Stelling A (les 3.3) levert een familie vormen met een <b>kleine lift</b> en een <b>kleine index</b>. De kop van het bestand noemt dat de twee kanten van de productformule (les 3.4): de <b>grootte</b> en de <b>deelbaarheid</b>. Een vorm die door veel priemgetallen deelbaar is en toch klein blijft, is precies wat de sandwich van les 1.4 nodig heeft als plafond.</p>
+    <p class="en">Theorem A (lesson 3.3) delivers a family of forms with a <b>small lift</b> and a <b>small index</b>. The header of the file calls these the two sides of the product formula (lesson 3.4): <b>size</b> and <b>divisibility</b>. A form that is divisible by many primes and still stays small is exactly what the sandwich of lesson 1.4 needs as its ceiling.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean">LocalStatement.lean, de kop</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Columns/LocalStatement.lean">LocalStatement.lean, the header</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Waar de priemgetallen binnenkomen</span><span class="en">Where the primes come in</span></h2>
+    <p class="nl">De deelbaarheid komt uit afgeleiden van theta-functies, in de bron <b>jets</b> genoemd. De kop van <code>JetDivisibility.lean</code> zegt: bij een priemgetal <i>p</i> dat niet splitst (les 1.3) is zo'n jet deelbaar door een macht van <i>p</i> met een exponent van ongeveer (<i>a</i>/<i>p</i> − <i>w</i>)₊, waarbij <i>a</i> de orde is en <i>w</i> de orde van een partner. Het plusteken betekent: negatieve waarden tellen als nul.</p>
+    <p class="en">The divisibility comes from derivatives of theta functions, called <b>jets</b> in the source. The header of <code>JetDivisibility.lean</code> says: at a prime <i>p</i> that does not split (lesson 1.3) such a jet is divisible by a power of <i>p</i> with an exponent of about (<i>a</i>/<i>p</i> − <i>w</i>)₊, where <i>a</i> is the order and <i>w</i> the order of a partner. The plus sign means: negative values count as zero.</p><p class="nl">En dan staat er: <b>‘this is the weight of the prime sum’</b>. Dat is de brug naar blok 1. De priemsom van les 1.3 weegt elke priemmacht <i>ν</i> met (<i>a</i>/<i>ν</i> − <i>a</i>/<i>z</i>)₊. Diezelfde vorm komt hier als deelbaarheid tevoorschijn: de priemsom <i>telt</i> hoeveel deelbaarheid de vormen samen hebben.</p>
+    <p class="en">And then it says: <b>‘this is the weight of the prime sum’</b>. That is the bridge to block 1. The prime sum of lesson 1.3 weighs each prime power <i>ν</i> by (<i>a</i>/<i>ν</i> − <i>a</i>/<i>z</i>)₊. The same shape appears here as divisibility: the prime sum <i>counts</i> how much divisibility the forms have together.</p><p class="nl">Probeer het: bij welke priemgetallen levert de formule iets op?</p>
+    <p class="en">Try it: at which primes does the formula yield something?</p><div class="figure"><div class="controls"><label>a <input id="ja" type="range" min="10" max="200" step="5" value="60" oninput="jet()"> <b id="jav">60</b></label>
+        <label>w <input id="jw" type="range" min="1" max="10" step="1" value="2" oninput="jet()"> <b id="jwv">2</b></label></div>
+        <div id="jout"></div><p class="caption"><span class="nl">Alleen ter illustratie: de bron zegt ‘ongeveer’, en de formule geldt alleen voor priemgetallen die niet splitsen. Hier staan alle priemgetallen.</span><span class="en">Illustration only: the source says ‘about’, and the formula holds only for primes that do not split. All primes are shown here.</span></p></div><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/JetDivisibility.lean">JetDivisibility.lean, de kop</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean">PrimeError.lean, de kop</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Curve/JetDivisibility.lean">JetDivisibility.lean, the header</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean">PrimeError.lean, the header</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">De deelbaarheid lekt, en wordt gerepareerd</span><span class="en">The divisibility leaks, and is repaired</span></h2>
+    <p class="nl">Elke lift in de keten (les 3.5) kan deelbaarheid <b>verliezen</b> bij zo'n priemgetal. Volgens de kop herstellen <b>geschaalde Hecke-operatoren</b> dat: buiten een dunne verzameling priemgetallen krijgt de keten de voorspelde macht van <i>p</i> terug, op ongeveer het verlies van één lift na. Daarvoor is nodig dat een ‘Frobenius-getwiste Hecke-operator’ kleine elementaire delers heeft; dat is het onderwerp van de map <code>TwistedHecke</code>.</p>
+    <p class="en">Each lift in the chain (lesson 3.5) can <b>lose</b> divisibility at such a prime. According to the header <b>scaled Hecke operators</b> repair that: outside a sparse set of primes the chain regains the predicted power of <i>p</i>, up to about one lift's loss. That requires a ‘Frobenius-twisted Hecke operator’ to have small elementary divisors; that is the subject of the folder <code>TwistedHecke</code>.</p><p class="nl">De fouten per priemgetal, elk maal log <i>p</i>, hebben volgens de kop samen een kleine som. Dat is wat in stelling A de ‘kleine index’ wordt.</p>
+    <p class="en">The errors per prime, each times log <i>p</i>, have a small sum together according to the header. That is what becomes the ‘small index’ in theorem A.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/ElementaryDivisors.lean">ElementaryDivisors.lean, de kop</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/TwistedHecke/ElementaryDivisors.lean">ElementaryDivisors.lean, the header</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">De grootte, en het priemgetal dat de rekening betaalt</span><span class="en">The size, and the prime that pays the bill</span></h2>
+    <p class="nl">Voor de grootte zegt de kop: de kolommen worden opgespannen door vormen die bij alle priemgetallen geheel zijn en waarvan alle conjugaten klein zijn, en de keten vergroot de normen met hoogstens een expliciete factor. Dat korte vormen bestaan, komt uit de meetkunde van getallen (korte roosterbases, Minkowski en Mahler).</p>
+    <p class="en">For the size the header says: the columns are spanned by forms that are integral at all primes and all of whose conjugates are small, and the chain enlarges the norms by at most an explicit factor. That short forms exist comes from the geometry of numbers (short lattice bases, Minkowski and Mahler).</p><p class="nl">Dan de laatste zet, uit de kop van <code>ShortAndEnough.lean</code>. De liften zijn iets groter dan hun deelbaarheid rechtvaardigt. Dat overschot wordt opgevangen door het <b>niveau</b>: een priemgetal <i>N</i>, gezocht in een kort venster, waarvan de logaritme bijna precies het totale overschot is. Daardoor is de grens voor de grootte: de hoofdgrootte <b>min de priemsom</b>, op een kleine fout na. Zo komt de restfout uit les 1.3 in stelling A terecht.</p>
+    <p class="en">Then the last move, from the header of <code>ShortAndEnough.lean</code>. The lifts are slightly larger than their divisibility justifies. That excess is absorbed by the <b>level</b>: a prime <i>N</i>, found in a short window, whose logarithm is almost exactly the total excess. As a result the bound for the size is: the main amount <b>minus the prime sum</b>, up to a small error. That is how the remainder from lesson 1.3 ends up in theorem A.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L1-L16">ShortAndEnough.lean, de kop</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/ShortAndEnough.lean#L1-L16">ShortAndEnough.lean, the header</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Bekend en nieuw, en hoe groot het is</span><span class="en">Known and new, and how large it is</span></h2>
+    <p class="nl">De koppen noemen als bekend: deelbaarheid van jets bij inerte priemgetallen over een imaginair kwadratisch lichaam (Katz 1981 en anderen), Hecke-operatoren die door theta-liften heen gaan (Rallis 1982), en algebraïsche modulaire vormen als waarden op roosterklassen (Gross 1999). Of het samenstel nieuw is, kan ik niet beoordelen.</p>
+    <p class="en">The headers name as known: divisibility of jets at inert primes over an imaginary quadratic field (Katz 1981 and others), Hecke operators passing through theta lifts (Rallis 1982), and algebraic modular forms as values on lattice classes (Gross 1999). Whether the assembly is new I cannot judge.</p><p class="nl caption">In mijn telling (les 5.5) valt ongeveer 9,7 procent van de code weg als je de mappen van stelling A weghaalt: <code>Curve</code>, <code>Columns</code>, <code>TwistedHecke</code>, <code>Core</code> en <code>Seesaw</code>.</p>
+    <p class="en caption">In my count (lesson 5.5) about 9.7 per cent of the code falls away if you remove the folders of theorem A: <code>Curve</code>, <code>Columns</code>, <code>TwistedHecke</code>, <code>Core</code> and <code>Seesaw</code>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Welke twee kanten van de productformule levert stelling A?</span><span class="en">Which two sides of the product formula does theorem A deliver?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">grootte en deelbaarheid</span><span class="en">size and divisibility</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">links en rechts van de lijn</span><span class="en">left and right of the line</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">rijen en kolommen</span><span class="en">rows and columns</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat zegt de bron over de exponent (a/p − w)₊?</span><span class="en">What does the source say about the exponent (a/p − w)₊?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">dat hij altijd nul is</span><span class="en">that it is always zero</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">dat hij niets met priemgetallen te maken heeft</span><span class="en">that it has nothing to do with primes</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">dat dit het gewicht van de priemsom is</span><span class="en">that this is the weight of the prime sum</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat vangt het overschot van de liften op?</span><span class="en">What absorbs the excess of the lifts?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">de quiz</span><span class="en">the quiz</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">het niveau: een priemgetal N in een kort venster</span><span class="en">the level: a prime N in a short window</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">de Galois-representaties</span><span class="en">the Galois representations</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-6.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l4-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function jet(){var a=parseInt(document.getElementById('ja').value,10),w=parseInt(document.getElementById('jw').value,10);
+document.getElementById('jav').textContent=a;document.getElementById('jwv').textContent=w;
+var ps=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47],h='<table class="nice"><tr><th>p</th>',r='<tr><td>(a/p − w)₊</td>',n=0;
+for(var i=0;i<ps.length;i++){var v=Math.max(a/ps[i]-w,0);if(v>0)n++;h+='<th>'+ps[i]+'</th>';r+='<td>'+(v>0?v.toFixed(1):'0')+'</td>';}
+document.getElementById('jout').innerHTML=h+'</tr>'+r+'</tr></table><p class="caption"><span class="nl">'+n+' van de 15 priemgetallen dragen bij: alleen die kleiner dan a/w = '+(a/w).toFixed(1)+'.</span><span class="en">'+n+' of the 15 primes contribute: only those smaller than a/w = '+(a/w).toFixed(1)+'.</span></p>';}
+document.addEventListener('DOMContentLoaded',jet);
+</script>
+</body>
+</html>

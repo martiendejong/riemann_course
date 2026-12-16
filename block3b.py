@@ -59,8 +59,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
 var eta=1/k,cov=(1-4*eta)*100,cost=5*Math.log(1+k);
 document.getElementById('fc').textContent=cov.toFixed(k>=1000?4:2)+' %';document.getElementById('ff').textContent=cost.toFixed(1)+' × dim W';}
 document.addEventListener('DOMContentLoaded',few);"""
-    L["l3-6"] = page("3.6", "l3-5.html", "l4-1.html",
+    L["l3-6"] = page("3.6", "l3-5.html", "l3-7.html",
         ("Het idee achter stelling B", "The idea behind theorem B"),
         ("Waarom weinig verschuivingen van één reeks bijna alles vullen, en waar het zware werk zit.", "Why a few shifts of one series fill almost everything, and where the heavy work is."),
-        b, js, end=("Volgende: blok 4, de prijs van deelbaarheid", "Next: block 4, the price of divisibility"), status=STATUS3)
+        b, js, end=("Volgende: het idee achter stelling A", "Next: the idea behind theorem A"), status=STATUS3)
     return L
