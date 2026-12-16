@@ -45,7 +45,7 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
         P("Haal de bron op en zoek naar de drie manieren om vals te spelen (les 2.1):", "Fetch the source and search for the three ways to cheat (lesson 2.1):")
         + '<pre>git clone https://github.com/lsernau/grh-lean\ncd grh-lean\ngit checkout 72fead102f663d5c7a407964a13dc0cf9d977207\ngrep -rwn "sorry" --include=*.lean grh-compact/src\ngrep -rnE "^\\s*axiom " --include=*.lean grh-compact/src\ngrep -rn "native_decide" --include=*.lean grh-compact/src</pre>'
         + P("Verwacht: geen enkele treffer. Zo was het bij mij, in 794 bestanden.", "Expected: not a single hit. That is what I got, in 794 files.")
-        + tbl("dat de tekst geen openlijke gaten, extra axioma's of buiten-de-kernel-stappen bevat", "that the text contains no open gaps, extra axioms or outside-the-kernel steps",
+        + tbl("dat de drie zoekwoorden uit les 2.1 niet in de tekst staan. Een zoekopdracht mist omwegen, bijvoorbeeld via een macro", "that the three search words from lesson 2.1 do not occur in the text. A search misses detours, for instance through a macro",
               "dat het bewijs door de kernel komt. Een tekstzoekopdracht is geen bouw.", "that the proof passes the kernel. A text search is not a build.",
               "ja", "yes"))
     ladder += rung(3, "zelf bouwen", "building it yourself", "uren; volgens de README 24 GB geheugen", "hours; 24 GB of memory according to the README",
@@ -53,7 +53,7 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
         + '<pre>lake exe cache get\nlake build\nlake env lean scripts/PrintAxioms.lean</pre>'
         + P("De bouw duurt volgens de README één tot twee uur op 12 processorkernen. Het laatste commando drukt per stelling de gebruikte axioma's af. Verwacht als eerste regel: <code>'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]</code>.",
             "The build takes one to two hours on 12 processor cores according to the README. The last command prints the axioms used per theorem. Expected first line: <code>'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]</code>.")
-        + tbl("dat Leans kernel elke stap accepteert en dat alleen de drie standaardaxioma's gebruikt zijn, op jouw eigen machine", "that Lean's kernel accepts every step and that only the three standard axioms are used, on your own machine",
+        + tbl("dat Lean het project op jouw eigen machine bouwt en daarbij alleen de drie standaardaxioma's meldt. Mathlib komt daarbij kant-en-klaar binnen en wordt niet opnieuw gecontroleerd", "that Lean builds the project on your own machine and reports only the three standard axioms. Mathlib arrives prebuilt in that process and is not re-checked",
               "dat de kernel zelf foutloos is; daarvoor is trede 4", "that the kernel itself is free of bugs; that is what rung 4 is for",
               "nee: Lean staat niet op de machine waar deze cursus is gemaakt. Anderen melden dat het slaagt (les 2.2).", "no: Lean is not on the machine where this course was made. Others report that it succeeds (lesson 2.2)."))
     ladder += rung(4, "een tweede, onafhankelijke controleur", "a second, independent checker", "uren; volgens de README 64 GB geheugen", "hours; 64 GB of memory according to the README",
@@ -65,8 +65,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
     b += subject(2, "De ladder", "The ladder", ladder
         + '<p class="src"><a href="%sREADME.md">README.md</a> · <a href="%sscripts/PrintAxioms.lean">scripts/PrintAxioms.lean</a></p>' % (GC, GC))
     b += subject(3, "Wat geen enkele trede geeft", "What no rung gives",
-        P("Alle treden samen stellen vast dat het bewijs <b>geldig</b> is voor de opgeschreven stellingen. Geen enkele trede vertelt <b>waarom</b> het waar is. Dat is leeswerk, en daar gaan de kaart en de blokken 3 en 4 over.",
-          "All rungs together establish that the proof is <b>valid</b> for the statements as written. No rung tells you <b>why</b> it is true. That is reading work, and that is what the map and blocks 3 and 4 are about.")
+        P("Alle treden samen stellen vast dat Lean en een tweede kernel het bewijs <b>accepteren</b> voor de opgeschreven stellingen, binnen wat je daarbij vertrouwt: de Lean-programma's, de kant-en-klare Mathlib-bestanden (die je eigen bouw niet opnieuw controleert) en de definities van Mathlib. Geen enkele trede vertelt <b>waarom</b> het waar is. Dat is leeswerk, en daar gaan de kaart en de blokken 3 en 4 over.",
+          "All rungs together establish that Lean and a second kernel <b>accept</b> the proof for the statements as written, within what you trust along the way: the Lean binaries, the prebuilt Mathlib files (which your own build does not re-check) and Mathlib's definitions. No rung tells you <b>why</b> it is true. That is reading work, and that is what the map and blocks 3 and 4 are about.")
         + '<p><a href="kaart.html">%s</a></p>' % N("Naar de kaart", "To the map"))
     b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
         ("Welke trede kun je doen met alleen een browser?", "Which rung can you do with a browser only?", "a",

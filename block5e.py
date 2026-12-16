@@ -22,8 +22,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
 
     b = ""
     b += subject(1, "Drie versies van hetzelfde bewijs", "Three versions of the same proof",
-        P("Er bestaan drie Lean-versies die dezelfde vijf stellingen bewijzen. De eerste is de inzending van 20 november; de andere twee zijn herschrijvingen van 25 november.",
-          "There are three Lean versions that prove the same five theorems. The first is the submission of 20 November; the other two are rewrites of 25 November.")
+        P("Er bestaan minstens drie Lean-versies met dezelfde vijf eindstellingen. Daarnaast is er een tussenversie van de gemeenschap, die deze les niet telt. De eerste is de inzending van 20 november; de andere twee zijn herschrijvingen van 25 november.",
+          "There are at least three Lean versions with the same five final theorems. Besides them there is an intermediate community version, which this lesson does not count. The first is the submission of 20 November; the other two are rewrites of 25 November.")
         + '<table class="nice"><tr><th>%s</th><th>%s</th><th>%s</th></tr><tr><td>%s</td><td>175 187</td><td>17 374 215 %s</td></tr><tr><td>%s</td><td>803</td><td>299 902 %s</td></tr><tr><td>%s</td><td>794</td><td>76 149 %s</td></tr></table>' % (
             N("Versie", "Version"), N("Bestanden", "Files"), N("Omvang", "Size"),
             N("de inzending", "the submission"), N("regels", "lines"),

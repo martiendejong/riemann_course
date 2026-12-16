@@ -87,8 +87,8 @@ def build(N, P, GH):
 <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div></div>
 <div class="wrap"><div class="lesson-header"><div class="crumbs"><a href="index.html">%s</a> › <b>%s</b></div>
 <h1 class="nl">De kaart: het bewijs in zes delen</h1><h1 class="en">The map: the proof in six parts</h1>
-<p class="lead nl">Het hele bewijs is te veel om in één keer te begrijpen. Het bestaat uit zes delen die elkaar alleen via één uitspraak raken. Kies één deel en neem de rest als gegeven aan.</p>
-<p class="lead en">The whole proof is too much to understand in one go. It consists of six parts that touch each other only through one statement. Pick one part and take the rest as given.</p></div>
+<p class="lead nl">Het hele bewijs is te veel om in één keer te begrijpen. Het bestaat uit zes delen die elkaar in de hoofdlijn via \u00e9\u00e9n uitspraak raken (op bestandsniveau lopen er meer verbindingen, zie onder). Kies één deel en neem de rest als gegeven aan.</p>
+<p class="lead en">The whole proof is too much to understand in one go. It consists of six parts that touch each other, in the main line, through one statement (at file level there are more connections, see below). Pick one part and take the rest as given.</p></div>
 <div class="callout warn"><div class="title">%s</div>%s</div>
 <div class="subject"><h2>%s</h2>%s
 <div class="figure">%s<p class="caption">%s</p></div></div>
@@ -110,8 +110,8 @@ def build(N, P, GH):
         N("Hoe gebruik je de kaart", "How to use the map"),
         P("Een <b>contract</b> zegt wat een deel nodig heeft en wat het oplevert. Wie stelling B wil begrijpen, hoeft van stelling C alleen het contract te kennen. Zo lezen wiskundigen een groot bewijs ook: je vertrouwt de uitspraak van het ene deel en verdiept je in het andere.",
           "A <b>contract</b> says what a part needs and what it delivers. Whoever wants to understand theorem B only needs to know the contract of theorem C. That is how mathematicians read a large proof too: you trust the statement of one part and go deep into another."),
-        P("Het idee om het bewijs te verdelen staat niet op zichzelf: arXiv 2612.08225 beschrijft een opzet met 802 leeseenheden voor de leesbare editie (les 5.4). Deze kaart is veel grover en bedoeld voor wie geen specialist is.",
-          "The idea of dividing the proof does not stand alone: arXiv 2612.08225 describes a set-up with 802 review units for the readable edition (lesson 5.4). This map is far coarser and meant for non-specialists.")
+        P("Het idee om het bewijs te verdelen staat niet op zichzelf: arXiv 2612.08225 beschrijft een opzet met 803 leeseenheden voor de leesbare editie (les 5.4). Deze kaart is veel grover en bedoeld voor wie geen specialist is.",
+          "The idea of dividing the proof does not stand alone: arXiv 2612.08225 describes a set-up with 803 review units for the readable edition (lesson 5.4). This map is far coarser and meant for non-specialists.")
         + P("De pijlen tonen de <b>hoofdlijn</b>, zoals de kop van <code>New/Main.lean</code> haar beschrijft. Op bestandsniveau lopen er meer verbindingen: het bestand van A en B bereikt de Galois-representaties ook, via de rijen (<code>New/Rows</code>, <code>New/Trace</code>, <code>New/GaloisRep</code>), en het bestand van de seesaw-identiteit leest de vullingsstelling van B. De delen zijn dus niet volledig los van elkaar.",
           "The arrows show the <b>main line</b>, as the header of <code>New/Main.lean</code> describes it. At file level there are more connections: the file of A and B also reaches the Galois representations, through the rows (<code>New/Rows</code>, <code>New/Trace</code>, <code>New/GaloisRep</code>), and the file of the seesaw identity reads the filling theorem of B. So the parts are not completely separate.")
         + P("De aandelen tellen niet op tot 100 procent: ze geven aan hoeveel code wegvalt als je een deel weghaalt, en er is een grote gedeelde achtergrondbibliotheek die door alle delen wordt gebruikt (les 5.5). De lessen leggen de rol van elk deel uit, niet de bewijzen erin.",
