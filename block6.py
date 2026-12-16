@@ -229,8 +229,8 @@ o.innerHTML='<span class="nl">'+el.getAttribute('data-nl')+'</span><span class="
     b += subject(4, "Wat je nu weet", "What you know now",
         P("Het idee achter het bewijs is oud en eenvoudig: <b>iets dat geheel is en niet nul, kan niet klein zijn</b>. Alles wat het grote bewijs lang en zwaar maakt, is nodig om dat idee toe te passen op een object waarvoor \u2018klein\u2019, \u2018niet nul\u2019 en \u2018geheel\u2019 geen van drie\u00ebn vanzelf spreken, en om het zo nauwkeurig te doen dat de wortel eruit komt.",
           "The idea behind the proof is old and simple: <b>something that is integral and not zero cannot be small</b>. Everything that makes the big proof long and heavy is needed to apply that idea to an object for which \u2018small\u2019, \u2018not zero\u2019 and \u2018integral\u2019 are none of them obvious, and to do it so precisely that the square root comes out.")
-        + P("Of het grote bewijs daarin slaagt, zegt deze cursus niet. Dat zeggen de controles van blok 2, en uiteindelijk de wiskundigen die het nog moeten lezen.",
-            "Whether the big proof succeeds in that, this course does not say. The checks of block 2 say that, and in the end the mathematicians who still have to read it.")
+        + P("Of het grote bewijs daarin slaagt, zegt deze cursus niet. Dat zeggen de controles van blok 2, en uiteindelijk de wiskundigen die het lezen en beoordelen.",
+            "Whether the big proof succeeds in that, this course does not say. The checks of block 2 say that, and in the end the mathematicians who read and assess it.")
         + '<p><a href="kaart.html">' + N("Terug naar de kaart", "Back to the map") + '</a></p>')
     b += subject("\u2713", "Controleer jezelf", "Check yourself", quiz([
         ("Welke stelling speelt in het grote bewijs de rol van 'de integraal is positief'?", "Which theorem plays the role of 'the integral is positive' in the big proof?", "b",

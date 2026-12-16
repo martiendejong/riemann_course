@@ -35,8 +35,8 @@ def quiz(qs):
 
 STATUS = ('<div class="callout warn"><div class="title">%s</div>%s</div>' % (
     N("Eerlijk vooraf", "Honest up front"),
-    P("Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev en de gepinde Lean-bron (commit 72fead1). Geen wiskundige heeft het argument gelezen. Wat 'gecontroleerd' wel en niet betekent, staat in les 2.1.",
-      "Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs and the pinned Lean source (commit 72fead1). No mathematician has read the argument. What 'checked' does and does not mean is in lesson 2.1.")))
+    P("Geen bewijs, en niet door een mens nagekeken: deze les is door AI geschreven uit de gestructureerde bewijzen van riemann-rev en de gepinde Lean-bron (commit 72fead1). Het argument is niet door referenten beoordeeld, en deze les is door geen wiskundige gelezen. Wat 'gecontroleerd' wel en niet betekent, staat in les 2.1.",
+      "Not a proof, and not checked by a human: this lesson was written by AI from riemann-rev's structured proofs and the pinned Lean source (commit 72fead1). The argument has not been refereed, and no mathematician has read this lesson. What 'checked' does and does not mean is in lesson 2.1.")))
 
 
 def page(num, prev_href, next_href, title, lead, body, script="", end=("Einde van blok 1", "End of block 1"), status=None):
@@ -268,14 +268,14 @@ b += subject(3, "Wat gecontroleerd is, en wat niet", "What is checked, and what 
     N("Wat", "What"), N("Status", "Status"),
     N("Lean accepteert alle vijf stellingen", "Lean accepts all five theorems"), N("door de auteurs gemeld; herhaald door onafhankelijke checkers (les 2.2)", "reported by the authors; repeated by independent checkers (lesson 2.2)"),
     N("De formele tekst is Mathlib's eigen uitspraak", "The formal text is Mathlib's own statement"), N("vergeleken door programma's en een tweede lezer", "compared by programs and a second reader"),
-    N("Het wiskundige argument en deze lessen", "The mathematical argument and these lessons"), N("nog niet door een mens gelezen", "not yet read by a human")))
+    N("Het wiskundige argument en deze lessen", "The mathematical argument and these lessons"), N("het argument is niet door referenten beoordeeld; deze lessen zijn door geen mens gelezen", "the argument has not been refereed; these lessons have been read by no human")))
 b += subject("✓", "Controleer jezelf", "Check yourself", quiz([
     ("Welke volgorde klopt?", "Which order is right?", "c",
      [("fout klein → sandwich → vijf stellingen", "error small → sandwich → five theorems"), ("vijf stellingen → sandwich → fout klein", "five theorems → sandwich → error small"), ("sandwich → fout klein → stelling 3 → vijf stellingen", "sandwich → error small → theorem 3 → five theorems")]),
     ("Waar begint de moeilijke wiskunde?", "Where does the hard mathematics begin?", "b",
      [("bij de spiegel", "at the mirror"), ("bij het plafond en de vloer (A, B, C)", "at the ceiling and floor (A, B, C)"), ("bij de quiz", "at the quiz")]),
     ("Is het bewijs door wiskundigen goedgekeurd?", "Has the proof been approved by mathematicians?", "a",
-     [("nee, nog niet gelezen", "no, not yet read"), ("ja, volledig", "yes, fully"), ("alleen voor ζ", "only for ζ")])]))
+     [("nee, niet door referenten beoordeeld", "no, not refereed"), ("ja, volledig", "yes, fully"), ("alleen voor ζ", "only for ζ")])]))
 lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("De hele route", "The whole route"),
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")

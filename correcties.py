@@ -4,6 +4,9 @@ A practice taken over from the Collatz course of the same author, where retracte
 Add new entries at the top of ENTRIES; never remove one."""
 
 ENTRIES = [
+    ("2026-12-16", "lessen 1.1 tot 1.5, 5.4, 5.5 en 6.4", "lessons 1.1 to 1.5, 5.4, 5.5 and 6.4",
+     "Op meerdere plekken stond dat geen wiskundige het argument heeft gelezen. Dat was overgenomen uit de stand van riemann-rev van eind november en is inmiddels te stellig: er bestaan uiteenzettingen door wiskundigen (W. D. Banks, arXiv 2612.09198; M. O. Rubinstein). Er staat nu wat ik wel kan onderbouwen: het argument is niet door referenten beoordeeld, en deze lessen zijn door geen mens gelezen.",
+     "In several places it said that no mathematician has read the argument. That was taken over from the state of riemann-rev in late November and is by now too strong: expositions by mathematicians exist (W. D. Banks, arXiv 2612.09198; M. O. Rubinstein). It now says what I can support: the argument has not been refereed, and these lessons have been read by no human."),
     ("2026-12-16", "lessen 3.1 en 3.2", "lessons 3.1 and 3.2",
      "Drie aangehaalde Lean-regels weken af van de bron. In les 3.2 had ik bij <code>star_inequality</code> de argumenten <code>{P} {D : Data P}</code> weggelaten en in de keten van ongelijkheden de tekens verfraaid; in les 3.1 stond een spatie te veel. Ze staan er nu letterlijk, en bij de ingekorte definitie in les 3.1 staat dat ze ingekort is. Gevonden door alle aangehaalde regels automatisch naast de bron te leggen.",
      "Three quoted Lean lines deviated from the source. In lesson 3.2 I had dropped the arguments <code>{P} {D : Data P}</code> of <code>star_inequality</code> and prettified the symbols in the chain of inequalities; in lesson 3.1 there was one space too many. They are now verbatim, and the abridged definition in lesson 3.1 says that it is abridged. Found by automatically laying all quoted lines beside the source."),
