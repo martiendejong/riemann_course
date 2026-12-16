@@ -224,8 +224,8 @@ def pages(N, GH, sentences):
         for j, (sn, se, dn, de, links, lean) in enumerate(DEEP[n], 1):
             more = " ".join('<a href="%s">%s</a>' % (h, N(a, b)) for h, a, b in links)
             src = " ".join('<a href="%s%s">%s</a>' % (GH, p, name) for p, name in lean)
-            parts.append('<details%s><summary><b>%d.%d</b> %s</summary><p>%s</p>%s%s</details>' % (
-                " open" if j == 1 else "", n, j, N("<b>" + sn + "</b>", "<b>" + se + "</b>"), N(dn, de),
+            parts.append('<details%s><summary><b>%d%s</b> %s</summary><p>%s</p>%s%s</details>' % (
+                " open" if j == 1 else "", n, "abcdefgh"[j - 1], N("<b>" + sn + "</b>", "<b>" + se + "</b>"), N(dn, de),
                 ('<p class="more">' + N("Uitleg: ", "Explanation: ") + more + '</p>') if more else "",
                 ('<p class="lean">' + N("In de Lean-bron: ", "In the Lean source: ") + src + '</p>') if src else ""))
         prev = '<a href="k%d.html">← %s</a>' % (n - 1, N("zin %d" % (n - 1), "sentence %d" % (n - 1))) if n > 1 else '<a href="kort.html">← %s</a>' % N("alle zeven zinnen", "all seven sentences")
