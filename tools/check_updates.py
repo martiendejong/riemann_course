@@ -8,7 +8,7 @@ Prints a short report; the run time is stored in tools/state.json (not committed
 Usage:  python tools/check_updates.py            # report and save the new state
         python tools/check_updates.py --no-save  # report only
 """
-import io, json, os, subprocess, sys, datetime
+import io, json, os, re, subprocess, sys, datetime, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, "state.json")
@@ -25,6 +25,29 @@ def gh(path, jq=None):
     if r.returncode != 0:
         return None
     return r.stdout.strip()
+
+
+ARXIV_QUERY = 'all:"Riemann hypothesis" AND (all:Lean OR all:Alpoge OR all:formalization)'
+
+
+def arxiv_since(since):
+    """New arXiv entries (id, date, title) published after `since` (ISO time). Titles only; nothing is read."""
+    url = "http://export.arxiv.org/api/query?" + urllib.parse.urlencode(
+        {"search_query": ARXIV_QUERY, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": "25"})
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "course-update-check"})
+        text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+    except Exception as ex:  # network trouble must not break the check
+        return None, str(ex)
+    rows = []
+    for e in re.findall(r"<entry>(.*?)</entry>", text, re.S):
+        pub = re.search(r"<published>(.*?)</published>", e).group(1)
+        if pub <= since:
+            continue
+        ident = re.search(r"<id>(.*?)</id>", e).group(1).rsplit("/", 1)[-1]
+        title = re.sub(r"\s+", " ", re.search(r"<title>(.*?)</title>", e, re.S).group(1)).strip()
+        rows.append("%s %s %s" % (pub[:10], ident, title[:150]))
+    return rows, None
 
 
 def main():
@@ -59,9 +82,18 @@ def main():
     if head and head != PIN:
         changed = True
         out.append("!! grh-lean head is no longer the pinned commit: %s (pin %s). Lessons refer to the pin." % (head[:8], PIN[:8]))
+    out.append("== arXiv (titles only) ==")
+    rows, err = arxiv_since(since)
+    if err:
+        out.append("(arXiv query failed: %s)" % err)
+    elif rows:
+        changed = True
+        out.append("NEW ON ARXIV:\n" + "\n".join(rows))
+    else:
+        out.append("nothing new")
     if not changed:
         out.append("NO CHANGES.")
-    print("\n".join(out))
+    sys.stdout.buffer.write(("\n".join(out) + "\n").encode("utf-8", "replace"))
     if save:
         json.dump({"since": now}, io.open(STATE, "w", encoding="utf-8"))
 
