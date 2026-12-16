@@ -95,8 +95,8 @@ var val=Math.exp(lg);prod*=val;
 document.getElementById('qout').innerHTML='<table class="nice"><tr><td>q</td><td>'+num+(den>1n?' / '+den:'')+'</td></tr><tr><td>log q</td><td>'+lg.toFixed(3)+'</td></tr>'+rows
 +'<tr><td>|q| \\u00b7 |q|<sub>2</sub> \\u00b7 |q|<sub>3</sub> \\u00b7 |q|<sub>5</sub> \\u00b7 |q|<sub>7</sub></td><td><b>'+prod.toFixed(6)+'</b></td></tr></table>';}
 document.addEventListener('DOMContentLoaded',qq);"""
-    L["l7-4"] = page("7.4", "l7-3.html", None,
+    L["l7-4"] = page("7.4", "l7-3.html", "l7-5.html",
         ("Stelling A van binnen: grootte min deelbaarheid", "Inside theorem A: size minus divisibility"),
         ("Waar de priemgetallen het bewijs binnenkomen: deelbaarheid wordt weggedeeld, en het niveau betaalt het overschot.", "Where the primes enter the proof: divisibility is divided out, and the level pays the excess."),
-        b, js, end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=status)
+        b, js, end=("Volgende: de eerste hoogtegrens onder stelling C", "Next: the first height bound under theorem C"), status=status)
     return L

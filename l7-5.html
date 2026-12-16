@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 7.5 · Stelling C: de eerste hoogtegrens</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <a href="k6.html"><span class="nl">zin 6</span><span class="en">sentence 6</span></a> › <b>7.5</b></div>
+    <h1 class="nl">Stelling C: de eerste hoogtegrens</h1><h1 class="en">Theorem C: the first height bound</h1>
+    <p class="lead nl">Hoe klein volume en kleine noemers samen de verhouding van twee volumes begrenzen: aanvullen, grove rijen, Hadamard en één determinant.</p><p class="lead en">How small volume and small denominators together bound the ratio of two volumes: completing, crude rows, Hadamard and one determinant.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs van de Riemann-hypothese, en niet door een mens nagekeken. Deze les vertelt stap voor stap na hoe de gepinde Lean-bron (commit <code>72fead1</code>) de eerste van de twee hoogtegrenzen onder stelling C krijgt. Het bewijs is compact en lastig; ik volg welke vier bouwstenen het gebruikt en wat elk bijdraagt, uit hun uitspraken en toelichting. De termen van het bewijs heb ik niet een voor een gevolgd, en de slotboekhouding heb ik niet nagerekend. Door AI geschreven.</p>
+    <p class="en">Not a proof of the Riemann hypothesis, and not checked by a human. This lesson retells step by step how the pinned Lean source (commit <code>72fead1</code>) obtains the first of the two height bounds under theorem C. The proof is compact and hard; I follow which four ingredients it uses and what each contributes, from their statements and docstrings. I did not follow the terms of the proof one by one, and I did not recompute the final bookkeeping. Written by AI.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat er bewezen moet worden</span><span class="en">What has to be proved</span></h2>
+    <p class="nl">Les 7.2 gebruikte twee hoogtegrenzen als gegeven. Dit is de eerste: de verhouding ‘volume na een twist’ gedeeld door ‘volume zonder twist’ heeft hoogte hoogstens <i>V</i> + 2<i>δ</i> + <i>D</i> · <i>b</i>. Hier komen de aannames van stelling C binnen: de familie heeft klein volume (<i>V</i>) en kleine noemers (index <i>δ</i>). De vraag is waarom die twee samen de verhouding begrenzen.</p>
+    <p class="en">Lesson 7.2 used two height bounds as given. This is the first: the ratio ‘volume after a twist’ divided by ‘volume without twist’ has height at most <i>V</i> + 2<i>δ</i> + <i>D</i> · <i>b</i>. This is where the hypotheses of theorem C enter: the family has small volume (<i>V</i>) and small denominators (index <i>δ</i>). The question is why those two together bound the ratio.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L36-L59">LongForms.lean, regels 36 tot 59</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L36-L59">LongForms.lean, lines 36 to 59</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Bouwsteen 1: aanvullen tot een basis</span><span class="en">Ingredient 1: completing to a basis</span></h2>
+    <pre>/-- In a finite-dimensional complex vector space V, a linearly independent family y of n vectors
+extends to a basis by adding finitely many members of a spanning set S. -/</pre><p class="nl">De familie telt <i>n</i> vormen, maar de ruimte heeft <i>D</i> dimensies. Een volume van alle rijen vraagt een <b>volledige basis</b>. Het bewijs vult de familie dus aan met <i>k</i> = <i>D</i> − <i>n</i> hulpvormen. Omdat de familie al bijna volledig is, zijn dat er weinig: hoogstens het deel 4/<i>b</i>² van <i>D</i>.</p>
+    <p class="en">The family has <i>n</i> forms, but the space has <i>D</i> dimensions. A volume of all rows requires a <b>complete basis</b>. So the proof completes the family with <i>k</i> = <i>D</i> − <i>n</i> auxiliary forms. Because the family is already almost complete, these are few: at most the share 4/<i>b</i>² of <i>D</i>.</p><pre>  -- the basis: `z a` is the good part of the auxiliary form `ψ a`</pre><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L113-L115">OneDeterminant.lean, regels 113 tot 115</a> · letterlijk aangehaald</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L113-L115">OneDeterminant.lean, lines 113 to 115</a> · quoted verbatim</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Bouwsteen 2: grove rijen</span><span class="en">Ingredient 2: crude rows</span></h2>
+    <p class="nl">Waar komen die hulpvormen vandaan? Uit een aparte stelling, <code>crude_rows</code>. In mijn woorden: de rijen worden opgespannen door vormen waarvan de getwiste liften <b>geheel</b> zijn (na vermenigvuldigen met één vaste factor) en waarvan de grootte hoogstens exp(<i>x</i>₁² · <i>b</i>²) is. Dat is een reusachtige grens, vandaar ‘grof’. De toelichting vat het zo samen:</p>
+    <p class="en">Where do those auxiliary forms come from? From a separate theorem, <code>crude_rows</code>. In my words: the rows are spanned by forms whose twisted lifts are <b>integral</b> (after multiplying by one fixed factor) and whose size is at most exp(<i>x</i>₁² · <i>b</i>²). That is an enormous bound, hence ‘crude’. The docstring sums it up like this:</p><pre>Crude rows: integral twisted lifts and bounded conjugates. -/</pre><p class="nl caption">Net als in les 3.10 is grof hier goed genoeg: de grove vormen vullen maar een minuscuul deel van de dimensies.</p>
+    <p class="en caption">As in lesson 3.10, crude is good enough here: the crude forms fill only a tiny share of the dimensions.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean#L186-L194">CrudeRows.lean, regels 186 tot 194</a> · zelf gelezen; het bewijs ervan niet gevolgd</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean#L186-L194">CrudeRows.lean, lines 186 to 194</a> · read by me; its proof not followed</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Bouwsteen 3: het volume van de aangevulde basis</span><span class="en">Ingredient 3: the volume of the completed basis</span></h2>
+    <pre>/-- Adjoining k forms of squared norm at most e^β at σ to a family of squared covolume at most
+e^V gives squared covolume at most e^(V + kβ). -/</pre><p class="nl">De familie had volume hoogstens e<sup><i>V</i></sup> (dat is de aanname van stelling C). Voeg er <i>k</i> vormen bij van grootte hoogstens e<sup><i>β</i></sup>, en het volume groeit hoogstens tot e<sup><i>V</i> + <i>k</i><i>β</i></sup>. Dit is weer de ongelijkheid van Hadamard uit les 7.3, nu voor het aanvullen.</p>
+    <p class="en">The family had volume at most e<sup><i>V</i></sup> (that is the hypothesis of theorem C). Add <i>k</i> forms of size at most e<sup><i>β</i></sup>, and the volume grows to at most e<sup><i>V</i> + <i>k</i><i>β</i></sup>. This is again Hadamard's inequality from lesson 7.3, now for the completion.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean#L235-L238">LevelForms.lean, regels 235 tot 238</a> · letterlijk aangehaald</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean#L235-L238">LevelForms.lean, lines 235 to 238</a> · quoted verbatim</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Bouwsteen 4: één determinant</span><span class="en">Ingredient 4: one determinant</span></h2>
+    <pre>  -- size and completion; the matrices of the index, extended by the scalar of the auxiliary forms</pre><p class="nl">Nu de kern, een lemma dat de bron ‘one determinant’ noemt. Het gaat over één basis die op twee manieren wordt gelift: zonder twist en met twist. Het lemma zegt, in mijn woorden: als (1) het volume zonder twist klein is, hoogstens e<sup><i>α</i></sup>, en (2) de basis bij elk priemgetal met een matrix kan worden omgezet in <b>gehele</b> getwiste liften, waarbij die matrix weinig deelbaarheid kost (opgeteld hoogstens <i>δ</i>), dan heeft de verhouding van de twee volumes hoogte hoogstens</p>
+    <p class="en">Now the core, a lemma the source calls ‘one determinant’. It is about one basis lifted in two ways: without twist and with twist. The lemma says, in my words: if (1) the volume without twist is small, at most e<sup><i>α</i></sup>, and (2) at each prime the basis can be converted by a matrix into <b>integral</b> twisted lifts, where that matrix costs little divisibility (added up at most <i>δ</i>), then the ratio of the two volumes has height at most</p><pre>squared-volume ratios of u (θ ι) to u o have height ≤ α + 2δ + kg. -/</pre><p class="nl">Zo vallen de stukken op hun plek. De <b>index</b> uit stelling A is precies zo'n matrix per priemgetal: hij meet hoeveel deelbaarheid het kost om de familie geheel te maken, en komt hier met een factor 2 terug omdat het om een volume in het kwadraat gaat. De grove rijen zijn al geheel, op hun ene vaste factor na; dat is de term <i>k</i> · <i>g</i>.</p>
+    <p class="en">This is how the pieces fall into place. The <b>index</b> from theorem A is exactly such a matrix per prime: it measures how much divisibility it costs to make the family integral, and it returns here with a factor 2 because this is about a squared volume. The crude rows are already integral, up to their one fixed factor; that is the term <i>k</i> · <i>g</i>.</p><p class="nl caption">Waarom zo'n lemma waar is, als vuistregel in één zin: het volume van een stel gehele vormen is zelf een geheel getal, en van een geheel getal weet je bij elk priemgetal dat het niet ‘groter dan 1’ is. Dat is weer het idee van les 6.1. Het bewijs van het lemma heb ik niet gevolgd.</p>
+    <p class="en caption">Why such a lemma holds, as a rule of thumb in one sentence: the volume of a set of integral forms is itself an integer, and of an integer you know at each prime that it is not ‘larger than 1’. That is again the idea of lesson 6.1. I have not followed the proof of the lemma.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L123-L129">OneDeterminant.lean, regels 123 tot 129</a> · de laatste regel van de toelichting letterlijk aangehaald; de samenvatting is mijn lezing</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/OneDeterminant.lean#L123-L129">OneDeterminant.lean, lines 123 to 129</a> · the last line of the docstring quoted verbatim; the summary is my reading</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">6</span><span class="nl">De som</span><span class="en">The sum</span></h2>
+    <p class="nl">Tel op: <i>α</i> is <i>V</i> plus <i>k</i> keer de grove grootte; daar komt 2<i>δ</i> bij en <i>k</i> · <i>g</i>. Alle termen met <i>k</i> zijn ‘weinig dimensies maal een grove grens’. De laatste regels van het bewijs laten zien dat die samen hoogstens <i>D</i> · <i>b</i> zijn. Die boekhouding heb ik niet nagerekend. Er blijft:</p>
+    <p class="en">Add up: <i>α</i> is <i>V</i> plus <i>k</i> times the crude size; to that come 2<i>δ</i> and <i>k</i> · <i>g</i>. All terms with <i>k</i> are ‘few dimensions times a crude bound’. The last lines of the proof show that together they are at most <i>D</i> · <i>b</i>. I have not recomputed that bookkeeping. What remains:</p><p style="text-align:center"><b><i>V</i> + 2<i>δ</i> + <i>D</i> · <i>b</i></b></p><p class="nl">Dat is de grens die les 7.2 gebruikte. Van de keten rond stelling C is nu gevolgd: de slotzet (7.2) regel voor regel, en deze eerste hoogtegrens stap voor stap. De tweede hoogtegrens, die alleen over de twists en de keten van liften gaat, en de stellingen over grove rijen en over één determinant staan nog als gegeven.</p>
+    <p class="en">That is the bound lesson 7.2 used. Of the chain around theorem C, what has now been followed: the final move (7.2) line by line, and this first height bound step by step. The second height bound, which is only about the twists and the chain of lifts, and the theorems on crude rows and on one determinant, still stand as given.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Waarom moet de familie worden aangevuld?</span><span class="en">Why does the family have to be completed?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">omdat ze te groot is</span><span class="en">because it is too large</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">omdat een volume van alle rijen een volledige basis vraagt</span><span class="en">because a volume of all rows requires a complete basis</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">omdat de twists dat eisen</span><span class="en">because the twists demand it</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom mogen de hulpvormen grof zijn?</span><span class="en">Why may the auxiliary forms be crude?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">omdat het er maar weinig zijn: hoogstens het deel 4/b² van de dimensies</span><span class="en">because there are only few of them: at most the share 4/b² of the dimensions</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">omdat ze niet meetellen</span><span class="en">because they do not count</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">omdat ze klein zijn</span><span class="en">because they are small</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waar komt de 2δ vandaan?</span><span class="en">Where does the 2δ come from?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">uit de twee hoogtegrenzen</span><span class="en">from the two height bounds</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">uit de factor 2 in 2√x</span><span class="en">from the factor 2 in 2√x</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">uit de index, die dubbel telt omdat het om een volume in het kwadraat gaat</span><span class="en">from the index, which counts double because this is about a squared volume</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l7-4.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>
