@@ -217,7 +217,7 @@ DEEP = {
         ("Wat mensen ermee deden", "What people did with it",
          "Wiskundigen hebben uiteenzettingen geschreven, en er zijn projecten die het bewijs in gewone wiskundige taal uitschrijven of het nalezen verdelen. Geen tijdschrift of referent heeft het beoordeeld.",
          "Mathematicians have written expositions, and there are projects that write the proof out in ordinary mathematical language or divide the reading. No journal or referee has assessed it.",
-         [L("5.4", "wat er bestaat en hoe je bijdraagt", "what exists and how to contribute"), L("2.6", "zo volg je het zelf", "how to follow it yourself")],
+         [L("5.4", "wat er bestaat en hoe je bijdraagt", "what exists and how to contribute"), ("wegwijzer.html", "de wegwijzer: waar staat wat in elk project", "the signpost: what is where in each project"), L("2.6", "zo volg je het zelf", "how to follow it yourself")],
          []),
         ("Hoe betrouwbaar deze cursus is", "How reliable this course is",
          "Deze cursus is door AI geschreven en door geen wiskundige nagelezen. Een leesronde langs de artikelen vond ruim twintig fouten, die zijn hersteld en op de correctiepagina staan. Reken erop dat er meer zijn.",
