@@ -281,8 +281,9 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block3, block3b, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, glossary, kaart, correcties
+import block2, block2b, block3, block3b, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, glossary, kaart, correcties
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -316,7 +317,8 @@ def idx():
           ("l2-3.html", "2.3", "De discussie over een altijd-ware voorwaarde", "The debate about an always-true condition"),
           ("l2-4.html", "2.4", "Is er een cirkelredenering?", "Is there a circular argument?"),
           ("l2-5.html", "2.5", "Waarop leunt het bewijs?", "What does the proof lean on?"),
-          ("l2-6.html", "2.6", "Zo volg je het zelf", "How to follow it yourself")]
+          ("l2-6.html", "2.6", "Zo volg je het zelf", "How to follow it yourself"),
+          ("l2-7.html", "2.7", "Zelf controleren, in vijf treden", "Checking it yourself, in five rungs")]
     b3 = [("l3-1.html", "3.1", "De gegevens: het toneel", "The data: setting the stage"),
           ("l3-2.html", "3.2", "De spil van het bewijs", "The spine of the proof"),
           ("l3-3.html", "3.3", "A, B en C zoals ze er staan", "A, B and C as stated"),

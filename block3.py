@@ -55,7 +55,7 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
 function g(n){return n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,' ');}
 document.getElementById('dx').textContent=g(k);document.getElementById('d1').textContent=g(k*1000000);document.getElementById('d2').textContent=g(k*1000000000000);}
 document.addEventListener('DOMContentLoaded',scales);"""
-    L["l3-1"] = page("3.1", "l2-6.html", "l3-2.html",
+    L["l3-1"] = page("3.1", "l2-7.html", "l3-2.html",
         ("De gegevens: het toneel", "The data: setting the stage"),
         ("Welke getallen en schalen het bewijs vastlegt voor het echt begint.", "Which numbers and scales the proof fixes before it really starts."),
         b, js, end=("Volgende: de spil van het bewijs", "Next: the spine of the proof"), status=STATUS3)

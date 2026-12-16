@@ -240,8 +240,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
          [("het oorspronkelijke archief en de compacte editie verschillen", "the original archive and the compact edition differ"), ("omdat het zo hoort", "because that is how it is done"), ("omdat versies er mooi uitzien", "because versions look nice")]),
         ("Wat doet deze cursus niet?", "What does this course not do?", "c",
          [("uitleggen", "explain"), ("vragen stellen", "pose questions"), ("als referent het bewijs goedkeuren", "approve the proof as a referee")])]))
-    L["l2-6"] = page("2.6", "l2-5.html", "l3-1.html",
+    L["l2-6"] = page("2.6", "l2-5.html", "l2-7.html",
         ("Zo volg je het zelf", "How to follow it yourself"),
         ("Vijf vragen om elke bewering te toetsen, en waar je wat vindt.", "Five questions to test any claim, and where to find what."),
-        b, "", end=("Volgende: blok 3, de schatting", "Next: block 3, the estimate"), status=STATUS2)
+        b, "", end=("Volgende: zelf controleren", "Next: checking it yourself"), status=STATUS2)
     return L
