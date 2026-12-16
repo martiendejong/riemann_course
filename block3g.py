@@ -84,7 +84,7 @@ if(isNaN(q)||q<1){o.textContent='';return;}
 var Q=BigInt(q),N0=18480n*Q,c=9240n*Q-1n,sq=(c*c)%N0;
 o.innerHTML='<table class="nice"><tr><td>N₀ = 18480 · q</td><td>'+N0+'</td></tr><tr><td>c = 9240 · q − 1</td><td>'+c+'</td></tr><tr><td>c² mod N₀</td><td><b>'+sq+'</b> '+(sq===1n?'✓':'✗')+'</td></tr></table>';}
 document.addEventListener('DOMContentLoaded',function(){epsg();unit();});"""
-    L["l3-11"] = page("3.11", "l3-10.html", "l4-1.html",
+    L["l3-11"] = page("3.11", "l3-10.html", "l3-12.html",
         ("De eindstelling, regel voor regel", "The final theorem, line by line"),
         ("Hoe de Lean-tekst de stukken aan elkaar zet: de keuze van ε, een grotere modulus, het criterium en de grens.", "How the Lean text puts the pieces together: the choice of ε, a larger modulus, the criterion and the bound."),
         b, js, end=("Volgende: blok 4, de prijs van deelbaarheid", "Next: block 4, the price of divisibility"), status=status)

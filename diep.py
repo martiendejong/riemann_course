@@ -8,7 +8,7 @@ statements and docstrings, not proofs. Nothing here says that the Riemann hypoth
 
 # lesson id -> sentence it belongs to (used for the breadcrumb on lesson pages)
 LESSON_OF = {}
-for _n, _ids in ((1, "l1-1 l1-2"), (2, "l1-3 l2-5 l3-11"), (3, "l1-4 l3-1 l3-3 l3-4 l3-5 l3-6 l3-7 l3-8 l6-1 l6-2 l6-3 l6-4"),
+for _n, _ids in ((1, "l1-1 l1-2"), (2, "l1-3 l2-5 l3-11 l3-12"), (3, "l1-4 l3-1 l3-3 l3-4 l3-5 l3-6 l3-7 l3-8 l6-1 l6-2 l6-3 l6-4"),
                  (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5"),
                  (7, "l2-1 l2-2 l2-3 l2-4 l2-6 l2-7 l5-1 l5-4")):
     for _i in _ids.split():
@@ -67,7 +67,7 @@ DEEP = {
         ("Waarom één kant genoeg is", "Why one side is enough",
          "Dat komt door een lemma van Landau. Het vraagt dat storende bijdragen één teken hebben. De nulpunten van de ‘twists’ met <i>d</i> hebben het verkeerde teken; daarom kiest het lemma een <i>d</i> waarvoor die twists in het relevante gebied geen nulpunt hebben. Dat zo'n <i>d</i> bestaat komt uit een stelling over hoe zelden zulke nulpunten voorkomen; de bron verwijst daarvoor naar werk van Jutila uit 1975.",
          "That is due to a lemma of Landau. It asks that disturbing contributions have one sign. The zeros of the ‘twists’ by <i>d</i> have the wrong sign; so the lemma chooses a <i>d</i> for which those twists have no zero in the relevant region. That such a <i>d</i> exists comes from a theorem on how rarely such zeros occur; for it the source refers to work of Jutila from 1975.",
-         [L("2.5", "waarop leunt het bewijs", "what the proof leans on")],
+         [L("3.12", "het criterium van binnen", "inside the criterion"), L("2.5", "waarop leunt het bewijs", "what the proof leans on")],
          [("Lib/Analytic/Landau/PolarLandau.lean#L88", "IsPolar.landau"), ("Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L193", "exists_entireL_quadTwist_ne_zero"), ("Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L147", "zero_density_quadTwist")]),
         ("De grens die het bewijs levert", "The bound the proof delivers",
          "De rest van het bewijs dient om precies zo'n bovengrens te leveren: de restfout is hoogstens <i>x</i> tot de macht 8<i>ε</i> − ½, voor elke kleine <i>ε</i>. Daarmee kom je willekeurig dicht bij de lijn ½.",

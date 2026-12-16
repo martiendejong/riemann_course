@@ -9,7 +9,7 @@ Banks follows the readable edition, so his Lean names and constants differ from 
 # topic nl, topic en, [(href, label)], [(lean path, name)], banks nl, banks en, rr nl, rr en, breakdown nl, breakdown en
 ROWS = [
     ("Het criterium: een bovengrens geeft geen nulpunt", "The criterion: an upper bound gives no zero",
-     [("l1-3.html", "1.3"), ("l2-5.html", "2.5"), ("k2.html", "zin 2")], [("New/Endgame/OneSidedCriterion.lean#L23-L30", "entireL_ne_zero_of_primeError_le")],
+     [("l1-3.html", "1.3"), ("l3-12.html", "3.12"), ("l2-5.html", "2.5"), ("k2.html", "zin 2")], [("New/Endgame/OneSidedCriterion.lean#L23-L30", "entireL_ne_zero_of_primeError_le")],
      "§3: lemma 3.1 en propositie 3.2", "§3: Lemma 3.1 and Proposition 3.2", "stelling 3.7; §4", "Theorem 3.7; §4", "vak 7 (stelling 1)", "box 7 (theorem 1)"),
     ("De gewichten en de restterm", "The weights and the remainder",
      [("l1-3.html", "1.3"), ("k2.html", "zin 2")], [("New/Endgame/PrimeError.lean#L23-L39", "lambdaClass, primeError")],

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.12 · Het criterium van binnen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <a href="k2.html"><span class="nl">zin 2</span><span class="en">sentence 2</span></a> › <b>3.12</b></div>
+    <h1 class="nl">Het criterium van binnen</h1><h1 class="en">Inside the criterion</h1>
+    <p class="lead nl">De drie bouwstenen van het eenzijdige criterium: de priemsom kent de nulpunten, het lemma van Landau, en een priemgetal waarvoor de twists zwijgen.</p><p class="lead en">The three ingredients of the one-sided criterion: the prime sum knows the zeros, Landau's lemma, and a prime for which the twists are silent.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs van de Riemann-hypothese, en niet door een mens nagekeken. Deze les kijkt in het criterium uit les 1.3: welke drie bouwstenen het bewijs aanroept en in welke volgorde (gepinde bron, commit <code>72fead1</code>). De bouwstenen zelf zijn als gegeven genomen. De laatste regels van het Lean-bewijs zijn één lange automatische vereenvoudiging die ik niet heb gevolgd; de uitleg over de tekens is mijn eigen lezing van de formule. Door AI geschreven.</p>
+    <p class="en">Not a proof of the Riemann hypothesis, and not checked by a human. This lesson looks inside the criterion from lesson 1.3: which three ingredients the proof calls and in what order (pinned source, commit <code>72fead1</code>). The ingredients themselves are taken as given. The last lines of the Lean proof are one long automatic simplification that I did not follow; the explanation of the signs is my own reading of the formula. Written by AI.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat het criterium belooft</span><span class="en">What the criterion promises</span></h2>
+    <p class="nl">Les 3.11 gebruikte het criterium als een doos: stop er een bovengrens voor de priemsom in, en er komt ‘geen nulpunt rechts van <i>β</i>’ uit. In de bron is het bewijs van het criterium negen regels. Die regels roepen drie bouwstenen aan. Deze les loopt ze langs.</p>
+    <p class="en">Lesson 3.11 used the criterion as a box: put in an upper bound for the prime sum, and ‘no zero to the right of <i>β</i>’ comes out. In the source the proof of the criterion is nine lines. Those lines call three ingredients. This lesson walks through them.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L23-L36">OneSidedCriterion.lean, regels 23 tot 36</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L23-L36">OneSidedCriterion.lean, lines 23 to 36</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Bouwsteen 1: de priemsom kent de nulpunten</span><span class="en">Ingredient 1: the prime sum knows the zeros</span></h2>
+    <pre>lemma isPolar_primeError (hd : d % 8 = 7) (h : M.Coprime d) : IsPolar (primeError d M ·.exp) fun s ↦
+    (∑ ξ, (analyticOrderNatAt (@entireL M _ ξ) s - analyticOrderNatAt (entireL (quadTwist ξ d))
+  s : ℂ)) / φ M / (s * (1 - s)) := by</pre><p class="nl">In woorden: maak van de restfout een functie van een complex getal <i>s</i> (een soort gemiddelde over alle <i>x</i>). Die functie heeft ‘polen’, punten waar ze oneindig wordt, en de sterkte van de pool in <i>s</i> (het residu) is:</p>
+    <p class="en">In words: turn the remainder into a function of a complex number <i>s</i> (a kind of average over all <i>x</i>). That function has ‘poles’, points where it becomes infinite, and the strength of the pole at <i>s</i> (the residue) is:</p><p style="text-align:center">[ <span class="nl">aantal nulpunten van de gewone L-functies in <i>s</i></span><span class="en">number of zeros of the plain L-functions at <i>s</i></span> <b>−</b> <span class="nl">aantal nulpunten van de twists in <i>s</i></span><span class="en">number of zeros of the twists at <i>s</i></span> ] / ( φ(<i>M</i>) · <i>s</i> · (1 − <i>s</i>) )</p><p class="nl">Dit is de precieze vorm van ‘priemgetallen en nulpunten zijn dezelfde boekhouding’. Let op het <b>minteken</b>: de twists tellen met het omgekeerde teken. Dat komt van de factor 1 − χ<sub><i>d</i></sub> in de gewichten (les 1.3).</p>
+    <p class="en">This is the precise form of ‘primes and zeros are the same bookkeeping’. Note the <b>minus sign</b>: the twists count with the opposite sign. That comes from the factor 1 − χ<sub><i>d</i></sub> in the weights (lesson 1.3).</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L66-L71">PrimeError.lean, regels 66 tot 71</a> · letterlijk aangehaald; de formule in woorden is mijn weergave</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/PrimeError.lean#L66-L71">PrimeError.lean, lines 66 to 71</a> · quoted verbatim; the formula in words is my rendering</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Bouwsteen 2: het lemma van Landau</span><span class="en">Ingredient 2: Landau's lemma</span></h2>
+    <pre>lemma IsPolar.landau {r} (h : IsPolar E r) {β : ℝ} (hβ : 0 &lt; β) (hr : ∀ x, β &lt; x → 0 ≤ (r x).re)
+    (hw : ∀ᶠ v in atTop, E v ≤ ((β - 1) * v).exp) {ρ} (hρ : β &lt; ρ.re) : r ρ = 0 := by</pre><p class="nl">In woorden. Stel twee dingen: (1) op de <b>reële</b> punten rechts van <i>β</i> is het residu niet negatief, en (2) de functie zelf is van boven begrensd door <i>x</i><sup><i>β</i>−1</sup>. Dan is het residu <b>nul in elk punt</b> rechts van <i>β</i>, ook in de niet-reële.</p>
+    <p class="en">In words. Suppose two things: (1) at the <b>real</b> points to the right of <i>β</i> the residue is not negative, and (2) the function itself is bounded from above by <i>x</i><sup><i>β</i>−1</sup>. Then the residue is <b>zero at every point</b> to the right of <i>β</i>, the non-real ones too.</p><p class="nl">Dit is waarom één kant genoeg is: eis (2) is alleen een bovengrens. De prijs is eis (1), een voorwaarde op het teken. En daar zit het minteken van bouwsteen 1 in de weg: een nulpunt van een twist op de reële as zou het residu negatief maken.</p>
+    <p class="en">This is why one side is enough: requirement (2) is only an upper bound. The price is requirement (1), a condition on the sign. And there the minus sign of ingredient 1 is in the way: a zero of a twist on the real axis would make the residue negative.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L84-L89">PolarLandau.lean, regels 84 tot 89</a> · letterlijk aangehaald. De bron noemt dit ‘Known result: Landau's lemma on Dirichlet integrals of one sign’.</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L84-L89">PolarLandau.lean, lines 84 to 89</a> · quoted verbatim. The source calls this ‘Known result: Landau's lemma on Dirichlet integrals of one sign’.</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Bouwsteen 3: een priemgetal waarvoor de twists zwijgen</span><span class="en">Ingredient 3: a prime for which the twists are silent</span></h2>
+    <pre>  let ⟨d, e, hZ⟩ := exists_entireL_quadTwist_ne_zero |ρ.im| hβ ha (by grind)</pre><p class="nl">Dit is de eerste regel van het bewijs. Er is een priemgetal <i>d</i> in de klasse waarvoor <b>geen enkele twist</b> een nulpunt heeft in het gebied rechts van <i>β</i> tot op de hoogte van <i>ρ</i>, het punt waar we een nulpunt willen uitsluiten. Voor die <i>d</i> valt de tweede term in het residu daar weg, en is het minteken onschadelijk.</p>
+    <p class="en">This is the first line of the proof. There is a prime <i>d</i> in the class for which <b>no twist at all</b> has a zero in the region to the right of <i>β</i> up to the height of <i>ρ</i>, the point where we want to exclude a zero. For that <i>d</i> the second term in the residue vanishes there, and the minus sign is harmless.</p><p class="nl">Hier zie je waarom het criterium de grens voor <b>elk</b> priemgetal van de klasse vraagt: welke <i>d</i> gekozen wordt hangt af van de hoogte van <i>ρ</i>. Dat zo'n <i>d</i> bestaat komt uit een telling: slechts weinig priemgetallen hebben een twist met een nulpunt in zo'n gebied. De bron verwijst daarvoor naar een artikel van Jutila uit 1975; volgens het artikel van riemann-rev is dit de plek waar een onafhankelijke controle van het analytische deel zou moeten beginnen (les 2.5).</p>
+    <p class="en">Here you see why the criterion asks for the bound for <b>every</b> prime of the class: which <i>d</i> is chosen depends on the height of <i>ρ</i>. That such a <i>d</i> exists comes from a count: only few primes have a twist with a zero in such a region. For that the source refers to a paper by Jutila from 1975; according to the riemann-rev paper this is the place where an independent check of the analytic part should begin (lesson 2.5).</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L189-L196">ZeroFreeTwist.lean, regels 189 tot 196</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L189-L196">ZeroFreeTwist.lean, lines 189 to 196</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">De drie samen</span><span class="en">The three together</span></h2>
+    <ol><li><span class="nl">Kies <i>d</i> met bouwsteen 3: rechts van <i>β</i>, tot de hoogte van <i>ρ</i>, hebben de twists geen nulpunten.</span><span class="en">Choose <i>d</i> with ingredient 3: to the right of <i>β</i>, up to the height of <i>ρ</i>, the twists have no zeros.</span></li><li><span class="nl">Controleer eis (1) van Landau op de reële punten. Tussen <i>β</i> en 1 is <i>s</i> · (1 − <i>s</i>) positief en telt de teller alleen gewone nulpunten: het residu is niet negatief.</span><span class="en">Check Landau's requirement (1) at the real points. Between <i>β</i> and 1 the product <i>s</i> · (1 − <i>s</i>) is positive and the numerator counts only plain zeros: the residue is not negative.</span></li><li><span class="nl">Eis (2) is precies de aanname van het criterium: de restfout is hoogstens <i>x</i><sup><i>β</i>−1</sup>.</span><span class="en">Requirement (2) is exactly the assumption of the criterion: the remainder is at most <i>x</i><sup><i>β</i>−1</sup>.</span></li><li><span class="nl">Landau geeft: het residu in <i>ρ</i> is nul. De twists dragen daar niets bij (stap 1), dus het aantal gewone nulpunten in <i>ρ</i> is nul. Geen nulpunt in <i>ρ</i>.</span><span class="en">Landau gives: the residue at <i>ρ</i> is zero. The twists contribute nothing there (step 1), so the number of plain zeros at <i>ρ</i> is zero. No zero at <i>ρ</i>.</span></li></ol><p class="nl">Probeer het teken van de noemer op de reële as:</p>
+    <p class="en">Try the sign of the denominator on the real axis:</p><div class="figure"><div class="controls"><label>s = <input id="ss" type="range" min="50" max="200" value="80" oninput="sgn()"> <b id="ssv"></b></label></div>
+        <p id="sout" class="caption"></p></div><p class="nl caption">Stap 2 en het geval rechts van 1 (waar de noemer negatief is en de L-functies geen nulpunten hebben) zijn mijn lezing van hoe de tekens uitkomen. In het Lean-bewijs zit dit in de laatste regels, een automatische vereenvoudiging met een lange lijst hulpfeiten, die ik niet stap voor stap heb gevolgd.</p>
+    <p class="en caption">Step 2 and the case to the right of 1 (where the denominator is negative and the L-functions have no zeros) are my reading of how the signs come out. In the Lean proof this is in the last lines, an automatic simplification with a long list of auxiliary facts, which I have not followed step by step.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">6</span><span class="nl">Waar de top nu staat</span><span class="en">Where the top now stands</span></h2>
+    <p class="nl">Met deze les is elke schakel van de top ten minste naverteld uit de bron: het criterium (deze les), de eindstelling (les 3.11), de grens voor de priemsom (les 3.9) en de hoofdongelijkheid (les 3.10). Twee daarvan zijn regel voor regel gevolgd. Wat als gegeven is genomen: het lemma van Landau, de telling voor de twists, en de stellingen A, B en C.</p>
+    <p class="en">With this lesson every link of the top has at least been retold from the source: the criterion (this lesson), the final theorem (lesson 3.11), the bound for the prime sum (lesson 3.9) and the main inequality (lesson 3.10). Two of them have been followed line by line. What is taken as given: Landau's lemma, the count for the twists, and theorems A, B and C.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat staat er in de teller van het residu?</span><span class="en">What is in the numerator of the residue?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">het aantal priemgetallen tot x</span><span class="en">the number of primes up to x</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">gewone nulpunten min nulpunten van de twists</span><span class="en">plain zeros minus zeros of the twists</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">alleen de nulpunten van de twists</span><span class="en">only the zeros of the twists</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom moet d zorgvuldig gekozen worden?</span><span class="en">Why must d be chosen carefully?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">omdat een nulpunt van een twist het residu het verkeerde teken zou geven</span><span class="en">because a zero of a twist would give the residue the wrong sign</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">omdat d anders te groot wordt</span><span class="en">because d would become too large otherwise</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">omdat Lean dat eist</span><span class="en">because Lean demands it</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat levert het lemma van Landau op?</span><span class="en">What does Landau's lemma deliver?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">een ondergrens voor de priemsom</span><span class="en">a lower bound for the prime sum</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">een nulpunt rechts van β</span><span class="en">a zero to the right of β</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">dat het residu nul is in elk punt rechts van β</span><span class="en">that the residue is zero at every point to the right of β</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-11.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l4-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function sgn(){var v=parseInt(document.getElementById('ss').value,10),s=v/100;document.getElementById('ssv').textContent=s.toFixed(2);
+var p=s*(1-s),o=document.getElementById('sout');
+var nl=p>0?'positief: een gewoon nulpunt hier zou een positief residu geven':(p<0?'negatief, maar rechts van 1 hebben de L-functies geen nulpunten: het residu is daar nul':'nul');
+var en=p>0?'positive: a plain zero here would give a positive residue':(p<0?'negative, but to the right of 1 the L-functions have no zeros: the residue is zero there':'zero');
+o.innerHTML='s · (1 − s) = '+p.toFixed(4)+' → <span class="nl">'+nl+'</span><span class="en">'+en+'</span>';}
+document.addEventListener('DOMContentLoaded',sgn);
+</script>
+</body>
+</html>
