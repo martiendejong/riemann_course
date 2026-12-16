@@ -37,7 +37,7 @@ def build(N, P, GH):
          "Een ondergrens: zulke vormen kunnen niet klein zijn.", "A lower limit: such forms cannot be small.",
          a("New/Endgame/LongForms.lean#L63", "Data.integral_forms_long"),
          "p-adische groottes, hoogten en de productformule; de theta-correspondentie", "p-adic sizes, heights and the product formula; the theta correspondence",
-         les("3.3", "3.4")),
+         les("3.3", "3.4", "3.8")),
         ("W", "#a74", "De twists", "The twists", "9,3 %", "9.3%",
          "Galois-representaties bij de vormen (onderdeel ‘Galois-representaties’).", "Galois representations for the forms (the part ‘Galois representations’).",
          "Voor elk priemgetal en elke vergelijking een twist waarvan de eerste m machten weinig congruenties hebben.", "For every prime and every comparison a twist whose first m powers have few congruences.",

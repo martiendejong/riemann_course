@@ -62,8 +62,8 @@ var ps=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47],h='<table class="nice"><tr><th
 for(var i=0;i<ps.length;i++){var v=Math.max(a/ps[i]-w,0);if(v>0)n++;h+='<th>'+ps[i]+'</th>';r+='<td>'+(v>0?v.toFixed(1):'0')+'</td>';}
 document.getElementById('jout').innerHTML=h+'</tr>'+r+'</tr></table><p class="caption"><span class="nl">'+n+' van de 15 priemgetallen dragen bij: alleen die kleiner dan a/w = '+(a/w).toFixed(1)+'.</span><span class="en">'+n+' of the 15 primes contribute: only those smaller than a/w = '+(a/w).toFixed(1)+'.</span></p>';}
 document.addEventListener('DOMContentLoaded',jet);"""
-    L["l3-7"] = page("3.7", "l3-6.html", "l4-1.html",
+    L["l3-7"] = page("3.7", "l3-6.html", "l3-8.html",
         ("Het idee achter stelling A", "The idea behind theorem A"),
         ("Waar de deelbaarheid vandaan komt, hoe ze gerepareerd wordt, en hoe de priemsom in het plafond terechtkomt.", "Where the divisibility comes from, how it is repaired, and how the prime sum ends up in the ceiling."),
-        b, js, end=("Volgende: blok 4, de prijs van deelbaarheid", "Next: block 4, the price of divisibility"), status=STATUS3)
+        b, js, end=("Volgende: het idee achter stelling C", "Next: the idea behind theorem C"), status=STATUS3)
     return L

@@ -281,12 +281,13 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, glossary, kaart, correcties
+import block2, block2b, block3, block3b, block3c, block3d, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, glossary, kaart, correcties
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3c.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block3d.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block4c.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -300,11 +301,11 @@ lessons.update(block5e.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 # ---------------------------------------------------------------- index
 ROADMAP = (
-    P("Nog niet geschreven. De volgorde volgt de hoofdstukken van riemann-rev (zie les 1.5). Deze delen blijven beschrijvend: wat elk resultaat zegt, waarvoor het dient en waar je het kunt lezen. Afleiden doen we hier niet. De lijst wordt bijgewerkt zodra er iets verandert in de bronnen.",
-      "Not written yet. The order follows riemann-rev's chapters (see lesson 1.5). These parts stay descriptive: what each result says, what it is for and where to read it. We do not derive anything here. The list is updated whenever something changes in the sources.", "caption")
-    + '<p><b>%s</b>: %s</p>' % (N("Rest van blok 3", "Rest of block 3"), N("de onderdelen van stelling C buiten de hoogtenrekening (hoofdstuk VII); de ideeën achter A en B staan in de lessen 3.7 en 3.6, de kern van C in les 3.4", "the parts of theorem C outside the height calculus (chapter VII); the ideas behind A and B are in lessons 3.7 and 3.6, the core of C in lesson 3.4"))
+    P("De blokken 3 tot en met 5 zijn beschrijvend: wat elk resultaat zegt, waarvoor het dient en waar je het kunt lezen. Afleiden doen we hier niet; de bewijzen zelf zijn niet doorgewerkt (les 5.5).",
+      "Blocks 3 to 5 are descriptive: what each result says, what it is for and where to read it. We do not derive anything here; the proofs themselves have not been worked through (lesson 5.5).", "caption")
+    + '<p><b>%s</b>: %s</p>' % (N("Blok 3", "Block 3"), N("geschreven (lessen 3.1 tot en met 3.8).", "written (lessons 3.1 to 3.8)."))
     + '<p><b>%s</b>: %s</p>' % (N("Blok 4", "Block 4"), N("geschreven (lessen 4.1 tot en met 4.4). Iwasawa-theorie als aparte les vervalt, zie les 4.3.", "written (lessons 4.1 to 4.4). Iwasawa theory as a separate lesson is dropped, see lesson 4.3."))
-    + '<p><b>%s</b>: %s</p>' % (N("Blok 5", "Block 5"), N("geschreven (lessen 5.1 tot en met 5.5). De cursus groeit verder met de bewijsideeën van stelling A, B en C en met verbeteringen van wat er staat.", "written (lessons 5.1 to 5.5). The course keeps growing with the ideas behind the proofs of theorems A, B and C and with improvements to what is there.")))
+    + '<p><b>%s</b>: %s</p>' % (N("Blok 5", "Block 5"), N("geschreven (lessen 5.1 tot en met 5.5). Alle vijf blokken zijn nu geschreven. De cursus groeit verder met verbeteringen van wat er staat en met wat er in de bronnen verandert.", "written (lessons 5.1 to 5.5). All five blocks are now written. The course keeps growing with improvements to what is there and with what changes in the sources.")))
 
 
 def idx():
@@ -326,7 +327,8 @@ def idx():
           ("l3-4.html", "3.4", "Hoogten en de productformule", "Heights and the product formula"),
           ("l3-5.html", "3.5", "Rijen, kolommen en de keten van liften", "Rows, columns and the chain of lifts"),
           ("l3-6.html", "3.6", "Het idee achter stelling B", "The idea behind theorem B"),
-          ("l3-7.html", "3.7", "Het idee achter stelling A", "The idea behind theorem A")]
+          ("l3-7.html", "3.7", "Het idee achter stelling A", "The idea behind theorem A"),
+          ("l3-8.html", "3.8", "Het idee achter stelling C", "The idea behind theorem C")]
     b4 = [("l4-1.html", "4.1", "Twists, congruenties en Selmer-groepen", "Twists, congruences and Selmer groups"),
           ("l4-2.html", "4.2", "Kristallijne verliezen en Kisin-modules", "Crystalline losses and Kisin modules"),
           ("l4-3.html", "4.3", "Ribet, Taylor\u2013Wiles en de even klassen", "Ribet, Taylor\u2013Wiles and the even classes"),
@@ -360,10 +362,10 @@ def idx():
 <p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a> \u00b7 <a href="correcties.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
 """ % (N("De bovenkant", "The top"), li(b1), N("Wat 'gecontroleerd' betekent, en de discussies", "What 'checked' means, and the debates"), li(b2),
-       N("De schatting (begonnen)", "The estimate (begun)"), li(b3),
-       N("De prijs van deelbaarheid (begonnen)", "The price of divisibility (begun)"), li(b4),
-       N("Zelf lezen (begonnen)", "Reading it yourself (begun)"), li(b5),
-       N("Gepland: de diepere lagen", "Planned: the deeper layers"), ROADMAP,
+       N("De schatting", "The estimate"), li(b3),
+       N("De prijs van deelbaarheid", "The price of divisibility"), li(b4),
+       N("Zelf lezen", "Reading it yourself"), li(b5),
+       N("Stand van de cursus", "State of the course"), ROADMAP,
        N("De kaart: het bewijs in zes delen", "The map: the proof in six parts"), N("Woordenlijst", "Glossary"), N("Correcties", "Corrections"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",
          "Sources: github.com/lsernau/grh-lean (commit 72fead1) and github.com/nasqret/riemann-rev. Report mistakes as an issue in this course's repository."))

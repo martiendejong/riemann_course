@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 3.8 · Het idee achter stelling C</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>3.8</b></div>
+    <h1 class="nl">Het idee achter stelling C</h1><h1 class="en">The idea behind theorem C</h1>
+    <p class="lead nl">Welke twee volumes tegen elkaar worden gewogen, en hoe de hoofdgrootte ook in de vloer terechtkomt.</p><p class="lead en">Which two volumes are weighed against each other, and how the main amount ends up in the floor as well.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Deze les geeft weer wat de koppen en het commentaar in de Lean-bestanden zeggen (commit <code>72fead1</code>, gelezen als tekst, niets gebouwd). De bewijzen heb ik niet doorgewerkt; de rekensom is een illustratie van de boekhouding, niet van de wiskunde. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof, and not checked by a human. This lesson reports what the headers and comments in the Lean files say (commit <code>72fead1</code>, read as text, nothing built). I have not worked through the proofs; the sum is an illustration of the bookkeeping, not of the mathematics. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat stelling C moet leveren</span><span class="en">What theorem C has to deliver</span></h2>
+    <p class="nl">Stelling C is de <b>vloer</b> van de sandwich: vormen die aan een gehelen-eis voldoen, kunnen niet klein zijn (les 3.3). Les 3.4 liet de slotzet zien: twee grootheden met product 1, hun hoogten tellen op, en de hoogte van 1 is niet negatief. Deze les gaat over de vraag daarvóór: <b>welke twee grootheden, en waar komt hun hoogte vandaan?</b></p>
+    <p class="en">Theorem C is the <b>floor</b> of the sandwich: forms that satisfy an integrality requirement cannot be small (lesson 3.3). Lesson 3.4 showed the final move: two quantities with product 1, their heights add, and the height of 1 is not negative. This lesson is about the question before that: <b>which two quantities, and where does their height come from?</b></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Twee volumes: ongetwist en getwist</span><span class="en">Two volumes: untwisted and twisted</span></h2>
+    <p class="nl">De twee grootheden zijn verhoudingen van <b>volumes</b> van de keten van liften: het volume zonder twist, in de bron <code>𝔷(1)</code>, en het volume met de gekozen twist, <code>𝔷(θ)</code> (de twists komen uit les 4.1). Eén verhouding is ongetwist gedeeld door getwist, de andere is het omgekeerde. Samen geven ze dus precies 1.</p>
+    <p class="en">The two quantities are ratios of <b>volumes</b> of the chain of lifts: the volume without twist, <code>𝔷(1)</code> in the source, and the volume with the chosen twist, <code>𝔷(θ)</code> (the twists come from lesson 4.1). One ratio is untwisted divided by twisted, the other is the reverse. So together they give exactly 1.</p><p class="nl">Waarom een twist? Mijn lezing van de koppen: het ongetwiste volume is het getal waar het om gaat, en de getwiste versie is de <b>meetlat</b>. Van de getwiste keten weet men dat ze geheel is bij de priemgetallen buiten de geleider, en van de ongetwiste dat al haar conjugaten begrensd zijn (<code>crude_rows</code>).</p>
+    <p class="en">Why a twist? My reading of the headers: the untwisted volume is the number that matters, and the twisted version is the <b>yardstick</b>. Of the twisted chain one knows it is integral at the primes outside the conductor, and of the untwisted one that all its conjugates are bounded (<code>crude_rows</code>).</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L17-L33">LongForms.lean, heightLe_volume_ratio_sq</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean">CrudeRows.lean, de kop</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L17-L33">LongForms.lean, heightLe_volume_ratio_sq</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/CrudeRows.lean">CrudeRows.lean, the header</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Het volume valt uiteen in losse liften</span><span class="en">The volume splits into single lifts</span></h2>
+    <p class="nl">Het volume van de hele keten is een beheersbare factor maal de volumes van de <i>m</i> losse liften. In het commentaar in de bron staat het als een formule: <code>𝔷 ϑ = ‖c ϑ‖ ^ D ∏ⱼ λⱼ ϑ</code>. Daardoor mag men per lift rekenen en aan het eind optellen, want hoogten tellen op bij een product (les 3.4).</p>
+    <p class="en">The volume of the whole chain is a controlled factor times the volumes of the <i>m</i> single lifts. In the comment in the source it stands as a formula: <code>𝔷 ϑ = ‖c ϑ‖ ^ D ∏ⱼ λⱼ ϑ</code>. That allows one to compute per lift and add up at the end, because heights add under a product (lesson 3.4).</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37">RowVolume.lean, regel 37</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/RowVolume.lean#L37">RowVolume.lean, line 37</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Elke lift betaalt zijn kosten terug</span><span class="en">Each lift repays its cost</span></h2>
+    <p class="nl">De kop van <code>LiftVolumeHeight.lean</code> heet letterlijk: ‘The rows repay the cost of the idle directions’. Per lift heeft de verhouding ongetwist tegenover getwist een hoogte van hoogstens <i>D</i> maal (een kleine fout <b>min</b> de kosten van <i>k</i> richtingen). En de kop van <code>HeckeValueHeight.lean</code> zegt waar dat vandaan komt: elke verhouding van Hecke-waarden betaalt <b>één richting</b> terug, dus <i>k</i> verhoudingen betalen <i>k</i> · <i>U</i>.</p>
+    <p class="en">The header of <code>LiftVolumeHeight.lean</code> is literally called: ‘The rows repay the cost of the idle directions’. Per lift the ratio of untwisted against twisted has a height of at most <i>D</i> times (a small error <b>minus</b> the cost of <i>k</i> directions). And the header of <code>HeckeValueHeight.lean</code> says where that comes from: each ratio of Hecke values repays <b>one direction</b>, so <i>k</i> ratios repay <i>k</i> · <i>U</i>.</p><p class="nl">Tel dat op over alle <i>m</i> liften en je krijgt <i>m</i> · <i>k</i> · <i>U</i>. Dat is precies de hoofdgrootte uit les 3.2. Het commentaar in de bron zegt het zo: ‘<code>m k B₀ = budget</code> and <code>m k U = h_main</code>’. Reken het na:</p>
+    <p class="en">Add that up over all <i>m</i> lifts and you get <i>m</i> · <i>k</i> · <i>U</i>. That is exactly the main amount from lesson 3.2. The comment in the source puts it like this: ‘<code>m k B₀ = budget</code> and <code>m k U = h_main</code>’. Check it:</p><div class="figure"><div class="controls"><label>m <input id="bm" type="range" min="1" max="40" value="10" oninput="bk()"> <b id="bmv">10</b></label>
+        <label>k <input id="bkk" type="range" min="1" max="20" value="4" oninput="bk()"> <b id="bkv">4</b></label>
+        <label>U <input id="bu" type="range" min="1" max="9" value="3" oninput="bk()"> <b id="buv">3</b></label></div>
+        <p id="bout" class="caption"></p></div><p class="nl">Zo komt de hoofdgrootte <b>ook in de ondergrens</b> terecht. In het plafond (stelling A) stond ze al. Daarom valt ze weg als je plafond en vloer naast elkaar legt, en blijft alleen de priemsom over.</p>
+    <p class="en">That is how the main amount ends up <b>in the lower limit as well</b>. It was already in the ceiling (theorem A). That is why it cancels when you put ceiling and floor side by side, and only the prime sum remains.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean">LiftVolumeHeight.lean, de kop</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean">HeckeValueHeight.lean, de kop</a> · zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/LiftVolumeHeight.lean">LiftVolumeHeight.lean, the header</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Rows/HeckeValueHeight.lean">HeckeValueHeight.lean, the header</a> · read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Twee hulpstukken</span><span class="en">Two auxiliary pieces</span></h2>
+    <ul><li><span class="nl"><b>De uitwisselstelling.</b> Theta-integralen over twee unitaire groepen van aanvullende rang komen op bij elkaar passende gegevens overeen, op een constante na (<code>New/Exchange</code>). Daarmee kan men een lift van de ene kant naar de andere overzetten.</span><span class="en"><b>The exchange theorem.</b> Theta integrals over two unitary groups of complementary rank agree on matched data, up to a constant (<code>New/Exchange</code>). That allows a lift to be moved from one side to the other.</span></li><li><span class="nl"><b>Goede vormen op verschillende groepen.</b> Goede vormen op de groep van de rijen en op de groepen van de losse liften hebben gelijke Hecke-sporen, dimensie en eigensystemen (<code>New/Trace</code>). Hier komen de Galois-representaties van les 4.4 binnen, ook voor de rijen.</span><span class="en"><b>Good forms on different groups.</b> Good forms on the group of the rows and on the groups of the single lifts have equal Hecke traces, dimension and eigensystems (<code>New/Trace</code>). This is where the Galois representations of lesson 4.4 come in, for the rows as well.</span></li></ul><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ExchangeTheorem.lean">ExchangeTheorem.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean">GoodFormTransfer.lean</a> · de koppen zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Exchange/ExchangeTheorem.lean">ExchangeTheorem.lean</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Trace/GoodFormTransfer.lean">GoodFormTransfer.lean</a> · headers read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">6</span><span class="nl">Bekend en nieuw, en hoe groot het is</span><span class="en">Known and new, and how large it is</span></h2>
+    <p class="nl">De koppen noemen als bekend: de norm van een lift begrenzen met een gehele vorm en een congruentienoemer, voor één eigenvorm (verwant: Böcherer–Dummigan–Schulze-Pillot 2012, Hida 1981); normen van liften van Hecke-karakters als L-waarden (Prasanna 2006); en gehele theta-liften via seesaw-identiteiten (Harris 1999). Of het samenstel nieuw is, kan ik niet beoordelen.</p>
+    <p class="en">The headers name as known: bounding the norm of a lift by an integral form and a congruence denominator, for one eigenform (related: Böcherer–Dummigan–Schulze-Pillot 2012, Hida 1981); norms of lifts of Hecke characters as L-values (Prasanna 2006); and integral theta lifts via seesaw identities (Harris 1999). Whether the assembly is new I cannot judge.</p><p class="nl caption">In mijn telling (les 5.5) valt ongeveer 11,0 procent van de code weg als je de mappen van de kern van stelling C weghaalt. De twists daaronder (blok 4) komen daar nog bij.</p>
+    <p class="en caption">In my count (lesson 5.5) about 11.0 per cent of the code falls away if you remove the folders of the core of theorem C. The twists underneath (block 4) come on top of that.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Welke twee grootheden hebben samen product 1?</span><span class="en">Which two quantities have product 1 together?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">plafond en vloer</span><span class="en">ceiling and floor</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">de verhouding van ongetwist en getwist volume, en het omgekeerde</span><span class="en">the ratio of untwisted to twisted volume, and its reverse</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">m en k</span><span class="en">m and k</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Hoeveel betalen de m liften samen terug?</span><span class="en">How much do the m lifts repay together?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">niets</span><span class="en">nothing</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">k · U</span><span class="en">k · U</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">m · k · U, de hoofdgrootte</span><span class="en">m · k · U, the main amount</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom valt de hoofdgrootte weg in de sandwich?</span><span class="en">Why does the main amount cancel in the sandwich?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">ze staat in het plafond (A) en in de vloer (C)</span><span class="en">it is in the ceiling (A) and in the floor (C)</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">Lean haalt haar weg</span><span class="en">Lean removes it</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">ze is altijd nul</span><span class="en">it is always zero</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l3-7.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l4-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function bk(){var m=parseInt(document.getElementById('bm').value,10),k=parseInt(document.getElementById('bkk').value,10),u=parseInt(document.getElementById('bu').value,10);
+document.getElementById('bmv').textContent=m;document.getElementById('bkv').textContent=k;document.getElementById('buv').textContent=u;
+document.getElementById('bout').innerHTML='<span class="nl">per lift: k · U = '+(k*u)+'. Over '+m+' liften: m · k · U = <b>'+(m*k*u)+'</b> = h_main.</span><span class="en">per lift: k · U = '+(k*u)+'. Over '+m+' lifts: m · k · U = <b>'+(m*k*u)+'</b> = h_main.</span>';}
+document.addEventListener('DOMContentLoaded',bk);
+</script>
+</body>
+</html>
