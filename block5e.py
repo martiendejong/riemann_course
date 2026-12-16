@@ -89,8 +89,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
 var y=(d/365).toFixed(1).replace('.',',');var ye=(d/365).toFixed(1);
 document.getElementById('rdo').innerHTML='<span class="nl">'+d+' dagen, dat is ongeveer '+y+' jaar zonder vrije dag.</span><span class="en">'+d+' days, that is about '+ye+' years without a day off.</span>';}
 document.addEventListener('DOMContentLoaded',rdt);"""
-    L["l5-5"] = page("5.5", "l5-4.html", None,
+    L["l5-5"] = page("5.5", "l5-4.html", "l6-1.html",
         ("Het bewijs in cijfers", "The proof in numbers"),
         ("Hoe groot het bewijs is, waar de regels zitten, en waarom kort niet hetzelfde is als eenvoudig.", "How large the proof is, where the lines are, and why short is not the same as simple."),
-        b, js, end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=STATUS5)
+        b, js, end=("Volgende: blok 6, waar het idee vandaan komt", "Next: block 6, where the idea comes from"), status=STATUS5)
     return L

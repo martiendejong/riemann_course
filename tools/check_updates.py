@@ -27,7 +27,7 @@ def gh(path, jq=None):
     return r.stdout.strip()
 
 
-ARXIV_QUERY = 'all:"Riemann hypothesis" AND (all:Lean OR all:Alpoge OR all:formalization)'
+ARXIV_QUERY = 'all:"Riemann hypothesis" AND (all:Lean OR all:Alpoge OR all:Alp\u00f6ge OR all:formalization)'
 
 
 def arxiv_since(since):

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 6.1 · Het idee in het klein</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>6.1</b></div>
+    <h1 class="nl">Het idee in het klein</h1><h1 class="en">The idea in miniature</h1>
+    <p class="lead nl">Een volledig bewijs dat je zelf kunt narekenen: klein en toch geheel, dus een grens voor de priemgetallen.</p><p class="lead en">A complete proof you can check yourself: small and yet integral, hence a bound for the primes.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is een echt en volledig bewijs, maar van een <b>veel zwakkere</b> uitspraak dan de Riemann-hypothese. Het laat het idee zien, niet het bewijs van Alpöge. Door AI geschreven en nagerekend; door geen mens nagelezen.</p>
+    <p class="en">This is a genuine and complete proof, but of a <b>much weaker</b> statement than the Riemann hypothesis. It shows the idea, not Alpöge's proof. Written and recomputed by AI; read by no human.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Waarom dit blok</span><span class="en">Why this block</span></h2>
+    <p class="nl">De vorige blokken vertelden wat het bewijs doet. Dit blok laat het <b>idee</b> zien dat eronder ligt, in een vorm die je helemaal zelf kunt narekenen. De Lean-tekst wijst er zelf naar: in de kop van <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L5-L13">New/Main.lean</a> staat dat priemsommen begrenzen met ‘grootte tegen deelbaarheid’ bekend is, met als voorbeelden ‘Chebyshev-order bounds’ en ‘curves over F_q’. Deze les is het eerste voorbeeld, de volgende het tweede.</p>
+    <p class="en">The previous blocks told what the proof does. This block shows the <b>idea</b> underneath, in a form you can check entirely by yourself. The Lean text itself points to it: the header of <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L5-L13">New/Main.lean</a> says that bounding prime sums by ‘size against divisibility’ is known, with ‘Chebyshev-order bounds’ and ‘curves over F_q’ as examples. This lesson is the first example, the next one the second.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Een klein getal</span><span class="en">A small number</span></h2>
+    <p class="nl">Neem de functie <i>x</i>(1 − <i>x</i>) tussen 0 en 1. Ze is nergens groter dan ¼ (het maximum ligt bij <i>x</i> = ½). Neem de <i>n</i>-de macht en de oppervlakte eronder:</p>
+    <p class="en">Take the function <i>x</i>(1 − <i>x</i>) between 0 and 1. It is nowhere larger than ¼ (the maximum is at <i>x</i> = ½). Take the <i>n</i>-th power and the area under it:</p><p style="text-align:center"><i>I</i><sub><i>n</i></sub> = ∫<sub>0</sub><sup>1</sup> <i>x</i><sup><i>n</i></sup>(1 − <i>x</i>)<sup><i>n</i></sup> d<i>x</i></p><p class="nl">Omdat de functie hoogstens (¼)<sup><i>n</i></sup> is en niet negatief, geldt <b>0 &lt; <i>I</i><sub><i>n</i></sub> ≤ 4<sup>−<i>n</i></sup></b>. Dat is het <b>plafond</b>: het getal is klein.</p>
+    <p class="en">Because the function is at most (¼)<sup><i>n</i></sup> and not negative, <b>0 &lt; <i>I</i><sub><i>n</i></sub> ≤ 4<sup>−<i>n</i></sup></b>. That is the <b>ceiling</b>: the number is small.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Hetzelfde getal is bijna geheel</span><span class="en">The same number is almost an integer</span></h2>
+    <p class="nl">Werk de haakjes uit: <i>x</i><sup><i>n</i></sup>(1 − <i>x</i>)<sup><i>n</i></sup> is een som van machten <i>x</i><sup><i>n</i></sup> tot en met <i>x</i><sup>2<i>n</i></sup>, met gehele getallen ervoor. De oppervlakte onder <i>x</i><sup><i>k</i></sup> is 1/(<i>k</i> + 1). Dus <i>I</i><sub><i>n</i></sub> is een som van breuken met gehele tellers en met noemers <i>n</i> + 1, <i>n</i> + 2, …, 2<i>n</i> + 1.</p>
+    <p class="en">Expand the brackets: <i>x</i><sup><i>n</i></sup>(1 − <i>x</i>)<sup><i>n</i></sup> is a sum of powers <i>x</i><sup><i>n</i></sup> up to <i>x</i><sup>2<i>n</i></sup>, with integers in front. The area under <i>x</i><sup><i>k</i></sup> is 1/(<i>k</i> + 1). So <i>I</i><sub><i>n</i></sub> is a sum of fractions with integer numerators and with denominators <i>n</i> + 1, <i>n</i> + 2, …, 2<i>n</i> + 1.</p><p class="nl">Noem <i>L</i> het <b>kleinste gemeen veelvoud</b> van 1, 2, …, 2<i>n</i> + 1: het kleinste getal dat door al die getallen deelbaar is. Vermenigvuldig met <i>L</i> en alle noemers vallen weg: <b><i>L</i> · <i>I</i><sub><i>n</i></sub> is een geheel getal</b>. En het is positief. Een positief geheel getal is minstens 1. Dat is de <b>vloer</b>.</p>
+    <p class="en">Call <i>L</i> the <b>least common multiple</b> of 1, 2, …, 2<i>n</i> + 1: the smallest number divisible by all of them. Multiply by <i>L</i> and all denominators disappear: <b><i>L</i> · <i>I</i><sub><i>n</i></sub> is an integer</b>. And it is positive. A positive integer is at least 1. That is the <b>floor</b>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">De sandwich</span><span class="en">The sandwich</span></h2>
+    <p class="nl">Leg plafond en vloer naast elkaar: 1 ≤ <i>L</i> · <i>I</i><sub><i>n</i></sub> ≤ <i>L</i> · 4<sup>−<i>n</i></sup>. Dus</p>
+    <p class="en">Put ceiling and floor side by side: 1 ≤ <i>L</i> · <i>I</i><sub><i>n</i></sub> ≤ <i>L</i> · 4<sup>−<i>n</i></sup>. So</p><p style="text-align:center"><b>kgv(1, 2, …, 2<i>n</i> + 1) ≥ 4<sup><i>n</i></sup></b></p><p class="nl">Reken het na. De widget rekent met exacte gehele getallen, zonder afronding.</p>
+    <p class="en">Check it. The widget computes with exact integers, without rounding.</p><div class="figure"><div class="controls"><label>n <input id="mn" type="range" min="1" max="20" value="3" oninput="mini()"> <b id="mnv">3</b></label></div>
+        <div id="mout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat dit over priemgetallen zegt</span><span class="en">What this says about primes</span></h2>
+    <p class="nl">Het kleinste gemeen veelvoud van 1 tot en met <i>M</i> is een product van priemmachten: voor elk priemgetal <i>p</i> ≤ <i>M</i> de hoogste macht van <i>p</i> die nog ≤ <i>M</i> is. Elk van die machten is hoogstens <i>M</i>, en er zijn er evenveel als er priemgetallen tot <i>M</i> zijn. Dus <i>L</i> ≤ <i>M</i><sup>π(<i>M</i>)</sup>, waarbij π(<i>M</i>) het aantal priemgetallen tot <i>M</i> is.</p>
+    <p class="en">The least common multiple of 1 up to <i>M</i> is a product of prime powers: for every prime <i>p</i> ≤ <i>M</i> the highest power of <i>p</i> that is still ≤ <i>M</i>. Each of those powers is at most <i>M</i>, and there are as many as there are primes up to <i>M</i>. So <i>L</i> ≤ <i>M</i><sup>π(<i>M</i>)</sup>, where π(<i>M</i>) is the number of primes up to <i>M</i>.</p><p class="nl">Samen met de sandwich, voor <i>M</i> = 2<i>n</i> + 1: <i>M</i><sup>π(<i>M</i>)</sup> ≥ 4<sup><i>n</i></sup>, en dus <b>π(<i>M</i>) ≥ <i>n</i> · log 4 / log <i>M</i></b>. Er zijn dus altijd minstens zoveel priemgetallen. Niemand heeft een priemgetal hoeven zoeken: het volgt uit ‘klein’ tegen ‘geheel’.</p>
+    <p class="en">Together with the sandwich, for <i>M</i> = 2<i>n</i> + 1: <i>M</i><sup>π(<i>M</i>)</sup> ≥ 4<sup><i>n</i></sup>, and so <b>π(<i>M</i>) ≥ <i>n</i> · log 4 / log <i>M</i></b>. So there are always at least that many primes. Nobody had to look for a prime: it follows from ‘small’ against ‘integral’.</p><p class="nl">De logaritme van <i>L</i> is een bekende priemsom: de som van Λ(<i>ν</i>) over alle <i>ν</i> ≤ <i>M</i>, met dezelfde gewichten Λ die in les 1.3 voorkwamen. De sandwich is dus een <b>grens voor een priemsom</b>, net als in het grote bewijs.</p>
+    <p class="en">The logarithm of <i>L</i> is a well-known prime sum: the sum of Λ(<i>ν</i>) over all <i>ν</i> ≤ <i>M</i>, with the same weights Λ that occurred in lesson 1.3. So the sandwich is a <b>bound for a prime sum</b>, just as in the big proof.</p><p class="src"><span class="nl">De methode gaat terug op Gelfond en Schnirelman; deze vorm met de integraal is bekend van M. Nair, <i>On Chebyshev-type inequalities for primes</i>, Amer. Math. Monthly 89 (1982), 126–129. Die toeschrijving komt uit een zoekopdracht; het artikel zelf heb ik niet gelezen. De afleiding hierboven heb ik zelf nagerekend voor n = 1 tot en met 30.</span><span class="en">The method goes back to Gelfond and Schnirelman; this form with the integral is known from M. Nair, <i>On Chebyshev-type inequalities for primes</i>, Amer. Math. Monthly 89 (1982), 126–129. That attribution comes from a web search; I have not read the paper itself. I recomputed the derivation above myself for n = 1 to 30.</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom is de integraal klein?</span><span class="en">Why is the integral small?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">omdat x(1 − x) nergens groter is dan ¼</span><span class="en">because x(1 − x) is nowhere larger than ¼</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">omdat n een priemgetal is</span><span class="en">because n is a prime</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">omdat L groot is</span><span class="en">because L is large</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waarom is L · I minstens 1?</span><span class="en">Why is L · I at least 1?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">omdat L klein is</span><span class="en">because L is small</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">omdat 4 een kwadraat is</span><span class="en">because 4 is a square</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">omdat het een positief geheel getal is</span><span class="en">because it is a positive integer</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat volgt er uit plafond en vloer samen?</span><span class="en">What follows from ceiling and floor together?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">dat er geen priemgetallen zijn</span><span class="en">that there are no primes</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">dat het kleinste gemeen veelvoud minstens 4^n is, en dus een ondergrens voor het aantal priemgetallen</span><span class="en">that the least common multiple is at least 4^n, and hence a lower bound for the number of primes</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">dat de integraal nul is</span><span class="en">that the integral is zero</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l5-5.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l6-2.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function mini(){var n=parseInt(document.getElementById('mn').value,10);document.getElementById('mnv').textContent=n;
+function g(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+var M=2*n+1,L=1n,k;for(k=1;k<=M;k++){var K=BigInt(k);L=L*K/g(L,K);}
+var den=1n;for(k=1;k<=n;k++){den=den*BigInt(n+k)/BigInt(k);}den=den*BigInt(M);
+var four=4n**BigInt(n),whole=L/den,exact=(L%den===0n);
+var pc=0;for(k=2;k<=M;k++){var pr=true;for(var d=2;d*d<=k;d++){if(k%d===0){pr=false;break;}}if(pr)pc++;}
+var bound=n*Math.log(4)/Math.log(M);
+function f(x){return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009');}
+document.getElementById('mout').innerHTML='<table class="nice">'
++'<tr><td>I<sub>n</sub></td><td>1 / '+f(den)+'</td></tr>'
++'<tr><td>4<sup>n</sup></td><td>'+f(four)+'</td></tr>'
++'<tr><td>L = kgv / lcm (1 … '+M+')</td><td>'+f(L)+'</td></tr>'
++'<tr><td>L · I<sub>n</sub></td><td><b>'+f(whole)+'</b> '+(exact?'✓':'?')+'</td></tr>'
++'<tr><td>L ≥ 4<sup>n</sup></td><td>'+(L>=four?'✓':'✗')+'</td></tr>'
++'<tr><td>π('+M+')</td><td>'+pc+' ≥ '+bound.toFixed(2)+' '+(pc>=bound?'✓':'✗')+'</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',mini);
+</script>
+</body>
+</html>

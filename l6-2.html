@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 6.2 · Eén maat groter: krommen over eindige lichamen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>6.2</b></div>
+    <h1 class="nl">Eén maat groter: krommen over eindige lichamen</h1><h1 class="en">One size up: curves over finite fields</h1>
+    <p class="lead nl">Een Riemann-hypothese die al bewezen is, met hetzelfde idee: veel nulpunten tegen weinig polen.</p><p class="lead en">A Riemann hypothesis that is already proved, by the same idea: many zeros against few poles.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs van de Riemann-hypothese. Deze les beschrijft bekende wiskunde over krommen; ik heb de oorspronkelijke artikelen niet gelezen en geef de methode in woorden weer. Door AI geschreven; door geen mens nagelezen.</p>
+    <p class="en">Not a proof of the Riemann hypothesis. This lesson describes known mathematics about curves; I have not read the original papers and give the method in words. Written by AI; read by no human.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Een Riemann-hypothese die al bewezen is</span><span class="en">A Riemann hypothesis that is already proved</span></h2>
+    <p class="nl">Er bestaat een familie verwante vragen waarvoor de Riemann-hypothese al lang bewezen is: <b>krommen over eindige lichamen</b>. Een eindig lichaam is een getallenwereld met maar eindig veel getallen, bijvoorbeeld de resten bij deling door een priemgetal <i>p</i>. Een kromme is dan een vergelijking zoals <i>y</i>² = <i>x</i>³ + <i>ax</i> + <i>b</i>, en de vraag is: <b>hoeveel oplossingen heeft ze?</b></p>
+    <p class="en">There is a family of related questions for which the Riemann hypothesis has long been proved: <b>curves over finite fields</b>. A finite field is a number world with only finitely many numbers, for instance the remainders on division by a prime <i>p</i>. A curve is then an equation such as <i>y</i>² = <i>x</i>³ + <i>ax</i> + <i>b</i>, and the question is: <b>how many solutions does it have?</b></p><p class="nl">Het antwoord ligt altijd dicht bij <i>p</i> + 1. Voor dit soort kromme bewees Hasse in de jaren dertig dat het verschil hoogstens 2√<i>p</i> is. Die wortel is dezelfde wortel als in de Riemann-hypothese: de grens is gelijkwaardig met de uitspraak dat de nulpunten van de zèta-functie van de kromme op één lijn liggen. Weil bewees het in de jaren veertig voor alle krommen.</p>
+    <p class="en">The answer is always close to <i>p</i> + 1. For this kind of curve Hasse proved in the 1930s that the difference is at most 2√<i>p</i>. That square root is the same square root as in the Riemann hypothesis: the bound is equivalent to the statement that the zeros of the zeta function of the curve lie on one line. Weil proved it in the 1940s for all curves.</p><p class="nl">Tel het zelf:</p>
+    <p class="en">Count it yourself:</p><div class="figure"><div class="controls">
+        <label>p <select id="hp" onchange="hasse()"></select></label>
+        <label>a <input id="ha" type="number" value="1" style="width:4.5em" oninput="hasse()"></label>
+        <label>b <input id="hb" type="number" value="1" style="width:4.5em" oninput="hasse()"></label></div>
+        <p id="hout" class="caption"></p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Het bewijs met grootte tegen deelbaarheid</span><span class="en">The proof by size against divisibility</span></h2>
+    <p class="nl">In 1969 vond Stepanov een nieuw, elementair bewijs voor een klasse krommen, en Bombieri maakte er in 1973 een kort bewijs voor alle krommen van. Het is hetzelfde idee als in les 6.1:</p>
+    <p class="en">In 1969 Stepanov found a new, elementary proof for a class of curves, and in 1973 Bombieri turned it into a short proof for all curves. It is the same idea as in lesson 6.1:</p><ol><li><span class="nl">Bouw een hulpfunctie op de kromme die in <b>elk</b> oplossingspunt nul is, en wel met hoge orde (ze is daar ‘vaak deelbaar’).</span><span class="en">Build an auxiliary function on the curve that is zero at <b>every</b> solution point, and to high order (it is ‘highly divisible’ there).</span></li><li><span class="nl">Zorg dat die functie toch <b>klein</b> is: ze heeft maar weinig polen (een lage graad).</span><span class="en">Make sure the function is nevertheless <b>small</b>: it has only few poles (a low degree).</span></li><li><span class="nl">Een functie die niet nul is, heeft niet meer nulpunten dan polen. Dus: aantal punten × orde ≤ graad.</span><span class="en">A function that is not zero has no more zeros than poles. So: number of points × order ≤ degree.</span></li><li><span class="nl">Dat geeft een <b>bovengrens</b> voor het aantal punten, met een fout van de orde √<i>q</i>.</span><span class="en">That gives an <b>upper bound</b> for the number of points, with an error of the order √<i>q</i>.</span></li></ol><p class="nl caption">‘Niet meer nulpunten dan polen’ is voor functies wat de productformule is voor getallen (les 3.4).</p>
+    <p class="en caption">‘No more zeros than poles’ is for functions what the product formula is for numbers (lesson 3.4).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Eén kant is genoeg</span><span class="en">One side is enough</span></h2>
+    <p class="nl">De methode geeft alleen een bovengrens. De ondergrens komt daarna, door dezelfde bovengrens op andere krommen toe te passen. In het grote bewijs zie je hetzelfde patroon: het lemma van Landau maakt dat één kant van de fout genoeg is (les 1.3). Dat die twee op elkaar lijken is mijn eigen observatie; de bron zegt het niet met zoveel woorden.</p>
+    <p class="en">The method gives only an upper bound. The lower bound comes afterwards, by applying the same upper bound to other curves. In the big proof you see the same pattern: Landau's lemma makes one side of the error enough (lesson 1.3). That these two resemble each other is my own observation; the source does not say it in so many words.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Waarom dit niet meteen de echte Riemann-hypothese oplevert</span><span class="en">Why this does not immediately give the real Riemann hypothesis</span></h2>
+    <p class="nl">Bij een kromme over een eindig lichaam is er een meetkundig object waarop je functies kunt bouwen, en een symmetrie (het Frobenius) die de hulpfunctie levert. Voor de gewone gehele getallen ontbreken die. Het grote bewijs moet ze vervangen door iets anders: vormen op unitaire groepen, en theta-liften in plaats van de hulpfunctie. Daarover gaat les 6.4.</p>
+    <p class="en">For a curve over a finite field there is a geometric object on which you can build functions, and a symmetry (the Frobenius) that supplies the auxiliary function. For the ordinary integers these are missing. The big proof has to replace them by something else: forms on unitary groups, and theta lifts instead of the auxiliary function. Lesson 6.4 is about that.</p><p class="src"><span class="nl">De kop van <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L5-L13">New/Main.lean</a> noemt Bombieri (Sém. Bourbaki 430, 1973), Weil (1948) en van Frankenhuijsen (2008). <a href="https://numdam.org/item/SB_1972-1973__15__234_0/">Het exposé van Bombieri</a> heb ik niet gelezen; de beschrijving van de methode komt uit algemene kennis en uit de samenvatting van een zoekresultaat. De puntentelling in de widget is uitputtend zoeken en is op 216 krommen tegen de grens van Hasse gecontroleerd.</span><span class="en">The header of <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Main.lean#L5-L13">New/Main.lean</a> names Bombieri (Sém. Bourbaki 430, 1973), Weil (1948) and van Frankenhuijsen (2008). I have not read <a href="https://numdam.org/item/SB_1972-1973__15__234_0/">Bombieri's exposé</a>; the description of the method comes from general knowledge and from the summary of a search result. The point count in the widget is exhaustive search and was checked against the Hasse bound on 216 curves.</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Hoe ver kan het aantal oplossingen van p + 1 afliggen, voor dit soort kromme?</span><span class="en">How far can the number of solutions be from p + 1, for this kind of curve?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">willekeurig ver</span><span class="en">arbitrarily far</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">hoogstens 2√p</span><span class="en">at most 2√p</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">precies p</span><span class="en">exactly p</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Welke regel speelt hier de rol van de productformule?</span><span class="en">Which rule plays the role of the product formula here?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">elke kromme is een rechte lijn</span><span class="en">every curve is a straight line</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">p is een priemgetal</span><span class="en">p is a prime</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">een functie die niet nul is, heeft niet meer nulpunten dan polen</span><span class="en">a function that is not zero has no more zeros than poles</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Geeft de methode van Stepanov en Bombieri meteen beide kanten?</span><span class="en">Does the method of Stepanov and Bombieri give both sides at once?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">nee, eerst alleen een bovengrens</span><span class="en">no, at first only an upper bound</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">ja</span><span class="en">yes</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">ze geeft geen enkele grens</span><span class="en">it gives no bound at all</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l6-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l6-3.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+var HP=[5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,127,151,199,251,307,401,499];
+function hasse(){var p=parseInt(document.getElementById('hp').value,10),a=parseInt(document.getElementById('ha').value,10),b=parseInt(document.getElementById('hb').value,10),o=document.getElementById('hout');
+if(isNaN(a)||isNaN(b)){o.textContent='';return;}
+function m(x){return ((x%p)+p)%p;}
+var disc=m(4*m(a*a%p*a)+27*m(b*b));
+if(disc===0){o.innerHTML='<span class="nl">Deze kromme heeft modulo '+p+' een knik of dubbelpunt; de grens geldt dan niet. Kies andere a en b.</span><span class="en">This curve has a cusp or double point modulo '+p+'; the bound does not apply then. Pick other a and b.</span>';return;}
+var sq=new Array(p).fill(0),y,x,n=1;for(y=0;y<p;y++)sq[y*y%p]++;
+for(x=0;x<p;x++)n+=sq[m(m(x*x%p*x)+m(a*x)+b)];
+var d=n-(p+1),lim=2*Math.sqrt(p),ok=Math.abs(d)<=lim;
+o.innerHTML='<span class="nl">'+n+' oplossingen (met het punt op oneindig). Verschil met p + 1 = '+(p+1)+': <b>'+d+'</b>. Grens 2\u221ap = '+lim.toFixed(2)+' '+(ok?'\u2713':'\u2717')+'</span><span class="en">'+n+' solutions (with the point at infinity). Difference from p + 1 = '+(p+1)+': <b>'+d+'</b>. Bound 2\u221ap = '+lim.toFixed(2)+' '+(ok?'\u2713':'\u2717')+'</span>';}
+document.addEventListener('DOMContentLoaded',function(){var s=document.getElementById('hp');for(var i=0;i<HP.length;i++){var e=document.createElement('option');e.value=HP[i];e.textContent=HP[i];if(HP[i]===101)e.selected=true;s.appendChild(e);}hasse();});
+</script>
+</body>
+</html>

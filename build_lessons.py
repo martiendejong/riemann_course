@@ -281,7 +281,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, glossary, kaart, correcties
+import block2, block2b, block3, block3b, block3c, block3d, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, glossary, kaart, correcties
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -297,15 +297,16 @@ lessons.update(block5b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5c.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5d.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5e.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block6.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 
 # ---------------------------------------------------------------- index
 ROADMAP = (
-    P("De blokken 3 tot en met 5 zijn beschrijvend: wat elk resultaat zegt, waarvoor het dient en waar je het kunt lezen. Afleiden doen we hier niet; de bewijzen zelf zijn niet doorgewerkt (les 5.5).",
-      "Blocks 3 to 5 are descriptive: what each result says, what it is for and where to read it. We do not derive anything here; the proofs themselves have not been worked through (lesson 5.5).", "caption")
+    P("De blokken 3 tot en met 5 zijn beschrijvend (blok 6 laat het idee zien aan een klein bewijs dat wel volledig is): wat elk resultaat zegt, waarvoor het dient en waar je het kunt lezen. Afleiden doen we hier niet; de bewijzen zelf zijn niet doorgewerkt (les 5.5).",
+      "Blocks 3 to 5 are descriptive (block 6 shows the idea on a small proof that is complete): what each result says, what it is for and where to read it. We do not derive anything here; the proofs themselves have not been worked through (lesson 5.5).", "caption")
     + '<p><b>%s</b>: %s</p>' % (N("Blok 3", "Block 3"), N("geschreven (lessen 3.1 tot en met 3.8).", "written (lessons 3.1 to 3.8)."))
     + '<p><b>%s</b>: %s</p>' % (N("Blok 4", "Block 4"), N("geschreven (lessen 4.1 tot en met 4.4). Iwasawa-theorie als aparte les vervalt, zie les 4.3.", "written (lessons 4.1 to 4.4). Iwasawa theory as a separate lesson is dropped, see lesson 4.3."))
-    + '<p><b>%s</b>: %s</p>' % (N("Blok 5", "Block 5"), N("geschreven (lessen 5.1 tot en met 5.5). Alle vijf blokken zijn nu geschreven. De cursus groeit verder met verbeteringen van wat er staat en met wat er in de bronnen verandert.", "written (lessons 5.1 to 5.5). All five blocks are now written. The course keeps growing with improvements to what is there and with what changes in the sources.")))
+    + '<p><b>%s</b>: %s</p>' % (N("Blok 5", "Block 5"), N("geschreven (lessen 5.1 tot en met 5.5). Alle zes blokken zijn nu geschreven; blok 6 bevat het enige bewijs dat de cursus volledig volgt. De cursus groeit verder met verbeteringen van wat er staat en met wat er in de bronnen verandert.", "written (lessons 5.1 to 5.5). All six blocks are now written; block 6 holds the only proof the course follows in full. The course keeps growing with improvements to what is there and with what changes in the sources.")))
 
 
 def idx():
@@ -338,6 +339,10 @@ def idx():
           ("l5-3.html", "5.3", "Het bewijs in 17 lagen", "The proof in 17 layers"),
           ("l5-4.html", "5.4", "Wat er bestaat en hoe je bijdraagt", "What exists and how to contribute"),
           ("l5-5.html", "5.5", "Het bewijs in cijfers", "The proof in numbers")]
+    b6 = [("l6-1.html", "6.1", "Het idee in het klein", "The idea in miniature"),
+          ("l6-2.html", "6.2", "E\u00e9n maat groter: krommen over eindige lichamen", "One size up: curves over finite fields"),
+          ("l6-3.html", "6.3", "E\u00e9n echt Lean-bewijs, stap voor stap", "One real Lean proof, step by step"),
+          ("l6-4.html", "6.4", "Wat het grote bewijs erbij moet doen", "What the big proof has to add")]
 
     def li(items):
         return "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
@@ -358,6 +363,7 @@ def idx():
 <div class="subject"><h2><span class="snum">3</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">4</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">5</span>%s</h2>%s</div>
+<div class="subject"><h2><span class="snum">6</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">+</span>%s</h2>%s</div>
 <p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a> \u00b7 <a href="correcties.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
@@ -365,6 +371,7 @@ def idx():
        N("De schatting", "The estimate"), li(b3),
        N("De prijs van deelbaarheid", "The price of divisibility"), li(b4),
        N("Zelf lezen", "Reading it yourself"), li(b5),
+       N("Waar het idee vandaan komt", "Where the idea comes from"), li(b6),
        N("Stand van de cursus", "State of the course"), ROADMAP,
        N("De kaart: het bewijs in zes delen", "The map: the proof in six parts"), N("Woordenlijst", "Glossary"), N("Correcties", "Corrections"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",

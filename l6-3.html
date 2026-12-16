@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 6.3 · Eén echt Lean-bewijs, stap voor stap</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>6.3</b></div>
+    <h1 class="nl">Eén echt Lean-bewijs, stap voor stap</h1><h1 class="en">One real Lean proof, step by step</h1>
+    <p class="lead nl">Het lemma dat hoogten optellen: eerst als mens bewezen, dan regel voor regel in Lean.</p><p class="lead en">The lemma that heights add: first proved as a human, then line by line in Lean.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is het enige bewijs uit de Lean-tekst dat deze cursus volledig volgt. De aangehaalde regels staan letterlijk in de gepinde bron (commit <code>72fead1</code>); de uitleg erbij is mijn eigen lezing en door geen Lean-kenner nagekeken. Niets is gebouwd.</p>
+    <p class="en">This is the only proof from the Lean text that this course follows in full. The quoted lines stand verbatim in the pinned source (commit <code>72fead1</code>); the explanation is my own reading and has not been checked by anyone who knows Lean. Nothing was built.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Van idee naar Lean</span><span class="en">From idea to Lean</span></h2>
+    <p class="nl">In de lessen 6.1 en 6.2 kwam de regel ‘grootten tellen op’ steeds terug. In het Lean-bewijs is dat een echt lemma: <code>HeightLe.mul</code>, uit les 3.4. Het bewijs is vier regels lang. In deze les volgen we het <b>stap voor stap</b>, eerst als mens en dan zoals Lean het opschrijft.</p>
+    <p class="en">In lessons 6.1 and 6.2 the rule ‘sizes add’ kept coming back. In the Lean proof that is an actual lemma: <code>HeightLe.mul</code>, from lesson 3.4. The proof is four lines long. In this lesson we follow it <b>step by step</b>, first as a human and then as Lean writes it.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De definitie</span><span class="en">The definition</span></h2>
+    <pre>def HeightLe c (y : _ → ℂ) := ∃ᵉ (H) (α) (e : ℕ → ℝ), H ≠ 0 ∧ (∀ σ : ℂ ≃+* ℂ, ‖σ H‖ ≤ α.exp) ∧
+  (∀ ι : PrimePadicIso, ‖ι.2 (H * y ι)‖ ≤ (e ι.1).exp) ∧ ∀ᶠ M in atTop,
+  α + ∑ l ∈ range M with l.Prime, e l ≤ c</pre><p class="nl">In woorden: de familie <i>y</i> heeft hoogte hoogstens <i>c</i> als er drie dingen bestaan, de <b>getuigen</b>: een getal <i>H</i>, een getal <i>α</i> en een rij getallen <i>e</i>, zo dat vier eisen kloppen:</p>
+    <p class="en">In words: the family <i>y</i> has height at most <i>c</i> if three things exist, the <b>witnesses</b>: a number <i>H</i>, a number <i>α</i> and a sequence of numbers <i>e</i>, such that four requirements hold:</p><ol><li><span class="nl"><i>H</i> is niet nul;</span><span class="en"><i>H</i> is not zero;</span></li><li><span class="nl">de gewone grootte van <i>H</i> (in elke gedaante <i>σ</i>) is hoogstens e<sup><i>α</i></sup>;</span><span class="en">the ordinary size of <i>H</i> (in every guise <i>σ</i>) is at most e<sup><i>α</i></sup>;</span></li><li><span class="nl">bij elk priemgetal <i>l</i> is de <i>l</i>-adische grootte van <i>H</i> · <i>y</i> hoogstens e<sup><i>e</i><sub><i>l</i></sub></sup>;</span><span class="en">at every prime <i>l</i> the <i>l</i>-adic size of <i>H</i> · <i>y</i> is at most e<sup><i>e</i><sub><i>l</i></sub></sup>;</span></li><li><span class="nl">alles opgeteld, <i>α</i> plus de <i>e</i><sub><i>l</i></sub> voor priemgetallen <i>l</i> &lt; <i>M</i>, is hoogstens <i>c</i>, voor alle grote <i>M</i>.</span><span class="en">everything added, <i>α</i> plus the <i>e</i><sub><i>l</i></sub> for primes <i>l</i> &lt; <i>M</i>, is at most <i>c</i>, for all large <i>M</i>.</span></li></ol><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L19-L23">Heights.lean, regels 21–23</a> · letterlijk aangehaald</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L19-L23">Heights.lean, lines 21–23</a> · quoted verbatim</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Het bewijs als mens</span><span class="en">The proof as a human</span></h2>
+    <p class="nl">Te bewijzen: heeft <i>y</i> hoogte hoogstens <i>c</i> en <i>y′</i> hoogte hoogstens <i>c′</i>, dan heeft het product <i>y</i> · <i>y′</i> hoogte hoogstens <i>c</i> + <i>c′</i>. Neem de getuigen (<i>H</i>, <i>α</i>, <i>e</i>) van de eerste en (<i>K</i>, <i>β</i>, <i>f</i>) van de tweede. Als getuigen voor het product kiezen we <b><i>H</i> · <i>K</i>, <i>α</i> + <i>β</i> en <i>e</i> + <i>f</i></b>. Nu de vier eisen:</p>
+    <p class="en">To prove: if <i>y</i> has height at most <i>c</i> and <i>y′</i> height at most <i>c′</i>, then the product <i>y</i> · <i>y′</i> has height at most <i>c</i> + <i>c′</i>. Take the witnesses (<i>H</i>, <i>α</i>, <i>e</i>) of the first and (<i>K</i>, <i>β</i>, <i>f</i>) of the second. As witnesses for the product we choose <b><i>H</i> · <i>K</i>, <i>α</i> + <i>β</i> and <i>e</i> + <i>f</i></b>. Now the four requirements:</p><ol><li><span class="nl"><i>H</i> · <i>K</i> is niet nul, want <i>H</i> en <i>K</i> zijn het niet.</span><span class="en"><i>H</i> · <i>K</i> is not zero, because <i>H</i> and <i>K</i> are not.</span></li><li><span class="nl">De grootte van een product is het product van de groottes: hoogstens e<sup><i>α</i></sup> · e<sup><i>β</i></sup> = e<sup><i>α</i>+<i>β</i></sup>.</span><span class="en">The size of a product is the product of the sizes: at most e<sup><i>α</i></sup> · e<sup><i>β</i></sup> = e<sup><i>α</i>+<i>β</i></sup>.</span></li><li><span class="nl">Herschik: (<i>H</i> · <i>K</i>) · (<i>y</i> · <i>y′</i>) = (<i>H</i> · <i>y</i>) · (<i>K</i> · <i>y′</i>). De grootte is dus hoogstens e<sup><i>e</i><sub><i>l</i></sub></sup> · e<sup><i>f</i><sub><i>l</i></sub></sup>.</span><span class="en">Rearrange: (<i>H</i> · <i>K</i>) · (<i>y</i> · <i>y′</i>) = (<i>H</i> · <i>y</i>) · (<i>K</i> · <i>y′</i>). So the size is at most e<sup><i>e</i><sub><i>l</i></sub></sup> · e<sup><i>f</i><sub><i>l</i></sub></sup>.</span></li><li><span class="nl">De som splitst: (<i>α</i> + ∑<i>e</i>) + (<i>β</i> + ∑<i>f</i>) ≤ <i>c</i> + <i>c′</i>. Dat geldt zodra <i>M</i> groot genoeg is voor allebei; neem de som van de twee drempels.</span><span class="en">The sum splits: (<i>α</i> + ∑<i>e</i>) + (<i>β</i> + ∑<i>f</i>) ≤ <i>c</i> + <i>c′</i>. That holds as soon as <i>M</i> is large enough for both; take the sum of the two thresholds.</span></li></ol>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Het bewijs in Lean</span><span class="en">The proof in Lean</span></h2>
+    <pre>lemma HeightLe.mul : HeightLe c y → HeightLe c' y' → HeightLe (c + c') (y * y') :=
+  fun ⟨H, α, e, a⟩ ⟨K, β, f, b⟩ ↦
+  ⟨H * K, α + β, e + f, by simp_all [exp_add, mul_le_mul, exp_nonneg, mul_mul_mul_comm H K]
+                           use a.2.2.2.choose + b.2.2.2.choose; grind⟩</pre><p class="nl">Klik op een stuk van het bewijs.</p>
+    <p class="en">Click a piece of the proof.</p><div class="figure"><p style="font-family:monospace;line-height:2.1">
+        <span class="lp" onclick="lx(this)" data-nl="Pak de getuigen uit: H, α en e van de eerste familie, en a is het bewijs dat ze aan de vier eisen voldoen. Hetzelfde voor K, β, f en b." data-en="Unpack the witnesses: H, α and e of the first family, and a is the proof that they meet the four requirements. The same for K, β, f and b.">fun ⟨H, α, e, a⟩ ⟨K, β, f, b⟩ ↦</span><br>
+        <span class="lp" onclick="lx(this)" data-nl="De nieuwe getuigen, precies zoals in het mensenbewijs: het product van de twee getallen en de som van de twee grenzen." data-en="The new witnesses, exactly as in the human proof: the product of the two numbers and the sum of the two bounds.">⟨H * K, α + β, e + f,</span><br>
+        <span class="lp" onclick="lx(this)" data-nl="De eisen 1 tot en met 3. Lean vereenvoudigt ze zelf met vier rekenregels: e tot een som is een product van e-machten (exp_add), producten van ongelijkheden (mul_le_mul), e-machten zijn niet negatief (exp_nonneg), en het herschikken van (H·K)·(y·y') (mul_mul_mul_comm). Dat zijn precies de stappen 2 en 3 van het mensenbewijs." data-en="Requirements 1 to 3. Lean simplifies them itself with four rules: e to a sum is a product of powers of e (exp_add), products of inequalities (mul_le_mul), powers of e are not negative (exp_nonneg), and rearranging (H·K)·(y·y') (mul_mul_mul_comm). Those are exactly steps 2 and 3 of the human proof.">by simp_all [exp_add, mul_le_mul, exp_nonneg, mul_mul_mul_comm H K]</span><br>
+        <span class="lp" onclick="lx(this)" data-nl="Eis 4: 'voor alle grote M'. Als drempel de som van de twee drempels; dan doet grind het optelwerk. Dat is stap 4 van het mensenbewijs." data-en="Requirement 4: 'for all large M'. As threshold the sum of the two thresholds; then grind does the adding. That is step 4 of the human proof.">use a.2.2.2.choose + b.2.2.2.choose; grind⟩</span></p>
+        <p id="lxout" class="caption"></p></div><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L45-L50">Heights.lean, regels 47–50</a> · letterlijk aangehaald; de uitleg per stuk is mijn lezing</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Heights/Heights.lean#L45-L50">Heights.lean, lines 47–50</a> · quoted verbatim; the explanation per piece is my reading</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat je hier ziet</span><span class="en">What you see here</span></h2>
+    <p class="nl">Het mensenbewijs en het Lean-bewijs zijn <b>hetzelfde bewijs</b>: dezelfde getuigen, dezelfde vier controles. Het verschil is wie het rekenwerk doet. De mens schrijft elke stap uit; in Lean noemt de schrijver alleen de rekenregels, en <code>simp_all</code> en <code>grind</code> vinden zelf hoe ze passen. De kernel controleert daarna het resultaat.</p>
+    <p class="en">The human proof and the Lean proof are <b>the same proof</b>: the same witnesses, the same four checks. The difference is who does the computing. The human writes out every step; in Lean the author only names the rules, and <code>simp_all</code> and <code>grind</code> find by themselves how they fit. The kernel then checks the result.</p><p class="nl">En zo bouwt het verder. Het lemma voor machten is één regel, omdat een <i>n</i>-de macht een product van <i>n</i> gelijke factoren is:</p>
+    <p class="en">And so it builds on. The lemma for powers is one line, because an <i>n</i>-th power is a product of <i>n</i> equal factors:</p><pre>lemma HeightLe.pow (h : HeightLe c y) (n : ℕ) : HeightLe (n * c) (y ^ n) := by
+  simpa using prod (s := Iio n) fun _ _ ↦ h</pre><p class="nl caption">Dit is een van de kortste en eenvoudigste bewijzen in de hele editie. De meeste van de 7 100 lemma's zijn even kort, maar de lange (les 5.5) gaan over veel zwaardere wiskunde dan optellen en vermenigvuldigen.</p>
+    <p class="en caption">This is one of the shortest and simplest proofs in the whole edition. Most of the 7,100 lemmas are just as short, but the long ones (lesson 5.5) are about much heavier mathematics than adding and multiplying.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Welke getuigen kiest het bewijs voor het product?</span><span class="en">Which witnesses does the proof choose for the product?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">H, α en e opnieuw</span><span class="en">H, α and e again</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">nul, nul en nul</span><span class="en">zero, zero and zero</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">H · K, α + β en e + f</span><span class="en">H · K, α + β and e + f</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat doet simp_all hier?</span><span class="en">What does simp_all do here?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">het controleert de eisen met de genoemde rekenregels</span><span class="en">it checks the requirements with the named rules</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">het kiest de getuigen</span><span class="en">it chooses the witnesses</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">het slaat de eisen over</span><span class="en">it skips the requirements</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Is het Lean-bewijs een ander bewijs dan het mensenbewijs?</span><span class="en">Is the Lean proof a different proof from the human one?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">ja, een heel ander</span><span class="en">yes, a completely different one</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">nee, hetzelfde bewijs, korter opgeschreven</span><span class="en">no, the same proof, written more briefly</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">Lean bewijst niets</span><span class="en">Lean proves nothing</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l6-2.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l6-4.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function lx(el){var o=document.getElementById('lxout');var n=document.querySelectorAll('.lp');for(var i=0;i<n.length;i++)n[i].style.background='';el.style.background='rgba(120,200,160,.35)';
+o.innerHTML='<span class="nl">'+el.getAttribute('data-nl')+'</span><span class="en">'+el.getAttribute('data-en')+'</span>';}
+</script>
+</body>
+</html>
