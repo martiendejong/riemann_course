@@ -311,12 +311,8 @@ lessons.update(block7d.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 
 # ---------------------------------------------------------------- index
-ROADMAP = (
-    P("De blokken 3 tot en met 5 zijn beschrijvend (blok 6 laat het idee zien aan een klein bewijs dat wel volledig is): wat elk resultaat zegt, waarvoor het dient en waar je het kunt lezen. Afleiden doen we hier niet; de bewijzen zelf zijn niet doorgewerkt (les 5.5).",
-      "Blocks 3 to 5 are descriptive (block 6 shows the idea on a small proof that is complete): what each result says, what it is for and where to read it. We do not derive anything here; the proofs themselves have not been worked through (lesson 5.5).", "caption")
-    + '<p><b>%s</b>: %s</p>' % (N("Blok 3", "Block 3"), N("geschreven (lessen 3.1 tot en met 3.8).", "written (lessons 3.1 to 3.8)."))
-    + '<p><b>%s</b>: %s</p>' % (N("Blok 4", "Block 4"), N("geschreven (lessen 4.1 tot en met 4.4). Iwasawa-theorie als aparte les vervalt, zie les 4.3.", "written (lessons 4.1 to 4.4). Iwasawa theory as a separate lesson is dropped, see lesson 4.3."))
-    + '<p><b>%s</b>: %s</p>' % (N("Blok 5", "Block 5"), N("geschreven (lessen 5.1 tot en met 5.5). Alle zes blokken zijn nu geschreven; blok 6 bevat het enige bewijs dat de cursus volledig volgt. De cursus groeit verder met verbeteringen van wat er staat en met wat er in de bronnen verandert.", "written (lessons 5.1 to 5.5). All six blocks are now written; block 6 holds the only proof the course follows in full. The course keeps growing with improvements to what is there and with what changes in the sources.")))
+import stand
+ROADMAP = stand.fragment(N, P)
 
 
 def idx():
@@ -372,8 +368,8 @@ def idx():
 <div class="wrap"><div class="lesson-header"><h1 class="nl">Het Lean-bewijs van de Riemann-hypothese, in lessen</h1><h1 class="en">The Lean proof of the Riemann hypothesis, in lessons</h1>
 <p class="lead nl">Door AI geschreven uit de gestructureerde bewijzen van riemann-rev en de gepinde Lean-bron; nog niet door een wiskundige gelezen. Dit is geen bewijs dat de Riemann-hypothese waar is.</p>
 <p class="lead en">Written by AI from riemann-rev's structured proofs and the pinned Lean source; not yet read by a mathematician. This is not a proof that the Riemann hypothesis is true.</p>
-<p class="nl">Te veel om in één keer te lezen? Begin bij <a href="kaart.html"><b>de kaart</b></a>: het bewijs in zes delen, elk met wat het nodig heeft en wat het oplevert.</p>
-<p class="en">Too much to read in one go? Start at <a href="kaart.html"><b>the map</b></a>: the proof in six parts, each with what it needs and what it delivers.</p></div>
+<p class="nl">Te veel om in één keer te lezen? Begin bij <a href="kaart.html"><b>de kaart</b></a>: het bewijs in zes delen, elk met wat het nodig heeft en wat het oplevert. Wat van het bewijs gevolgd is en hoe diep, staat <a href="#stand">onderaan deze pagina</a>.</p>
+<p class="en">Too much to read in one go? Start at <a href="kaart.html"><b>the map</b></a>: the proof in six parts, each with what it needs and what it delivers. What of the proof has been followed and how deeply is <a href="#stand">at the bottom of this page</a>.</p></div>
 <div class="subject"><h2><span class="snum">1</span>%s</h2>
 %s</div>
 <div class="subject"><h2><span class="snum">2</span>%s</h2>
@@ -383,7 +379,7 @@ def idx():
 <div class="subject"><h2><span class="snum">5</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">6</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">7</span>%s</h2>%s</div>
-<div class="subject"><h2><span class="snum">+</span>%s</h2>%s</div>
+<div class="subject" id="stand"><h2><span class="snum">+</span>%s</h2>%s</div>
 <p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a> \u00b7 <a href="correcties.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
 """ % (N("De bovenkant", "The top"), li(b1), N("Wat 'gecontroleerd' betekent, en de discussies", "What 'checked' means, and the debates"), li(b2),
