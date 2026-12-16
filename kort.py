@@ -54,10 +54,10 @@ CSS = ('<style>.kort details{border-top:1px solid rgba(128,128,128,.3);padding:.
 def fragment(N, P):
     out = [CSS, '<div class="subject kort"><h2>', N("Het bewijs in zeven zinnen", "The proof in seven sentences"), '</h2>',
            '<p>', N("<b>In één zin:</b> ", "<b>In one sentence:</b> "), N(*ONE), '</p>',
-           '<p class="caption">', N("Klik op een zin voor een alinea uitleg, en daaronder voor de lessen met alle details.", "Click a sentence for a paragraph of explanation, and below it for the lessons with all the details."), '</p>']
+           '<p class="caption">', N("De zeven zinnen vormen een keten: elke zin vervangt de vraag door een volgende vraag. Eerst alleen de rechterkant; die volgt uit een grens voor een priemsom; die grens volgt uit het inklemmen; enzovoort. Klik op een zin voor een alinea uitleg, en ga daaronder stap voor stap dieper.", "The seven sentences form a chain: each sentence replaces the question by a next question. First only the right-hand side; that follows from a bound for a prime sum; that bound follows from the squeezing; and so on. Click a sentence for a paragraph of explanation, and go deeper step by step below it."), '</p>']
     for i, (sn, se, dn, de, links) in enumerate(STEPS, 1):
         more = " ".join('<a href="%s">%s</a>' % (h, N(a, b)) for h, a, b in links)
-        out += ['<details><summary><b>%d.</b> ' % i, N(sn, se), '</summary><p>', N(dn, de), '</p><p class="more">', N("Meer: ", "More: "), more, '</p></details>']
+        out += ['<details><summary><b>%d.</b> ' % i, N(sn, se), '</summary><p>', N(dn, de), '</p><p class="more"><a href="k%d.html"><b>' % i, N("Stap voor stap, met de plek in de Lean-bron →", "Step by step, with the place in the Lean source →"), '</b></a></p><p class="more">', N("Lessen: ", "Lessons: "), more, '</p></details>']
     out += ['<p class="caption">', N("Deze zinnen beschrijven wat het Lean-bewijs doet. Ze zeggen niet dat de Riemann-hypothese bewezen is. Door AI geschreven, door geen wiskundige nagelezen.",
                                    "These sentences describe what the Lean proof does. They do not say that the Riemann hypothesis is proved. Written by AI, not read by a mathematician."), '</p></div>']
     return "".join(out)

@@ -283,7 +283,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, glossary, kaart, correcties, kort
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, glossary, kaart, correcties, kort, diep
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -386,6 +386,14 @@ def idx():
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 for k, v in lessons.items():
+    _z = diep.LESSON_OF.get(k)
+    if _z:
+        _c = '</a> \u203a <b>'
+        assert _c in v, k
+        v = v.replace(_c, '</a> \u203a <a href="k%d.html">%s</a> \u203a <b>' % (_z, N('zin %d' % _z, 'sentence %d' % _z)), 1)
+    with io.open(k + ".html", "w", encoding="utf-8", newline="\n") as f:
+        f.write(v)
+for k, v in diep.pages(N, GH, [(a, b) for a, b, _c1, _c2, _c3 in kort.STEPS]).items():
     with io.open(k + ".html", "w", encoding="utf-8", newline="\n") as f:
         f.write(v)
 with io.open("index.html", "w", encoding="utf-8", newline="\n") as f:
