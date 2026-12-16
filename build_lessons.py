@@ -281,7 +281,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block3, block3b, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, glossary, kaart
+import block2, block3, block3b, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, glossary, kaart, correcties
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3b.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -353,14 +353,14 @@ def idx():
 <div class="subject"><h2><span class="snum">4</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">5</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">+</span>%s</h2>%s</div>
-<p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a></p>
+<p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a> \u00b7 <a href="correcties.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
 """ % (N("De bovenkant", "The top"), li(b1), N("Wat 'gecontroleerd' betekent, en de discussies", "What 'checked' means, and the debates"), li(b2),
        N("De schatting (begonnen)", "The estimate (begun)"), li(b3),
        N("De prijs van deelbaarheid (begonnen)", "The price of divisibility (begun)"), li(b4),
        N("Zelf lezen (begonnen)", "Reading it yourself (begun)"), li(b5),
        N("Gepland: de diepere lagen", "Planned: the deeper layers"), ROADMAP,
-       N("De kaart: het bewijs in zes delen", "The map: the proof in six parts"), N("Woordenlijst", "Glossary"),
+       N("De kaart: het bewijs in zes delen", "The map: the proof in six parts"), N("Woordenlijst", "Glossary"), N("Correcties", "Corrections"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",
          "Sources: github.com/lsernau/grh-lean (commit 72fead1) and github.com/nasqret/riemann-rev. Report mistakes as an issue in this course's repository."))
 
@@ -375,4 +375,6 @@ with io.open("woordenlijst.html", "w", encoding="utf-8", newline="\n") as f:
     f.write(glossary.build(N))
 with io.open("kaart.html", "w", encoding="utf-8", newline="\n") as f:
     f.write(kaart.build(N, P, GH))
+with io.open("correcties.html", "w", encoding="utf-8", newline=chr(10)) as f:
+    f.write(correcties.build(N, P))
 print("written:", ", ".join(sorted(lessons)) + ", index")
