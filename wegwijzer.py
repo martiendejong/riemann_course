@@ -30,7 +30,7 @@ ROWS = [
      [("l3-3.html", "3.3"), ("l3-7.html", "3.7"), ("k6.html", "zin 6")], [("New/Endgame/ShortAndEnough.lean#L134-L141", "Data.short_forms")],
      "§6.2 en §7.1", "§6.2 and §7.1", "Fact 8 (aangehaald, niet bewezen)", "Fact 8 (quoted, not proved)", "vak 1 (stelling 2, 26 stellingen)", "box 1 (theorem 2, 26 theorems)"),
     ("Stelling B: genoeg vormen", "Theorem B: enough forms",
-     [("l3-6.html", "3.6"), ("k6.html", "zin 6")], [("New/Endgame/ShortAndEnough.lean#L173", "Data.enough_forms")],
+     [("l3-6.html", "3.6"), ("l7-1.html", "7.1"), ("k6.html", "zin 6")], [("New/Endgame/ShortAndEnough.lean#L173", "Data.enough_forms")],
      "", "", "Facts 9 en 10 (aangehaald)", "Facts 9 and 10 (quoted)", "vak 2 (stelling 3, 18 stellingen)", "box 2 (theorem 3, 18 theorems)"),
     ("Stelling C: gehele vormen zijn lang", "Theorem C: integral forms are long",
      [("l3-8.html", "3.8"), ("l3-4.html", "3.4"), ("k6.html", "zin 6")], [("New/Endgame/LongForms.lean#L63", "Data.integral_forms_long"), ("New/Heights/Heights.lean#L21-L28", "HeightLe")],

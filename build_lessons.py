@@ -283,7 +283,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, glossary, kaart, correcties, kort, diep, wegwijzer, proef
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, block7, glossary, kaart, correcties, kort, diep, wegwijzer, proef
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -304,6 +304,7 @@ lessons.update(block5c.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5d.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5e.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block6.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block7.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 
 # ---------------------------------------------------------------- index
@@ -353,6 +354,7 @@ def idx():
           ("l6-2.html", "6.2", "E\u00e9n maat groter: krommen over eindige lichamen", "One size up: curves over finite fields"),
           ("l6-3.html", "6.3", "E\u00e9n echt Lean-bewijs, stap voor stap", "One real Lean proof, step by step"),
           ("l6-4.html", "6.4", "Wat het grote bewijs erbij moet doen", "What the big proof has to add")]
+    b7 = [("l7-1.html", "7.1", "Stelling B: weinig verschuivingen volstaan", "Theorem B: few translates suffice")]
 
     def li(items):
         return "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
@@ -374,6 +376,7 @@ def idx():
 <div class="subject"><h2><span class="snum">4</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">5</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">6</span>%s</h2>%s</div>
+<div class="subject"><h2><span class="snum">7</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">+</span>%s</h2>%s</div>
 <p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a> \u00b7 <a href="correcties.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
@@ -382,6 +385,7 @@ def idx():
        N("De prijs van deelbaarheid", "The price of divisibility"), li(b4),
        N("Zelf lezen", "Reading it yourself"), li(b5),
        N("Waar het idee vandaan komt", "Where the idea comes from"), li(b6),
+       N("Afdalen: de drie stellingen van binnen", "Descending: inside the three theorems"), li(b7),
        N("Stand van de cursus", "State of the course"), ROADMAP,
        N("De kaart: het bewijs in zes delen", "The map: the proof in six parts"), N("Woordenlijst", "Glossary"), N("Correcties", "Corrections"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",

@@ -9,7 +9,7 @@ statements and docstrings, not proofs. Nothing here says that the Riemann hypoth
 # lesson id -> sentence it belongs to (used for the breadcrumb on lesson pages)
 LESSON_OF = {}
 for _n, _ids in ((1, "l1-1 l1-2"), (2, "l1-3 l2-5 l3-11 l3-12"), (3, "l1-4 l3-1 l3-3 l3-4 l3-5 l3-6 l3-7 l3-8 l6-1 l6-2 l6-3 l6-4"),
-                 (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5"),
+                 (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5 l7-1"),
                  (7, "l2-1 l2-2 l2-3 l2-4 l2-6 l2-7 l5-1 l5-4")):
     for _i in _ids.split():
         LESSON_OF[_i] = _n
@@ -170,7 +170,7 @@ DEEP = {
         ("Stelling B bewijzen: bijna alles gevuld", "Proving theorem B: almost everything filled",
          "Te bewijzen: de korte vormen vullen met weinig verschuivingen bijna alle rijen. Dat gaat in twee delen. Een stuk lineaire algebra zegt: als de beelden goed ‘gespreid’ liggen, volstaan weinig verschuivingen. Het zware deel is aantonen dat ze gespreid liggen, met een gemiddelde over alle vormen. Ongeveer 12 procent van de code.",
          "To prove: with few translates the short forms fill almost all rows. That goes in two parts. A piece of linear algebra says: if the images are well ‘spread’, few translates suffice. The heavy part is showing that they are spread, by an average over all forms. About 12 per cent of the code.",
-         [L("3.6", "het idee achter B", "the idea behind B")],
+         [L("3.6", "het idee achter B", "the idea behind B"), L("7.1", "weinig verschuivingen volstaan, helemaal gevolgd", "few translates suffice, followed in full")],
          [("New/Endgame/ShortAndEnough.lean#L173", "Data.enough_forms"), ("New/Heights/OneDeterminant.lean#L90-L97", "IsSpread, exists_few_translates"), ("New/Filling/FillingTheorem.lean#L22", "Data.ramifiedColumns_fill_rows")]),
         ("Stelling C bewijzen: de kern", "Proving theorem C: the core",
          "Te bewijzen: een bijna volledige familie met kleine noemers heeft geen klein volume. De kern is de productformule, toegepast op een verhouding van twee volumes. Daarvoor moet de familie bij <b>elk priemgetal apart</b> ‘bijna geheel’ zijn, en dat is waar het werk zit. De kern zelf is ongeveer 11 procent van de code.",
