@@ -283,7 +283,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block3i, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block6, block7, block7b, block7c, block7d, block7e, block7f, glossary, kaart, correcties, kort, diep, wegwijzer, proef
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block3i, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block5f, block6, block7, block7b, block7c, block7d, block7e, block7f, glossary, kaart, correcties, kort, diep, wegwijzer, proef
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -304,6 +304,7 @@ lessons.update(block5b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5c.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5d.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5e.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block5f.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block6.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block7.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block7b.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -352,7 +353,8 @@ def idx():
           ("l5-2.html", "5.2", "Lib en New", "Lib and New"),
           ("l5-3.html", "5.3", "Het bewijs in 17 lagen", "The proof in 17 layers"),
           ("l5-4.html", "5.4", "Wat er bestaat en hoe je bijdraagt", "What exists and how to contribute"),
-          ("l5-5.html", "5.5", "Het bewijs in cijfers", "The proof in numbers")]
+          ("l5-5.html", "5.5", "Het bewijs in cijfers", "The proof in numbers"),
+          ("l5-6.html", "5.6", "De eerste versie, gezien door een catalogus", "The first version, seen through a catalogue")]
     b6 = [("l6-1.html", "6.1", "Het idee in het klein", "The idea in miniature"),
           ("l6-2.html", "6.2", "E\u00e9n maat groter: krommen over eindige lichamen", "One size up: curves over finite fields"),
           ("l6-3.html", "6.3", "E\u00e9n echt Lean-bewijs, stap voor stap", "One real Lean proof, step by step"),

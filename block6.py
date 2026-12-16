@@ -81,7 +81,7 @@ document.getElementById('mout').innerHTML='<table class="nice">'
 +'<tr><td>L \u2265 4<sup>n</sup></td><td>'+(L>=four?'\u2713':'\u2717')+'</td></tr>'
 +'<tr><td>\u03c0('+M+')</td><td>'+pc+' \u2265 '+bound.toFixed(2)+' '+(pc>=bound?'\u2713':'\u2717')+'</td></tr></table>';}
 document.addEventListener('DOMContentLoaded',mini);"""
-    L["l6-1"] = page("6.1", "l5-5.html", "l6-2.html",
+    L["l6-1"] = page("6.1", "l5-6.html", "l6-2.html",
         ("Het idee in het klein", "The idea in miniature"),
         ("Een volledig bewijs dat je zelf kunt narekenen: klein en toch geheel, dus een grens voor de priemgetallen.", "A complete proof you can check yourself: small and yet integral, hence a bound for the primes."),
         b, js, end=("Volgende: \u00e9\u00e9n maat groter", "Next: one size up"),

@@ -67,8 +67,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
             "Short is not the same as simple here. The proof is <i>written</i> short, but it rests on class field theory, Galois representations and p-adic Hodge theory, and it takes hours of computing to check.")
         + P("De zoektocht naar ongebruikte namen is een ondergrens: een korte naam die elders toevallig voorkomt, telt als gebruikt.", "The search for unused names is a lower bound: a short name that happens to occur elsewhere counts as used.", "caption"))
     b += subject(6, "Hoeveel hiervan behandelt deze cursus?", "How much of this does the course cover?",
-        P("Eerlijk antwoord: <b>weinig, gemeten in regels</b>. Op 16 december 2026, met zeven blokken en 44 lessen geschreven, heb ik geteld wat de lessen aanhalen:",
-          "Honest answer: <b>little, measured in lines</b>. On 16 December 2026, with seven blocks and 44 lessons written, I counted what the lessons cite:")
+        P("Eerlijk antwoord: <b>weinig, gemeten in regels</b>. Op 16 december 2026, met zeven blokken en 45 lessen geschreven, heb ik geteld wat de lessen aanhalen:",
+          "Honest answer: <b>little, measured in lines</b>. On 16 December 2026, with seven blocks and 45 lessons written, I counted what the lessons cite:")
         + '<table class="nice"><tr><th>%s</th><th>%s</th></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr><tr><td>%s</td><td>%s</td></tr></table>' % (
             N("Maat", "Measure"), N("Uitkomst", "Result"),
             N("bronbestanden waar een les naar linkt", "source files a lesson links to"), N("41 van de 794 (5,2 %); daarin staat 6,8 % van de code", "41 of 794 (5.2%); they hold 6.8% of the code"),
@@ -89,8 +89,8 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
 var y=(d/365).toFixed(1).replace('.',',');var ye=(d/365).toFixed(1);
 document.getElementById('rdo').innerHTML='<span class="nl">'+d+' dagen, dat is ongeveer '+y+' jaar zonder vrije dag.</span><span class="en">'+d+' days, that is about '+ye+' years without a day off.</span>';}
 document.addEventListener('DOMContentLoaded',rdt);"""
-    L["l5-5"] = page("5.5", "l5-4.html", "l6-1.html",
+    L["l5-5"] = page("5.5", "l5-4.html", "l5-6.html",
         ("Het bewijs in cijfers", "The proof in numbers"),
         ("Hoe groot het bewijs is, waar de regels zitten, en waarom kort niet hetzelfde is als eenvoudig.", "How large the proof is, where the lines are, and why short is not the same as simple."),
-        b, js, end=("Volgende: blok 6, waar het idee vandaan komt", "Next: block 6, where the idea comes from"), status=STATUS5)
+        b, js, end=("Volgende: de eerste versie, gezien door een catalogus", "Next: the first version, seen through a catalogue"), status=STATUS5)
     return L

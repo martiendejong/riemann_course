@@ -10,7 +10,7 @@ statements and docstrings, not proofs. Nothing here says that the Riemann hypoth
 LESSON_OF = {}
 for _n, _ids in ((1, "l1-1 l1-2"), (2, "l1-3 l2-5 l3-11 l3-12 l3-13"), (3, "l1-4 l3-1 l3-3 l3-4 l3-5 l3-6 l3-7 l3-8 l6-1 l6-2 l6-3 l6-4"),
                  (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5 l7-1 l7-2 l7-3 l7-4 l7-5 l7-6"),
-                 (7, "l2-1 l2-2 l2-3 l2-4 l2-6 l2-7 l5-1 l5-4")):
+                 (7, "l2-1 l2-2 l2-3 l2-4 l2-6 l2-7 l5-1 l5-4 l5-6")):
     for _i in _ids.split():
         LESSON_OF[_i] = _n
 
@@ -217,7 +217,7 @@ DEEP = {
         ("Wat mensen ermee deden", "What people did with it",
          "Wiskundigen hebben uiteenzettingen geschreven, en er zijn projecten die het bewijs in gewone wiskundige taal uitschrijven of het nalezen verdelen. Geen tijdschrift of referent heeft het beoordeeld.",
          "Mathematicians have written expositions, and there are projects that write the proof out in ordinary mathematical language or divide the reading. No journal or referee has assessed it.",
-         [L("5.4", "wat er bestaat en hoe je bijdraagt", "what exists and how to contribute"), ("wegwijzer.html", "de wegwijzer: waar staat wat in elk project", "the signpost: what is where in each project"), L("2.6", "zo volg je het zelf", "how to follow it yourself")],
+         [L("5.4", "wat er bestaat en hoe je bijdraagt", "what exists and how to contribute"), L("5.6", "de eerste versie, gezien door een catalogus", "the first version, seen through a catalogue"), ("wegwijzer.html", "de wegwijzer: waar staat wat in elk project", "the signpost: what is where in each project"), L("2.6", "zo volg je het zelf", "how to follow it yourself")],
          []),
         ("Hoe betrouwbaar deze cursus is", "How reliable this course is",
          "Deze cursus is door AI geschreven en door geen wiskundige nagelezen. Een leesronde langs de artikelen vond ruim twintig fouten, die zijn hersteld en op de correctiepagina staan. Reken erop dat er meer zijn.",
