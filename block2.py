@@ -84,11 +84,12 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
     b += subject(4, "Wie meldt wat", "Who reports what",
         P("Volgens de README van riemann-rev staan er 20 geregistreerde controles van het volledige bewijs: 10 door het leesproject zelf en 10 door anderen. De meeste gaan over het oorspronkelijke archief. Enkele voorbeelden, steeds <b>zoals gemeld</b>:",
           "According to riemann-rev's README there are 20 recorded checks of the complete proof: 10 by the reading project itself and 10 by others. Most concern the original archive. A few examples, each <b>as reported</b>:")
-        + '<ul><li>%s</li><li>%s</li><li>%s</li><li>%s</li></ul>' % (
+        + '<ul><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li></ul>' % (
             N("Andrew Sutherland (MIT): de originele Lean-bouw geaccepteerd.", "Andrew Sutherland (MIT): the original Lean build accepted."),
             N("Simon DeDeo: een tweede volledige replay van de kernel, 175.187 van 175.187 bestanden geaccepteerd.", "Simon DeDeo: a second full kernel replay, 175,187 of 175,187 accepted."),
             N("Een bouw van de compacte editie op commit 72fead10 met nanoda en Lean's strenge kernel, door een derde partij (jungdaesuh).", "A build of the compact edition at commit 72fead10 with nanoda and Lean's hardened kernel, by a third party (jungdaesuh)."),
-            N("Een verificatierapport van de compacte editie door een (andere) indiener, met zes checkers die accepteren (riemann-rev #17).", "A verification report on the compact edition by an (other) submitter, with six checkers that accept (riemann-rev #17)."))
+            N("Een verificatierapport van de compacte editie door een (andere) indiener, met zes checkers die accepteren (riemann-rev #17).", "A verification report on the compact edition by an (other) submitter, with six checkers that accept (riemann-rev #17)."),
+            N("Een strengere nacontrole met het gereedschap QED_LEAF (arXiv 2612.17783, 10 december 2026): beide edities kwamen erdoor in 2 en 4 uur. Het gereedschap wijst ook geldige bewijzen af die gecompileerde code gebruiken die het profiel niet toestaat. Alleen de samenvatting gelezen.", "A stricter re-check with the tool QED_LEAF (arXiv 2612.17783, 10 December 2026): both editions passed in 2 and 4 hours. The tool also rejects valid proofs that use compiled code the profile does not allow. Abstract only."))
         + src('<a href="%s#readme">README van riemann-rev</a>', '<a href="%s#readme">riemann-rev README</a>') % RRREPO)
     b += subject(5, "Wat dit nog steeds niet is", "What this still is not",
         P("Veel onafhankelijke controles maken <b>een fout van de machine</b> onwaarschijnlijk. Ze zeggen niets over of een wiskundige het argument <b>begrijpt</b> of heeft nagelezen. Een tijdschrift of referent heeft dat nog niet gedaan. Dat is precies het gat waarvoor deze cursus bestaat.",
