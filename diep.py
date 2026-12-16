@@ -202,7 +202,7 @@ DEEP = {
         ("Wat Lean controleert", "What Lean checks",
          "Een klein programma, de kernel, controleert elke stap. De eindstellingen hangen volgens de meldingen alleen af van de drie standaardaxioma's. Wat Lean niet controleert: of de uitspraak is wat je bedoelt, en of namen en toelichting zeggen wat de formules zeggen.",
          "A small program, the kernel, checks every step. According to the reports the final theorems depend only on the three standard axioms. What Lean does not check: whether the statement is what you mean, and whether names and commentary say what the formulas say.",
-         [L("2.1", "wat ‘Lean heeft het gecontroleerd’ betekent", "what ‘Lean checked it’ means")],
+         [L("2.1", "wat ‘Lean heeft het gecontroleerd’ betekent", "what ‘Lean checked it’ means"), ("proef.html", "proef: toelichting tegen uitspraak voor 18 stellingen", "pilot: commentary against statement for 18 theorems")],
          [("Statements.lean", "Statements.lean")]),
         ("Controles door anderen", "Checks by others",
          "Anderen melden dat ze het bewijs zelf hebben gebouwd en met onafhankelijke controleurs hebben nagelopen. Ik heb dat niet zelf gedaan. Les 2.7 beschrijft in vijf treden hoe je het zelf kunt doen en wat elke trede wel en niet vaststelt.",
