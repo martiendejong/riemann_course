@@ -91,8 +91,8 @@ o.innerHTML='<table class="nice">'
 +'<tr><td><span class="nl">stelling C: D(h_main \\u2212 3L) \\u2264 V + 2\\u03b4</span><span class="en">theorem C: D(h_main \\u2212 3L) \\u2264 V + 2\\u03b4</span></td><td>'+lhs+' \\u2264 '+rhs+'</td><td>'+ok(lhs<=rhs)+'</td></tr>'
 +'<tr><td><span class="nl">kleinste V die nog kan</span><span class="en">smallest V still possible</span></td><td colspan="2">'+(D*(h-2*Lv)-2*d-D*bb)+'</td></tr></table>';}
 document.addEventListener('DOMContentLoaded',cc);"""
-    L["l7-2"] = page("7.2", "l7-1.html", None,
+    L["l7-2"] = page("7.2", "l7-1.html", "l7-3.html",
         ("Stelling C: de slotzet, regel voor regel", "Theorem C: the final move, line by line"),
         ("Vijf regels: twee verhoudingen met product 1, hoogten die optellen, en de productformule.", "Five lines: two ratios with product 1, heights that add, and the product formula."),
-        b, js, end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=status)
+        b, js, end=("Volgende: het plafond", "Next: the ceiling"), status=status)
     return L

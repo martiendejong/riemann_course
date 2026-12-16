@@ -9,7 +9,7 @@ statements and docstrings, not proofs. Nothing here says that the Riemann hypoth
 # lesson id -> sentence it belongs to (used for the breadcrumb on lesson pages)
 LESSON_OF = {}
 for _n, _ids in ((1, "l1-1 l1-2"), (2, "l1-3 l2-5 l3-11 l3-12"), (3, "l1-4 l3-1 l3-3 l3-4 l3-5 l3-6 l3-7 l3-8 l6-1 l6-2 l6-3 l6-4"),
-                 (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5 l7-1 l7-2"),
+                 (4, "l3-2 l3-10"), (5, "l3-9"), (6, "l4-1 l4-2 l4-3 l4-4 l5-2 l5-3 l5-5 l7-1 l7-2 l7-3"),
                  (7, "l2-1 l2-2 l2-3 l2-4 l2-6 l2-7 l5-1 l5-4")):
     for _i in _ids.split():
         LESSON_OF[_i] = _n
@@ -94,8 +94,8 @@ DEEP = {
         ("Samen: het plafond", "Together: the ceiling",
          "Uit A en B samen komt één familie die bijna volledig is, kleine noemers heeft en waarvan het volume klein is. Dat is de bovengrens.",
          "From A and B together comes one family that is almost complete, has small denominators and whose volume is small. That is the upper bound.",
-         [L("3.10", "de rekening regel voor regel", "the calculation line by line")],
-         [("New/Endgame/LongForms.lean#L75-L81", "Data.exists_family_covolumeSq_le")]),
+         [L("7.3", "het plafond, stap voor stap", "the ceiling, step by step"), L("3.10", "de rekening regel voor regel", "the calculation line by line")],
+         [("New/Endgame/LongForms.lean#L75-L81", "Data.exists_family_covolumeSq_le"), ("Lib/Adelic/CuspForms/LevelForms.lean#L227-L233", "covolumeSq_le (Hadamard)")]),
         ("Stelling C: de vloer", "Theorem C: the floor",
          "Een bijna volledige familie met kleine noemers kan geen klein volume hebben. Het bewijs daarvan gebruikt de productformule: voor een gewoon getal heffen de groottes bij alle priemgetallen en de gewone grootte elkaar precies op, dus iets dat overal ‘geheel’ is kan niet klein zijn.",
          "An almost complete family with small denominators cannot have a small volume. Its proof uses the product formula: for an ordinary number the sizes at all primes and the ordinary size cancel exactly, so something that is ‘integral’ everywhere cannot be small.",

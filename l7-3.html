@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 7.3 · Het plafond: van korte vormen naar een klein volume</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <a href="k6.html"><span class="nl">zin 6</span><span class="en">sentence 6</span></a> › <b>7.3</b></div>
+    <h1 class="nl">Het plafond: van korte vormen naar een klein volume</h1><h1 class="en">The ceiling: from short forms to a small volume</h1>
+    <p class="lead nl">Hoe de stellingen A en B samen één familie geven: een basis kiezen, de noemers tellen, en de ongelijkheid van Hadamard.</p><p class="lead en">How theorems A and B together give one family: choosing a basis, counting the denominators, and Hadamard's inequality.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs van de Riemann-hypothese, en niet door een mens nagekeken. Deze les volgt hoe de gepinde Lean-bron (commit <code>72fead1</code>) uit de stellingen A en B één familie met een klein volume maakt: het plafond. De aangehaalde regels staan letterlijk in de bron; de uitleg is mijn lezing. De stellingen A en B zelf zijn als gegeven genomen, en de ongelijkheid van Hadamard laat ik alleen in het platte vlak zien. Door AI geschreven.</p>
+    <p class="en">Not a proof of the Riemann hypothesis, and not checked by a human. This lesson follows how the pinned Lean source (commit <code>72fead1</code>) makes one family with a small volume out of theorems A and B: the ceiling. The quoted lines stand verbatim in the source; the explanation is my reading. Theorems A and B themselves are taken as given, and I show Hadamard's inequality in the plane only. Written by AI.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat er moet komen</span><span class="en">What has to come out</span></h2>
+    <pre>/-- There are n ≥ (1 − 4/b²)D independent rows, D = dim(rows), of index at most 5D log(1 + b²)
+fa log³ b, whose untwisted lifts have squared covolume at most exp(n(h_main − m·rem + fa
+log⁴ b)) at all σ ∈ Aut ℂ. -/</pre><p class="nl">Dit is het <b>plafond</b> waar les 3.10 mee begon: één familie rijen die bijna volledig is, kleine noemers heeft en een klein volume. Stelling A levert korte vormen, stelling B zegt dat het er genoeg zijn. Het bewijs dat die twee samen dit opleveren is elf regels.</p>
+    <p class="en">This is the <b>ceiling</b> that lesson 3.10 started from: one family of rows that is almost complete, has small denominators and a small volume. Theorem A supplies short forms, theorem B says there are enough of them. The proof that these two together yield this is eleven lines.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L75-L92">LongForms.lean, regels 75 tot 92</a> · letterlijk aangehaald, zelf gelezen</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/LongForms.lean#L75-L92">LongForms.lean, lines 75 to 92</a> · quoted verbatim, read by me</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De familie: een basis uit de verschoven vormen</span><span class="en">The family: a basis from the translated forms</span></h2>
+    <pre>  -- the family: a basis among the translates
+  let Y := Set.image2 (B ·) t S</pre><p class="nl">Stelling A geeft een verzameling <i>S</i> van korte vormen. Stelling B geeft een kleine verzameling <i>t</i> van verschuivingen. Neem alle beelden: elke vorm uit <i>S</i>, onder elke verschuiving uit <i>t</i>. Dat is <i>Y</i>. Kies daaruit een <b>basis</b> van wat <i>Y</i> opspant: zoveel vormen als nodig, en niet meer. Dat is de familie.</p>
+    <p class="en">Theorem A gives a set <i>S</i> of short forms. Theorem B gives a small set <i>t</i> of translates. Take all images: every form from <i>S</i>, under every translate from <i>t</i>. That is <i>Y</i>. Choose from it a <b>basis</b> of what <i>Y</i> spans: as many forms as needed, and no more. That is the family.</p><p class="nl">Drie eigenschappen moeten nu volgen.</p>
+    <p class="en">Three properties now have to follow.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Bijna volledig, en kleine noemers</span><span class="en">Almost complete, and small denominators</span></h2>
+    <pre>  -- index and length</pre><ol><li><span class="nl"><b>Bijna volledig.</b> Omdat <i>S</i> alle vertakte kolommen opspant (stelling A), spant <i>Y</i> hetzelfde op als alle beelden samen. Stelling B zegt dat dat minstens het deel (1 − 4/<i>b</i>²) van de rijen is.</span><span class="en"><b>Almost complete.</b> Because <i>S</i> spans all ramified columns (theorem A), <i>Y</i> spans the same as all the images together. Theorem B says that this is at least the share (1 − 4/<i>b</i>²) of the rows.</span></li><li><span class="nl"><b>Kleine noemers.</b> Het tweede deel van stelling A zegt: elke familie uit zulke beelden heeft index hoogstens (aantal verschuivingen) · dim(kolommen) · ℬ. Stelling B begrenst dat aantal maal die dimensie door 5 · <i>D</i> · log(1 + <i>b</i>²). Samen: index hoogstens 5 · <i>D</i> · log(1 + <i>b</i>²) · ℬ.</span><span class="en"><b>Small denominators.</b> The second part of theorem A says: every family from such images has index at most (number of translates) · dim(columns) · ℬ. Theorem B bounds that number times that dimension by 5 · <i>D</i> · log(1 + <i>b</i>²). Together: index at most 5 · <i>D</i> · log(1 + <i>b</i>²) · ℬ.</span></li></ol><p class="nl caption">Hier zie je waarom stelling B niet alleen ‘genoeg’ maar ook ‘weinig verschuivingen’ zegt (les 7.1): het aantal verschuivingen komt terug in de noemers.</p>
+    <p class="en caption">Here you see why theorem B says not only ‘enough’ but also ‘few translates’ (lesson 7.1): the number of translates comes back in the denominators.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Klein volume: de ongelijkheid van Hadamard</span><span class="en">Small volume: Hadamard's inequality</span></h2>
+    <pre>/-- Hadamard's inequality: k forms of squared norm at most e^β at σ have squared covolume at
+most e^(kβ) at σ. -/
+lemma covolumeSq_le : covolumeSq z σ ≤ exp (k * β) := by</pre><p class="nl">Stelling A zegt iets over elke vorm <b>apart</b>: zijn lift is kort. Het plafond gaat over het <b>volume</b> van de hele familie. De brug is een oude ongelijkheid van Hadamard: een volume is hoogstens het product van de lengtes van de zijden. Zijn alle <i>n</i> zijden hoogstens e<sup><i>h</i>/2</sup> lang, dan is het volume in het kwadraat hoogstens e<sup><i>n</i> · <i>h</i></sup>.</p>
+    <p class="en">Theorem A says something about each form <b>separately</b>: its lift is short. The ceiling is about the <b>volume</b> of the whole family. The bridge is an old inequality of Hadamard: a volume is at most the product of the lengths of the sides. If all <i>n</i> sides are at most e<sup><i>h</i>/2</sup> long, then the squared volume is at most e<sup><i>n</i> · <i>h</i></sup>.</p><p class="nl">In het platte vlak kun je het zien. Twee zijden spannen een parallellogram op. De oppervlakte is het grootst als ze loodrecht staan, en dan is ze precies het product van de lengtes.</p>
+    <p class="en">In the plane you can see it. Two sides span a parallelogram. The area is largest when they are perpendicular, and then it is exactly the product of the lengths.</p><div class="figure"><div class="controls"><label><span class="nl">hoek</span><span class="en">angle</span> <input id="ha" type="range" min="5" max="175" value="60" oninput="had()"> <b id="hav"></b>°</label>
+        <label>a <input id="hx" type="range" min="2" max="10" value="8" oninput="had()"></label>
+        <label>b <input id="hy" type="range" min="2" max="10" value="5" oninput="had()"></label></div>
+        <svg id="hsvg" viewBox="0 0 320 170" style="width:100%;max-width:420px"></svg><p id="hout" class="caption"></p></div><p class="nl">In het bewijs is het ‘volume in het kwadraat’ de determinant van een tabel met alle onderlinge producten van de vormen (<code>covolumeSq</code>). In twee dimensies is die determinant <i>a</i>²<i>b</i>² − (<i>a</i> · <i>b</i>)², en dat is hoogstens <i>a</i>²<i>b</i>². De algemene ongelijkheid haalt de bron uit de bibliotheek.</p>
+    <p class="en">In the proof the ‘squared volume’ is the determinant of a table with all mutual products of the forms (<code>covolumeSq</code>). In two dimensions that determinant is <i>a</i>²<i>b</i>² − (<i>a</i> · <i>b</i>)², and that is at most <i>a</i>²<i>b</i>². The general inequality the source takes from the library.</p><p class="src"><span class="nl"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean#L227-L233">LevelForms.lean, regels 227 tot 233</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean#L204-L206">covolumeSq, regels 204 tot 206</a> · letterlijk aangehaald</span><span class="en"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean#L227-L233">LevelForms.lean, lines 227 to 233</a> · <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Adelic/CuspForms/LevelForms.lean#L204-L206">covolumeSq, lines 204 to 206</a> · quoted verbatim</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat er nu ligt</span><span class="en">What is on the table now</span></h2>
+    <p class="nl">De familie telt <i>n</i> vormen, elk met een lift van kwadraatnorm hoogstens e<sup><i>h</i></sup> met <i>h</i> = <i>h</i>_main − <i>m</i> · rest + <i>L</i>. Met Hadamard is het volume in het kwadraat hoogstens e<sup><i>n</i> · <i>h</i></sup>. Let op de <i>n</i> in de exponent: het plafond telt de dimensies die de familie echt heeft, niet alle <i>D</i>. Dat is het scheve randje dat les 3.10 met een grove grens oplost.</p>
+    <p class="en">The family has <i>n</i> forms, each with a lift of squared norm at most e<sup><i>h</i></sup> with <i>h</i> = <i>h</i>_main − <i>m</i> · remainder + <i>L</i>. With Hadamard the squared volume is at most e<sup><i>n</i> · <i>h</i></sup>. Note the <i>n</i> in the exponent: the ceiling counts the dimensions the family really has, not all <i>D</i>. That is the awkward edge that lesson 3.10 resolves with a crude bound.</p><p class="nl">Daarmee zijn de drie schakels rond de hoofdongelijkheid gevolgd: het plafond (deze les), de vloer (les 7.2) en de rekening die ze naast elkaar legt (les 3.10). Wat als gegeven blijft: dat de vormen kort zijn (A), dat ze gespreid liggen (de zware helft van B), en de twee hoogtegrenzen onder C.</p>
+    <p class="en">With that the three links around the main inequality have been followed: the ceiling (this lesson), the floor (lesson 7.2) and the calculation that puts them side by side (lesson 3.10). What remains taken as given: that the forms are short (A), that they are spread (the heavy half of B), and the two height bounds under C.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Waaruit wordt de familie gekozen?</span><span class="en">What is the family chosen from?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">uit alle priemgetallen</span><span class="en">from all primes</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">uit de korte vormen van A, verschoven met de verschuivingen van B</span><span class="en">from the short forms of A, translated by the translates of B</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">uit de twists</span><span class="en">from the twists</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat zegt de ongelijkheid van Hadamard?</span><span class="en">What does Hadamard's inequality say?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">een volume is hoogstens het product van de lengtes van de zijden</span><span class="en">a volume is at most the product of the lengths of the sides</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">een volume is altijd 1</span><span class="en">a volume is always 1</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">korte vormen bestaan niet</span><span class="en">short forms do not exist</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waarom doet het aantal verschuivingen ertoe?</span><span class="en">Why does the number of translates matter?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">het bepaalt het aantal priemgetallen</span><span class="en">it determines the number of primes</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">het doet er niet toe</span><span class="en">it does not matter</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">het komt terug in de grens voor de noemers (de index)</span><span class="en">it comes back in the bound for the denominators (the index)</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l7-2.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van wat tot nu toe geschreven is</span><span class="en">End of what has been written so far</span></span></div>
+</div>
+<script>
+function had(){var t=parseInt(document.getElementById('ha').value,10),a=parseInt(document.getElementById('hx').value,10),b=parseInt(document.getElementById('hy').value,10);
+document.getElementById('hav').textContent=t;var r=t*Math.PI/180,s=14,ox=40,oy=150;
+var ax=a*s,ay=0,bx=b*s*Math.cos(r),by=-b*s*Math.sin(r);
+var P=[[ox,oy],[ox+ax,oy],[ox+ax+bx,oy+by],[ox+bx,oy+by]].map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
+document.getElementById('hsvg').innerHTML='<polygon points="'+P+'" fill="rgba(120,200,160,.3)" stroke="currentColor" stroke-width="1.5"/>'
++'<line x1="'+ox+'" y1="'+oy+'" x2="'+(ox+ax)+'" y2="'+oy+'" stroke="currentColor" stroke-width="3"/>'
++'<line x1="'+ox+'" y1="'+oy+'" x2="'+(ox+bx).toFixed(1)+'" y2="'+(oy+by).toFixed(1)+'" stroke="currentColor" stroke-width="3"/>';
+var area=a*b*Math.sin(r),dot=a*b*Math.cos(r),gram=a*a*b*b-dot*dot;
+document.getElementById('hout').innerHTML='<span class="nl">oppervlakte</span><span class="en">area</span> = '+area.toFixed(2)+' \u2264 a \u00b7 b = '+(a*b)+' \u00b7 <span class="nl">in het kwadraat</span><span class="en">squared</span>: a\u00b2b\u00b2 \u2212 (a\u00b7b)\u00b2 = '+gram.toFixed(1)+' \u2264 '+(a*a*b*b);}
+document.addEventListener('DOMContentLoaded',had);
+</script>
+</body>
+</html>
