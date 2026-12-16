@@ -72,8 +72,8 @@ document.getElementById('hsvg').innerHTML='<polygon points="'+P+'" fill="rgba(12
 var area=a*b*Math.sin(r),dot=a*b*Math.cos(r),gram=a*a*b*b-dot*dot;
 document.getElementById('hout').innerHTML='<span class="nl">oppervlakte</span><span class="en">area</span> = '+area.toFixed(2)+' \\u2264 a \\u00b7 b = '+(a*b)+' \\u00b7 <span class="nl">in het kwadraat</span><span class="en">squared</span>: a\\u00b2b\\u00b2 \\u2212 (a\\u00b7b)\\u00b2 = '+gram.toFixed(1)+' \\u2264 '+(a*a*b*b);}
 document.addEventListener('DOMContentLoaded',had);"""
-    L["l7-3"] = page("7.3", "l7-2.html", None,
+    L["l7-3"] = page("7.3", "l7-2.html", "l7-4.html",
         ("Het plafond: van korte vormen naar een klein volume", "The ceiling: from short forms to a small volume"),
         ("Hoe de stellingen A en B samen één familie geven: een basis kiezen, de noemers tellen, en de ongelijkheid van Hadamard.", "How theorems A and B together give one family: choosing a basis, counting the denominators, and Hadamard's inequality."),
-        b, js, end=("Einde van wat tot nu toe geschreven is", "End of what has been written so far"), status=status)
+        b, js, end=("Volgende: stelling A van binnen", "Next: inside theorem A"), status=status)
     return L

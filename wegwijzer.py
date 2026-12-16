@@ -27,7 +27,7 @@ ROWS = [
      [("l3-9.html", "3.9"), ("k5.html", "zin 5")], [("New/Main.lean#L146-L168", "eventually_primeError_le_rpow"), ("New/Endgame/ShortAndEnough.lean#L84-L87", "Data.remainder_eq"), ("New/Data/DataExist.lean#L47-L51", "exists_data")],
      "stelling 1.2; in zijn editie zonder het venster", "Theorem 1.2; without the window in his edition", "stellingen 5.10, 6.2, 4.9 en 3.6", "Theorems 5.10, 6.2, 4.9 and 3.6", "vak 6", "box 6"),
     ("Stelling A: korte vormen", "Theorem A: short forms",
-     [("l3-3.html", "3.3"), ("l3-7.html", "3.7"), ("k6.html", "zin 6")], [("New/Endgame/ShortAndEnough.lean#L134-L141", "Data.short_forms")],
+     [("l3-3.html", "3.3"), ("l7-4.html", "7.4"), ("l3-7.html", "3.7"), ("k6.html", "zin 6")], [("New/Endgame/ShortAndEnough.lean#L134-L141", "Data.short_forms")],
      "§6.2 en §7.1", "§6.2 and §7.1", "Fact 8 (aangehaald, niet bewezen)", "Fact 8 (quoted, not proved)", "vak 1 (stelling 2, 26 stellingen)", "box 1 (theorem 2, 26 theorems)"),
     ("Stelling B: genoeg vormen", "Theorem B: enough forms",
      [("l3-6.html", "3.6"), ("l7-1.html", "7.1"), ("k6.html", "zin 6")], [("New/Endgame/ShortAndEnough.lean#L173", "Data.enough_forms")],
