@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 8.6 · De hele top in één blik</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>8.6</b></div>
+    <h1 class="nl">De hele top in één blik</h1><h1 class="en">The whole top at a glance</h1>
+    <p class="lead nl">Alle schakels van de top op een rij, met per schakel hoe diep die gevolgd is en wat een menselijke lezer nog moet doen.</p><p class="lead en">All links of the top in a row, with for each how deeply it was followed and what a human reader still has to do.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs van de Riemann-hypothese, en niet door een mens nagekeken. Deze les citeert geen nieuwe Lean-regels: ze zet de lessen 8.1 tot 8.5 en de eerdere lessen over de top op een rij en zegt per schakel hoe diep die gevolgd is. Geen wiskundige heeft dit gelezen.</p>
+    <p class="en">Not a proof of the Riemann hypothesis, and not checked by a human. This lesson quotes no new Lean lines: it puts lessons 8.1 to 8.5 and the earlier lessons on the top in a row and says for each link how deeply it has been followed. No mathematician has read this.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De keten in één blik</span><span class="en">The chain at a glance</span></h2>
+    <p class="nl">Van boven naar beneden: de eindstelling volgt uit <code>New.grh</code>; die volgt uit het criterium (een kleine priemfout laat geen nulpunt rechts van ½ toe) samen met Landau; het criterium krijgt zijn grens uit (⋆); (⋆) komt uit de stellingen A, B en C; en één goed priemgetal <i>d</i> komt uit de telling voor de twists. Hieronder staat per schakel hoe diep we gekomen zijn.</p>
+    <p class="en">From top to bottom: the final theorem follows from <code>New.grh</code>; that follows from the criterion (a small prime error allows no zero right of ½) together with Landau; the criterion gets its bound from (⋆); (⋆) comes from theorems A, B and C; and one good prime <i>d</i> comes from the twist count. Below, for each link, how deep we got.</p><div style="overflow-x:auto"><table class="nice"><tr><th><span class="nl">Schakel</span><span class="en">Link</span></th><th><span class="nl">Hoe diep gevolgd</span><span class="en">How deeply followed</span></th><th><span class="nl">Les</span><span class="en">Lesson</span></th></tr><tr><td><span class="nl">De eindstelling: <code>riemannHypothesis</code> uit <code>New.grh</code></span><span class="en">The final theorem: <code>riemannHypothesis</code> from <code>New.grh</code></span></td><td><span class="nl">regel voor regel</span><span class="en">line by line</span></td><td style="white-space:nowrap"><a href="l3-11.html">3.11</a></td></tr><tr><td><span class="nl">Het criterium: een kleine priemfout geeft geen nulpunt rechts van ½</span><span class="en">The criterion: a small prime error gives no zero right of ½</span></td><td><span class="nl">regel voor regel; de aangeroepen lemma's zijn zwarte dozen en de laatste <code>simp</code> is niet nagespoord</span><span class="en">line by line; the lemmas it calls are black boxes and the last <code>simp</code> was not traced</span></td><td style="white-space:nowrap"><a href="l8-3.html">8.3</a>, <a href="l3-12.html">3.12</a></td></tr><tr><td><span class="nl">Landau: één kant van de nulpunten is genoeg</span><span class="en">Landau: one side of the zeros is enough</span></td><td><span class="nl">regel voor regel via de lange editie; Mathlib-stellingen en tactieken niet gevolgd</span><span class="en">line by line via the long edition; Mathlib theorems and tactics not followed</span></td><td style="white-space:nowrap"><a href="l8-4.html">8.4</a>, <a href="l3-13.html">3.13</a></td></tr><tr><td><span class="nl">Van (⋆) naar de priemfout</span><span class="en">From (⋆) to the prime error</span></td><td><span class="nl">regel voor regel, met veel reconstructies; het bestaan van de gegevens, het venster-lemma en de polariteit zijn alleen idee</span><span class="en">line by line with many reconstructions; existence of the data, the window lemma and polarity are only the idea</span></td><td style="white-space:nowrap"><a href="l8-2.html">8.2</a>, <a href="l3-9.html">3.9</a></td></tr><tr><td><span class="nl">(⋆) zelf, uit plafond en vloer</span><span class="en">(⋆) itself, from ceiling and floor</span></td><td><span class="nl">regel voor regel</span><span class="en">line by line</span></td><td style="white-space:nowrap"><a href="l3-10.html">3.10</a></td></tr><tr><td><span class="nl">De telling voor de twists en wat daaruit volgt (één goed priemgetal <i>d</i>)</span><span class="en">The twist count and what follows from it (one good prime <i>d</i>)</span></td><td><span class="nl">uitspraak en gebruik gevolgd; het bewijs van de telling niet</span><span class="en">statement and use followed; the proof of the count not</span></td><td style="white-space:nowrap"><a href="l8-5.html">8.5</a>, <a href="l2-5.html">2.5</a></td></tr><tr><td><span class="nl">Het gereedschap: karakters, L-functies, de priemfout</span><span class="en">The toolbox: characters, L-functions, the prime error</span></td><td><span class="nl">definities en uitspraken regel voor regel; waarom <i>d</i> ≡ 7 mod 8 en de constante: alleen idee</span><span class="en">definitions and statements line by line; why <i>d</i> ≡ 7 mod 8 and the constant: idea only</span></td><td style="white-space:nowrap"><a href="l8-1.html">8.1</a></td></tr><tr><td><span class="nl">De stellingen A, B en C zelf (waar (⋆) op leunt)</span><span class="en">Theorems A, B and C themselves (what (⋆) leans on)</span></td><td><span class="nl">niet in dit hoofdstuk: zie blok 3, 4 en 7</span><span class="en">not in this chapter: see blocks 3, 4 and 7</span></td><td style="white-space:nowrap"><a href="kaart.html">kaart</a></td></tr></table></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Wat dit hoofdstuk wel en niet bereikt</span><span class="en">What this chapter does and does not achieve</span></h2>
+    <p class="nl">De bovenkant is nu van begin tot eind uitgelegd: elke schakel boven A, B en C heeft een les die de Lean-tekst volgt, en waar een stap niet gevolgd is staat dat er in gewone woorden bij. Dat betekent <b>niet</b> dat de top is nagekeken: het volgen is door AI gedaan, en de zware lemma's onder de top (Jutila, de polariteit van de priemfout, Mathlib-stellingen, de stellingen A, B en C) blijven zwarte dozen.</p>
+    <p class="en">The top is now explained from end to end: every link above A, B and C has a lesson that follows the Lean text, and where a step was not followed it says so in plain words. That does <b>not</b> mean the top has been checked: the following was done by AI, and the heavy lemmas under the top (Jutila, the polarity of the prime error, Mathlib theorems, theorems A, B and C) remain black boxes.</p><p class="nl">Over de telling voor de twists: in de compacte editie is het een <code>lemma</code> met een eigen Lean-bewijs, geen aanname van <code>New.grh</code>. Als dat bewijs niet standhoudt, wordt de eindstelling afhankelijk van die ene existentiebewering (les 8.5).</p>
+    <p class="en">About the twist count: in the compact edition it is a <code>lemma</code> with its own Lean proof, not a hypothesis of <code>New.grh</code>. If that proof did not hold up, the final theorem would depend on that single existence claim (lesson 8.5).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Wat een menselijke lezer nog moet doen</span><span class="en">What a human reader still has to do</span></h2>
+    <ol><li><span class="nl">Een wiskundige met analytische getaltheorie leest 8.2 tot 8.4 naast de Lean-tekst en de lange editie.</span><span class="en">A mathematician with analytic number theory reads 8.2 to 8.4 beside the Lean text and the long edition.</span></li><li><span class="nl">Iemand beoordeelt of de telling voor de twists echt volgt uit Jutila (1975) en Heath-Brown (1995), of dat het Lean-bewijs op eigen benen staat (8.5).</span><span class="en">Someone judges whether the twist count really follows from Jutila (1975) and Heath-Brown (1995), or whether the Lean proof stands on its own (8.5).</span></li><li><span class="nl">Iemand controleert of de uitspraak van <code>riemannHypothesis</code> in <code>Statements.lean</code> echt de Riemann-hypothese is (les 2.1 en 8.1).</span><span class="en">Someone checks that the statement of <code>riemannHypothesis</code> in <code>Statements.lean</code> really is the Riemann hypothesis (lessons 2.1 and 8.1).</span></li><li><span class="nl">Een lezer neemt de zwarte dozen een voor een door, te beginnen met de kleinste: de top is 1,6% van de code.</span><span class="en">A reader takes the black boxes one by one, starting with the smallest: the top is 1.6% of the code.</span></li></ol>
+  </div>
+<div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Heeft dit hoofdstuk de top door mensen laten nakijken?</span><span class="en">Has this chapter had the top checked by humans?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">ja, door de Lean-kernel</span><span class="en">yes, by the Lean kernel</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">ja, door een referent</span><span class="en">yes, by a referee</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">nee: het volgen is door AI gedaan en door geen wiskundige gelezen</span><span class="en">no: the following was done by AI and read by no mathematician</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is de telling voor de twists in de compacte editie?</span><span class="en">What is the twist count in the compact edition?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">een axioma</span><span class="en">an axiom</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">een lemma met een eigen Lean-bewijs, dat wij niet gevolgd hebben</span><span class="en">a lemma with its own Lean proof, which we did not follow</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">een aanname van New.grh</span><span class="en">a hypothesis of New.grh</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Welke schakels blijven zwarte dozen?</span><span class="en">Which links remain black boxes?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">de zware lemma's onder de top en de stellingen A, B en C</span><span class="en">the heavy lemmas under the top and theorems A, B and C</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">alleen de eindstelling</span><span class="en">only the final theorem</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">geen enkele</span><span class="en">none</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l8-5.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <span style="opacity:.6"><span class="nl">Einde van blok 8</span><span class="en">End of block 8</span></span></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

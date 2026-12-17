@@ -34,6 +34,14 @@ ROWS = [
     ("De twists en de Selmer-groepen", "The twists and the Selmer groups", C, [("l4-1.html", "4.1"), ("l4-3.html", "4.3")]),
     ("Wat elke lift kost", "What each lift costs", C, [("l4-2.html", "4.2")]),
     ("Galois-representaties", "Galois representations", C, [("l4-4.html", "4.4")]),
+    ("Het criterium, regel voor regel (aangeroepen lemma's als zwarte doos)", "The criterion, line by line (called lemmas as black boxes)", A, [("l8-3.html", "8.3")]),
+    ("Het lemma van Landau, regel voor regel (via de lange editie; Mathlib-stellingen niet gevolgd)", "Landau's lemma, line by line (via the long edition; Mathlib theorems not followed)", A, [("l8-4.html", "8.4")]),
+    ("Van (⋆) naar de priemfout: het lemma <code>eventually_primeError_le_rpow</code> (met reconstructies)", "From (⋆) to the prime error: the lemma <code>eventually_primeError_le_rpow</code> (with reconstructions)", A, [("l8-2.html", "8.2")]),
+    ("De restterm als priemfouten (<code>remainder_eq</code>)", "The remainder as prime errors (<code>remainder_eq</code>)", B, [("l8-2.html", "8.2")]),
+    ("Bestaan van de gegevens, het venster-lemma en de polariteit van de priemfout", "Existence of the data, the window lemma and the polarity of the prime error", C, [("l8-2.html", "8.2")]),
+    ("De status van de telling voor de twists: uitspraak, aanroep, wat de bron bevat", "The status of the twist count: statement, call, what the source contains", B, [("l8-5.html", "8.5")]),
+    ("Het gereedschap voor de top: definities en uitspraken", "The toolbox for the top: definitions and statements", A, [("l8-1.html", "8.1")]),
+    ("Waarom <i>d</i> ≡ 7 mod 8 en de constante in de priemfout", "Why <i>d</i> ≡ 7 mod 8 and the constant in the prime error", C, [("l8-1.html", "8.1")]),
 ]
 
 

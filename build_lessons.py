@@ -283,7 +283,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block3i, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block5f, block6, block7, block7b, block7c, block7d, block7e, block7f, glossary, kaart, correcties, kort, diep, wegwijzer, proef
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block3i, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block5f, block6, block7, block7b, block7c, block7d, block7e, block7f, block8a, block8b, block8c, block8d, block8e, block8f, glossary, kaart, correcties, kort, diep, wegwijzer, proef
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -312,6 +312,12 @@ lessons.update(block7c.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block7d.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block7e.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block7f.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block8a.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block8b.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block8c.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block8d.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block8e.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block8f.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 
 # ---------------------------------------------------------------- index
@@ -366,6 +372,13 @@ def idx():
           ("l7-5.html", "7.5", "Stelling C: de eerste hoogtegrens", "Theorem C: the first height bound"),
           ("l7-6.html", "7.6", "Stelling A: de priemsom per priemgetal", "Theorem A: the prime sum per prime")]
 
+    b8 = [("l8-1.html", "8.1", "Gereedschap voor de top", "Toolbox for the top"),
+          ("l8-2.html", "8.2", "Van (⋆) naar de priemfout, regel voor regel", "From (⋆) to the prime error, line by line"),
+          ("l8-3.html", "8.3", "Het criterium, regel voor regel", "The criterion, line by line"),
+          ("l8-4.html", "8.4", "Het lemma van Landau, regel voor regel", "Landau's lemma, line by line"),
+          ("l8-5.html", "8.5", "De telling voor de twists: wat het is en wat de bron bevat", "The twist count: what it is and what the source contains"),
+          ("l8-6.html", "8.6", "De hele top in één blik", "The whole top at a glance")]
+
     def li(items):
         return "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
     return u"""<!DOCTYPE html>
@@ -387,6 +400,7 @@ def idx():
 <div class="subject"><h2><span class="snum">5</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">6</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">7</span>%s</h2>%s</div>
+<div class="subject"><h2><span class="snum">8</span>%s</h2>%s</div>
 <div class="subject" id="stand"><h2><span class="snum">+</span>%s</h2>%s</div>
 <p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a> \u00b7 <a href="correcties.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
@@ -396,6 +410,7 @@ def idx():
        N("Zelf lezen", "Reading it yourself"), li(b5),
        N("Waar het idee vandaan komt", "Where the idea comes from"), li(b6),
        N("Afdalen: de drie stellingen van binnen", "Descending: inside the three theorems"), li(b7),
+       N("De top volledig uitgelegd", "The top explained in full"), li(b8),
        N("Stand van de cursus", "State of the course"), ROADMAP,
        N("De kaart: het bewijs in zes delen", "The map: the proof in six parts"), N("Woordenlijst", "Glossary"), N("Correcties", "Corrections"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",
