@@ -409,6 +409,11 @@ for k, v in lessons.items():
         _c = '</a> \u203a <b>'
         assert _c in v, k
         v = v.replace(_c, '</a> \u203a <a href="k%d.html">%s</a> \u203a <b>' % (_z, N('zin %d' % _z, 'sentence %d' % _z)), 1)
+    _d = diep.deeper_box(N, k)
+    if _d:
+        _n = '<div class="lesson-nav">'
+        assert v.count(_n) == 1, k
+        v = v.replace(_n, _d + _n, 1)
     with io.open(k + ".html", "w", encoding="utf-8", newline="\n") as f:
         f.write(v)
 for k, v in diep.pages(N, GH, [(a, b) for a, b, _c1, _c2, _c3 in kort.STEPS]).items():

@@ -228,6 +228,33 @@ DEEP = {
 }
 
 
+# older lesson -> newer lessons that follow that part from the source (shown as a 'go deeper' box)
+DEEPER = {
+    "l1-3": [("l3-12.html", "3.12 Het criterium van binnen", "3.12 Inside the criterion"), ("l3-13.html", "3.13 Het lemma van Landau: waarom één kant genoeg is", "3.13 Landau's lemma: why one side is enough")],
+    "l1-4": [("l3-10.html", "3.10 Het bewijs van (⋆), regel voor regel", "3.10 The proof of (⋆), line by line"), ("l3-9.html", "3.9 Van (⋆) naar de priemfout", "3.9 From (⋆) to the prime error")],
+    "l2-1": [("proef.html", "Proef: toelichting tegen uitspraak voor 18 stellingen", "Pilot: commentary against statement for 18 theorems")],
+    "l2-5": [("l3-12.html", "3.12 Het criterium van binnen", "3.12 Inside the criterion"), ("l3-13.html", "3.13 Het lemma van Landau", "3.13 Landau's lemma")],
+    "l3-2": [("l3-10.html", "3.10 Het bewijs van (⋆), regel voor regel", "3.10 The proof of (⋆), line by line"), ("l3-9.html", "3.9 Van (⋆) naar de priemfout", "3.9 From (⋆) to the prime error"), ("l3-11.html", "3.11 De eindstelling, regel voor regel", "3.11 The final theorem, line by line")],
+    "l3-3": [("l7-3.html", "7.3 Het plafond: hoe A en B samen één familie geven", "7.3 The ceiling: how A and B together give one family"), ("l7-4.html", "7.4 Stelling A van binnen", "7.4 Inside theorem A"), ("l7-1.html", "7.1 Stelling B: weinig verschuivingen volstaan", "7.1 Theorem B: few translates suffice"), ("l7-2.html", "7.2 Stelling C: de slotzet", "7.2 Theorem C: the final move")],
+    "l3-4": [("l6-3.html", "6.3 Eén echt Lean-bewijs: hoogten tellen op", "6.3 One real Lean proof: heights add"), ("l7-2.html", "7.2 Stelling C: de slotzet met de productformule", "7.2 Theorem C: the final move with the product formula")],
+    "l3-5": [("l7-3.html", "7.3 Het plafond", "7.3 The ceiling"), ("l7-4.html", "7.4 Stelling A van binnen", "7.4 Inside theorem A")],
+    "l3-6": [("l7-1.html", "7.1 Weinig verschuivingen volstaan, helemaal gevolgd", "7.1 Few translates suffice, followed in full")],
+    "l3-7": [("l7-4.html", "7.4 Grootte min deelbaarheid, de rekening gevolgd", "7.4 Size minus divisibility, the calculation followed"), ("l7-6.html", "7.6 De priemsom per priemgetal", "7.6 The prime sum per prime")],
+    "l3-8": [("l7-2.html", "7.2 De slotzet, regel voor regel", "7.2 The final move, line by line"), ("l7-5.html", "7.5 De eerste hoogtegrens", "7.5 The first height bound")],
+    "l4-1": [("l7-5.html", "7.5 Waar de twists in stelling C binnenkomen", "7.5 Where the twists enter theorem C"), ("l7-2.html", "7.2 De slotzet van stelling C", "7.2 The final move of theorem C")],
+    "l5-4": [("wegwijzer.html", "De wegwijzer: waar staat wat in elk project", "The signpost: what is where in each project"), ("l5-6.html", "5.6 De eerste versie, gezien door een catalogus", "5.6 The first version, seen through a catalogue")],
+}
+
+
+def deeper_box(N, key):
+    items = DEEPER.get(key)
+    if not items:
+        return ""
+    return ('<div class="callout"><div class="title">' + N("Dieper", "Go deeper") + '</div><p>'
+            + N("Latere lessen volgen dit onderdeel uit de Lean-bron:", "Later lessons follow this part from the Lean source:") + '</p><ul>'
+            + "".join('<li><a href="%s">%s</a></li>' % (h, N(a, b)) for h, a, b in items) + '</ul></div>\n')
+
+
 def pages(N, GH, sentences):
     """sentences: list of (nl, en) for the seven sentences of kort.py."""
     out = {}
