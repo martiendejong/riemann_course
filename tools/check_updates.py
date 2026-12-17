@@ -36,7 +36,12 @@ def arxiv_since(since):
         {"search_query": ARXIV_QUERY, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": "25"})
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "course-update-check"})
-        text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+        try:
+            text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+        except Exception:
+            import time
+            time.sleep(20)  # arXiv answers 429 now and then; one polite retry
+            text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
     except Exception as ex:  # network trouble must not break the check
         return None, str(ex)
     rows = []
