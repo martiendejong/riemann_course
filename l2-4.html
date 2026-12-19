@@ -28,8 +28,8 @@
   </div>
   <div class="subject">
     <h2><span class="snum">2</span><span class="nl">Wat een cirkel is</span><span class="en">What a circle is</span></h2>
-    <p class="nl">Een cirkelredenering is: A bewijst B en B bewijst A, zodat je nooit ergens begint. In Lean kan dat <b>niet letterlijk</b>: een stelling mag alleen eerdere stellingen gebruiken, en een definitie mag zichzelf niet noemen. Een echte cirkel wordt door de kernel verworpen.</p>
-    <p class="en">A circular argument is: A proves B and B proves A, so you never actually start. In Lean that <b>cannot happen literally</b>: a theorem may only use earlier theorems, and a definition may not refer to itself. A genuine circle is rejected by the kernel.</p>
+    <p class="nl">Een cirkelredenering is: A bewijst B en B bewijst A, zodat je nooit ergens begint. In Lean kan dat <b>niet letterlijk</b>: een stelling mag alleen eerdere stellingen gebruiken, en een definitie mag zichzelf alleen noemen via een recursie waarvan Lean aantoont dat ze eindigt. Een echte cirkel wordt door de kernel verworpen.</p>
+    <p class="en">A circular argument is: A proves B and B proves A, so you never actually start. In Lean that <b>cannot happen literally</b>: a theorem may only use earlier theorems, and a definition may only refer to itself through a recursion that Lean shows to terminate. A genuine circle is rejected by the kernel.</p>
   </div>
   <div class="subject">
     <h2><span class="snum">3</span><span class="nl">De verborgen vorm: een aangenomen conclusie</span><span class="en">The hidden form: an assumed conclusion</span></h2>
