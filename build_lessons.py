@@ -283,7 +283,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block3i, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block5f, block6, block6b, block7, block7b, block7c, block7d, block7e, block7f, block8a, block8b, block8c, block8d, block8e, block8f, block9a, block9b, block9c, blockp1, blockp2, blockp3, blockp4, blockp5, glossary, kaart, correcties, kort, diep, wegwijzer, proef
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block3i, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block5f, block6, block6b, block7, block7b, block7c, block7d, block7e, block7f, block8a, block8b, block8c, block8d, block8e, block8f, block9a, block9b, block9c, block10a, block10b, block10c, block11a, block11b, block11c, blockp1, blockp2, blockp3, blockp4, blockp5, glossary, kaart, correcties, kort, diep, wegwijzer, proef
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -322,6 +322,12 @@ lessons.update(block8f.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block9a.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block9b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block9c.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block10a.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block10b.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block10c.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block11a.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block11b.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block11c.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(blockp1.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(blockp2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(blockp3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -444,6 +450,20 @@ def idx():
           ("l9-5.html", "9.5", "Tellen hoe een getal door een vorm wordt voorgesteld", "Counting how a number is represented by a form"),
           ("l9-6.html", "9.6", "Hoe het bewijs het gebruikt: de New-bestanden", "How the proof uses it: the New files")]
 
+    b10 = [("l10-1.html", "10.1", "Schur-modules en gewichten", "Schur modules and weights"),
+           ("l10-2.html", "10.2", "Van GL(n+1) naar GL(n): vertakking en duaal", "From GL(n+1) to GL(n): branching and the dual"),
+           ("l10-3.html", "10.3", "GLₙ over een eindig lichaam: Green en Shintani", "GLₙ over a finite field: Green and Shintani"),
+           ("l10-4.html", "10.4", "De lokale kant: Iwahori, Tadić, Taylor-Wiles en het spoor", "The local side: Iwahori, Tadić, Taylor-Wiles and the trace formula"),
+           ("l10-5.html", "10.5", "Discrete reeks op unitaire groepen", "Discrete series on unitary groups"),
+           ("l10-6.html", "10.6", "Hoe het bewijs het gebruikt: de New-bestanden over discrete reeks", "How the proof uses it: the New files on discrete series")]
+
+    b11 = [("l11-1.html", "11.1", "Perioden, gewichten en Frobenius: de p-adische kant", "Periods, weights and Frobenius: the p-adic side"),
+           ("l11-2.html", "11.2", "Wat de map bewijst, en waar stelling C het gebruikt", "What the folder proves, and where theorem C uses it"),
+           ("l11-3.html", "11.3", "Twee talen, één boek: wat een vergelijkingsstelling zegt", "Two languages, one book: what a comparison theorem says"),
+           ("l11-4.html", "11.4", "De hoofdstellingen en waar het bewijs ze aanroept", "The main statements and where the proof calls them"),
+           ("l11-5.html", "11.5", "Cyclotomische tekens en Stickelberger-getallen", "Cyclotomic characters and Stickelberger numbers"),
+           ("l11-6.html", "11.6", "Complexe vermenigvuldiging: krommen, thetafuncties en lokale hoogten", "Complex multiplication: curves, theta functions and local heights")]
+
     def li(items):
         return "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
     return u"""<!DOCTYPE html>
@@ -467,6 +487,8 @@ def idx():
 <div class="subject"><h2><span class="snum">7</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">8</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">9</span>%s</h2>%s</div>
+<div class="subject"><h2><span class="snum">10</span>%s</h2>%s</div>
+<div class="subject"><h2><span class="snum">11</span>%s</h2>%s</div>
 <div class="subject" id="stand"><h2><span class="snum">+</span>%s</h2>%s</div>
 <p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a> \u00b7 <a href="correcties.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
@@ -478,6 +500,8 @@ def idx():
        N("Afdalen: de drie stellingen van binnen", "Descending: inside the three theorems"), li(b7),
        N("De top volledig uitgelegd", "The top explained in full"), li(b8),
        N("Theta-liften en de Weil-representatie", "Theta lifts and the Weil representation"), li(b9),
+       N("Representaties van GLₙ en unitaire groepen", "Representations of GLₙ and unitary groups"), li(b10),
+       N("De p-adische kant", "The p-adic side"), li(b11),
        N("Stand van de cursus", "State of the course"), ROADMAP,
        N("De kaart: het bewijs in zes delen", "The map: the proof in six parts"), N("Woordenlijst", "Glossary"), N("Correcties", "Corrections"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",

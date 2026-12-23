@@ -357,7 +357,7 @@ document.addEventListener('DOMContentLoaded',sw);"""
         ("Wat zegt een importketen van <code>LongForms</code> naar een bestand over de afhankelijkheid?", "What does an import chain from <code>LongForms</code> to a file say about dependence?", "b",
          [("dat stelling C logisch van elk lemma in dat bestand afhangt", "that theorem C logically depends on every lemma in that file"), ("dat het bestand bereikbaar is; of een lemma erin echt wordt gebruikt, volgt pas uit gebruik bij naam", "that the file is reachable; whether a lemma in it is actually used only follows from use by name"), ("dat het bestand door Lean niet wordt gecontroleerd", "that the file is not checked by Lean")])]))
 
-    L["l9-6"] = page("9.6", "l9-5.html", None,
+    L["l9-6"] = page("9.6", "l9-5.html", "l10-1.html",
         ("Hoe het bewijs het gebruikt: de New-bestanden", "How the proof uses it: the New files"),
         ("Vier korte bestanden onder New, wat hun koppen zeggen, en het spoor dat ik kon volgen van ‘niet-liften hebben nul theta-perioden’ tot stelling C.",
          "Four short files under New, what their headers say, and the trail I could follow from ‘non-lifts have zero theta periods’ to theorem C."),
