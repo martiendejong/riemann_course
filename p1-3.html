@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P1.3 · De zèta-functie</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P1.3</b></div>
+    <h1 class="nl">De zèta-functie</h1><h1 class="en">The zeta function</h1>
+    <p class="lead nl">Een som over alle getallen die ook een product over alle priemgetallen is.</p><p class="lead en">A sum over all numbers that is also a product over all primes.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De som</span><span class="en">The sum</span></h2>
+    <p class="nl">De <b>zèta-functie</b> is, voor <i>s</i> groter dan 1, de som ζ(<i>s</i>) = 1 + 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> + 1/4<sup><i>s</i></sup> + … = Σ 1/<i>n</i><sup><i>s</i></sup>, over alle gehele getallen <i>n</i> = 1, 2, 3, … (ζ is de Griekse letter zèta.) Voor een complexe <i>s</i> = σ + <i>it</i> (les <a href='p1-2.html'>P1.2</a>) is de som hetzelfde, en hij werkt als het reële deel σ groter is dan 1.</p>
+    <p class="en">The <b>zeta function</b> is, for <i>s</i> greater than 1, the sum ζ(<i>s</i>) = 1 + 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> + 1/4<sup><i>s</i></sup> + … = Σ 1/<i>n</i><sup><i>s</i></sup>, over all whole numbers <i>n</i> = 1, 2, 3, … (ζ is the Greek letter zeta.) For a complex <i>s</i> = σ + <i>it</i> (lesson <a href='p1-2.html'>P1.2</a>) the sum is the same, and it works when the real part σ is greater than 1.</p><p class="nl">Voorbeeld <i>s</i> = 2: 1 + 1/4 + 1/9 + 1/16 + … De stukjes worden snel klein. Dit zijn de gedeeltelijke sommen (de eerste <i>N</i> termen), nagerekend:</p>
+    <p class="en">Example <i>s</i> = 2: 1 + 1/4 + 1/9 + 1/16 + … The pieces get small quickly. These are the partial sums (the first <i>N</i> terms), recomputed:</p><table class="nice"><tr><td><i>N</i></td><td>10</td><td>100</td><td>1 000</td><td>10 000</td></tr>
+<tr><td>Σ<sub><i>n</i>≤<i>N</i></sub> 1/<i>n</i><sup>2</sup></td><td><span class="nl">1,549768</span><span class="en">1.549768</span></td><td><span class="nl">1,634984</span><span class="en">1.634984</span></td><td><span class="nl">1,643935</span><span class="en">1.643935</span></td><td><span class="nl">1,644834</span><span class="en">1.644834</span></td></tr>
+<tr><td><span class="nl">ζ(2) − som</span><span class="en">ζ(2) − sum</span></td><td><span class="nl">0,095166</span><span class="en">0.095166</span></td><td><span class="nl">0,009950</span><span class="en">0.009950</span></td><td><span class="nl">0,000999</span><span class="en">0.000999</span></td><td><span class="nl">0,000100</span><span class="en">0.000100</span></td></tr></table><p class="nl">Het getal waar het naartoe gaat is <b>ζ(2) = π<sup>2</sup>/6 ≈ 1,644934</b> (Euler vond dit rond 1735). Hier is π het getal 3,14159…, anders dan de π(<i>x</i>) uit les P1.1. Ook ζ(4) = π<sup>4</sup>/90 ≈ 1,082323 en ζ(3) ≈ 1,202057. Zie de tabel: elke keer 10 keer zoveel termen geeft ongeveer één decimaal extra.</p>
+    <p class="en">The number it heads for is <b>ζ(2) = π<sup>2</sup>/6 ≈ 1.644934</b> (Euler found this around 1735). Here π is the number 3.14159…, unlike the π(<i>x</i>) of lesson P1.1. Also ζ(4) = π<sup>4</sup>/90 ≈ 1.082323 and ζ(3) ≈ 1.202057. See the table: each time 10 times as many terms gives about one more decimal.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Waarom de som een eindig getal geeft</span><span class="en">Why the sum gives a finite number</span></h2>
+    <p class="nl">Vergelijk met een oppervlakte. De functie 1/<i>x</i><sup><i>s</i></sup> daalt. Het stukje 1/<i>n</i><sup><i>s</i></sup> is dus kleiner dan de oppervlakte onder de kromme tussen <i>n</i> − 1 en <i>n</i> (een rechthoek van breedte 1 en hoogte 1/<i>n</i><sup><i>s</i></sup> past eronder). Alle stukjes vanaf <i>n</i> = 2 samen zijn dus kleiner dan de hele oppervlakte onder de kromme vanaf 1: de oppervlakte van <i>x</i> = 1 tot oneindig is 1/(<i>s</i> − 1).</p>
+    <p class="en">Compare with an area. The function 1/<i>x</i><sup><i>s</i></sup> decreases. So the piece 1/<i>n</i><sup><i>s</i></sup> is smaller than the area under the curve between <i>n</i> − 1 and <i>n</i> (a rectangle of width 1 and height 1/<i>n</i><sup><i>s</i></sup> fits under it). All pieces from <i>n</i> = 2 on together are therefore smaller than the whole area under the curve from 1: the area from <i>x</i> = 1 to infinity is 1/(<i>s</i> − 1).</p><p class="nl">Dus ζ(<i>s</i>) ≤ 1 + 1/(<i>s</i> − 1) = <i>s</i>/(<i>s</i> − 1). Een som die steeds toeneemt maar onder een vaste grens blijft, heeft een eindig getal als limiet. Aan de andere kant (rechthoeken <i>boven</i> de kromme) geldt ζ(<i>s</i>) ≥ 1/(<i>s</i> − 1). Voor <i>s</i> = 2: ζ(2) ligt tussen 1 en 2, en het echte getal is 1,645.</p>
+    <p class="en">So ζ(<i>s</i>) ≤ 1 + 1/(<i>s</i> − 1) = <i>s</i>/(<i>s</i> − 1). A sum that keeps growing but stays below a fixed bound has a finite number as its limit. On the other side (rectangles <i>above</i> the curve) ζ(<i>s</i>) ≥ 1/(<i>s</i> − 1). For <i>s</i> = 2: ζ(2) lies between 1 and 2, and the true number is 1.645.</p><p class="nl">Dezelfde vergelijking geeft ook de rest: wat na <i>N</i> termen nog ontbreekt is hooguit <i>N</i><sup>1−<i>s</i></sup>/(<i>s</i> − 1), voor <i>s</i> = 2 dus hooguit 1/<i>N</i>. In de tabel zie je dat: 0,095 ≤ 0,1; 0,00995 ≤ 0,01. Voor complexe <i>s</i> is de absolute waarde van elke term <i>n</i><sup>−σ</sup> (zie P1.2), dus de som convergeert ook daar als σ &gt; 1.</p>
+    <p class="en">The same comparison also bounds the remainder: what is still missing after <i>N</i> terms is at most <i>N</i><sup>1−<i>s</i></sup>/(<i>s</i> − 1), for <i>s</i> = 2 at most 1/<i>N</i>. You see that in the table: 0.095 ≤ 0.1; 0.00995 ≤ 0.01. For complex <i>s</i> the absolute value of each term is <i>n</i><sup>−σ</sup> (see P1.2), so the sum converges there too when σ &gt; 1.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Bij s = 1 gaat het mis: de pool</span><span class="en">At s = 1 it goes wrong: the pole</span></h2>
+    <p class="nl">Neem <i>s</i> = 1: 1 + 1/2 + 1/3 + 1/4 + … Dit is de <b>harmonische reeks</b>, en die convergeert <b>niet</b>. De oppervlakte onder 1/<i>x</i> is ln <i>N</i>, en die wordt onbegrensd groot, zij het zeer langzaam: de som van de eerste <i>N</i> termen is ongeveer ln <i>N</i> + 0,5772 (0,5772… is de constante van Euler).</p>
+    <p class="en">Take <i>s</i> = 1: 1 + 1/2 + 1/3 + 1/4 + … This is the <b>harmonic series</b>, and it does <b>not</b> converge. The area under 1/<i>x</i> is ln <i>N</i>, which grows without bound, though very slowly: the sum of the first <i>N</i> terms is about ln <i>N</i> + 0.5772 (0.5772… is Euler's constant).</p><table class="nice"><tr><td><i>N</i></td><td>10</td><td>1 000</td><td>1 000 000</td></tr>
+<tr><td>1 + 1/2 + … + 1/<i>N</i></td><td><span class="nl">2,9290</span><span class="en">2.9290</span></td><td><span class="nl">7,4855</span><span class="en">7.4855</span></td><td><span class="nl">14,3927</span><span class="en">14.3927</span></td></tr>
+<tr><td>ln <i>N</i> + <span class="nl">0,5772</span><span class="en">0.5772</span></td><td><span class="nl">2,8798</span><span class="en">2.8798</span></td><td><span class="nl">7,4850</span><span class="en">7.4850</span></td><td><span class="nl">14,3927</span><span class="en">14.3927</span></td></tr></table><p class="nl">Als <i>s</i> van rechts naar 1 loopt, gaat ζ(<i>s</i>) dus naar oneindig, en wel ongeveer als 1/(<i>s</i> − 1). Gecontroleerd: ζ(1,1) = 10,584, ζ(1,01) = 100,578, ζ(1,001) = 1000,577. Het verschil met 1/(<i>s</i> − 1) is steeds ongeveer 0,577. Zo'n punt waar een functie als 1/(<i>s</i> − 1) oploopt, heet een <b>pool</b>. De zèta-functie heeft één pool, bij <i>s</i> = 1.</p>
+    <p class="en">So as <i>s</i> approaches 1 from the right, ζ(<i>s</i>) goes to infinity, roughly like 1/(<i>s</i> − 1). Checked: ζ(1.1) = 10.584, ζ(1.01) = 100.578, ζ(1.001) = 1000.577. The difference from 1/(<i>s</i> − 1) is each time about 0.577. Such a point where a function blows up like 1/(<i>s</i> − 1) is called a <b>pole</b>. The zeta function has one pole, at <i>s</i> = 1.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Het Euler-product: de som over priemgetallen</span><span class="en">The Euler product: the sum over primes</span></h2>
+    <p class="nl">Nu het mooiste feit van de les: <b>ζ(<i>s</i>) = Π<sub><i>p</i> priem</sub> 1/(1 − <i>p</i><sup>−<i>s</i></sup>)</b>, een product over alle priemgetallen <i>p</i> = 2, 3, 5, 7, … Waarom? Gebruik de meetkundige reeks 1/(1 − <i>x</i>) = 1 + <i>x</i> + <i>x</i><sup>2</sup> + … (voor |<i>x</i>| &lt; 1) met <i>x</i> = <i>p</i><sup>−<i>s</i></sup>:</p>
+    <p class="en">Now the most beautiful fact of the lesson: <b>ζ(<i>s</i>) = Π<sub><i>p</i> prime</sub> 1/(1 − <i>p</i><sup>−<i>s</i></sup>)</b>, a product over all primes <i>p</i> = 2, 3, 5, 7, … Why? Use the geometric series 1/(1 − <i>x</i>) = 1 + <i>x</i> + <i>x</i><sup>2</sup> + … (for |<i>x</i>| &lt; 1) with <i>x</i> = <i>p</i><sup>−<i>s</i></sup>:</p><p class="nl">1/(1 − 2<sup>−<i>s</i></sup>) = 1 + 1/2<sup><i>s</i></sup> + 1/4<sup><i>s</i></sup> + 1/8<sup><i>s</i></sup> + …  en  1/(1 − 3<sup>−<i>s</i></sup>) = 1 + 1/3<sup><i>s</i></sup> + 1/9<sup><i>s</i></sup> + 1/27<sup><i>s</i></sup> + …</p>
+    <p class="en">1/(1 − 2<sup>−<i>s</i></sup>) = 1 + 1/2<sup><i>s</i></sup> + 1/4<sup><i>s</i></sup> + 1/8<sup><i>s</i></sup> + …  and  1/(1 − 3<sup>−<i>s</i></sup>) = 1 + 1/3<sup><i>s</i></sup> + 1/9<sup><i>s</i></sup> + 1/27<sup><i>s</i></sup> + …</p><p class="nl">Vermenigvuldig die twee reeksen uit. Je krijgt alle termen 1/(2<sup><i>a</i></sup> · 3<sup><i>b</i></sup>)<sup><i>s</i></sup>, dus 1 + 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> + 1/4<sup><i>s</i></sup> + 1/6<sup><i>s</i></sup> + 1/8<sup><i>s</i></sup> + 1/9<sup><i>s</i></sup> + 1/12<sup><i>s</i></sup> + …: precies de termen van de getallen die alleen de priemfactoren 2 en 3 hebben, en elk <b>precies één keer</b>. Doe je dit met alle priemgetallen, dan komt elk geheel getal <i>n</i> precies één keer voor, omdat <i>n</i> op precies één manier een product van priemgetallen is (les <a href='p1-1.html'>P1.1</a>). Dat levert de som Σ 1/<i>n</i><sup><i>s</i></sup>. Zonder de unieke ontbinding zou het product ergens een term dubbel tellen of overslaan.</p>
+    <p class="en">Multiply those two series out. You get all terms 1/(2<sup><i>a</i></sup> · 3<sup><i>b</i></sup>)<sup><i>s</i></sup>, so 1 + 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> + 1/4<sup><i>s</i></sup> + 1/6<sup><i>s</i></sup> + 1/8<sup><i>s</i></sup> + 1/9<sup><i>s</i></sup> + 1/12<sup><i>s</i></sup> + …: exactly the terms of the numbers that have only the prime factors 2 and 3, and each <b>exactly once</b>. Do this with all primes, and every whole number <i>n</i> appears exactly once, because <i>n</i> is a product of primes in exactly one way (lesson <a href='p1-1.html'>P1.1</a>). That gives the sum Σ 1/<i>n</i><sup><i>s</i></sup>. Without unique factorization, the product would count some term twice or skip it.</p><p class="nl">Voorbeeld met <i>s</i> = 2. Factor voor 2: 1/(1 − ¼) = 4/3 ≈ 1,3333. Factor voor 3: 1/(1 − 1/9) = 9/8. Product tot nu toe: 4/3 · 9/8 = 3/2 = 1,5. Voor 5: · 25/24 geeft 1,5625; voor 7: · 49/48 geeft 1,5951. Over alle priemgetallen tot 100 komt het product op 1,6419, tot 1000 op 1,6447, en de limiet is ζ(2) = 1,6449. Zo vertelt de som over de <i>getallen</i> hetzelfde als het product over de <i>priemgetallen</i>. Dat is waarom de zèta-functie iets weet over priemgetallen.</p>
+    <p class="en">Example with <i>s</i> = 2. Factor for 2: 1/(1 − ¼) = 4/3 ≈ 1.3333. Factor for 3: 1/(1 − 1/9) = 9/8. Product so far: 4/3 · 9/8 = 3/2 = 1.5. For 5: · 25/24 gives 1.5625; for 7: · 49/48 gives 1.5951. Over all primes up to 100 the product reaches 1.6419, up to 1000 it reaches 1.6447, and the limit is ζ(2) = 1.6449. So the sum over the <i>numbers</i> says the same as the product over the <i>primes</i>. That is why the zeta function knows something about primes.</p><p class="nl">Een bijzaak (Eulers idee, geen volledig bewijs): bij <i>s</i> = 1 is de som de divergente harmonische reeks. Waren er maar eindig veel priemgetallen, dan was het product een eindig product van gewone getallen 1/(1 − 1/<i>p</i>), en dus eindig. Dat strookt niet met de pool, dus er zijn oneindig veel priemgetallen.</p>
+    <p class="en">A side remark (Euler's idea, not a complete proof): at <i>s</i> = 1 the sum is the divergent harmonic series. If there were only finitely many primes, the product would be a finite product of ordinary numbers 1/(1 − 1/<i>p</i>), hence finite. That does not match the pole, so there are infinitely many primes.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Zelf vergelijken: som tegen product</span><span class="en">Compare for yourself: sum versus product</span></h2>
+    <p class="nl">Kies een reële <i>s</i> en een grens <i>N</i>. De widget rekent de som over alle <i>n</i> ≤ <i>N</i> uit, het product over alle priemgetallen ≤ <i>N</i>, en vergelijkt ze met de echte waarde van ζ(<i>s</i>). (De echte waarde is berekend met een staartcorrectie op een nauwkeurige reeks; dat hoef je niet te volgen.) Let op <i>s</i> = 1,1: dan convergeert alles heel langzaam, omdat je dicht bij de pool zit.</p>
+    <p class="en">Pick a real <i>s</i> and a bound <i>N</i>. The widget computes the sum over all <i>n</i> ≤ <i>N</i>, the product over all primes ≤ <i>N</i>, and compares them with the true value of ζ(<i>s</i>). (The true value is computed with a tail correction on an accurate series; you need not follow that.) Watch <i>s</i> = 1.1: everything converges very slowly there, because you are close to the pole.</p><div class="figure"><div class="controls">
+<label>s <select id="zs" onchange="zt()"><option value="1.1">1.1</option><option value="1.5">1.5</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>N <select id="zn" onchange="zt()"><option>10</option><option selected>100</option><option>1000</option><option>10000</option></select></label></div>
+<div id="zout"></div></div><p class="nl">Zie dat som en product steeds <i>onder</i> ζ(<i>s</i>) blijven, allebei naar dezelfde waarde gaan, en dat het product bij dezelfde <i>N</i> dichterbij komt. Voor <i>s</i> = 4 zijn beide bij <i>N</i> = 100 al op zes decimalen gelijk aan ζ(4) = 1,082323. Op naar het gebied waar de som niet meer werkt: <a href='p1-4.html'>les P1.4</a>.</p>
+    <p class="en">See that sum and product both stay <i>below</i> ζ(<i>s</i>), both head for the same value, and that the product gets closer at the same <i>N</i>. For <i>s</i> = 4 both agree with ζ(4) = 1.082323 to six decimals already at <i>N</i> = 100. On to the region where the sum no longer works: <a href='p1-4.html'>lesson P1.4</a>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Voor welke s werkt de som Σ 1/n^s als het getal ζ(s)?</span><span class="en">For which s does the sum Σ 1/n^s work as the number ζ(s)?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">voor elke s</span><span class="en">for every s</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">alleen voor s = 1</span><span class="en">only for s = 1</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">als het reële deel van s groter is dan 1</span><span class="en">when the real part of s is greater than 1</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom komt elk getal n precies één keer voor als je het Euler-product uitvermenigvuldigt?</span><span class="en">Why does every number n appear exactly once when you multiply out the Euler product?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">omdat n op precies één manier een product van priemgetallen is</span><span class="en">because n is a product of primes in exactly one way</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">omdat alle priemgetallen oneven zijn</span><span class="en">because all primes are odd</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">omdat de som begint bij 1</span><span class="en">because the sum starts at 1</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat gebeurt er met ζ(s) als s van rechts naar 1 gaat?</span><span class="en">What happens to ζ(s) as s approaches 1 from the right?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">het gaat naar 0</span><span class="en">it goes to 0</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">het wordt onbegrensd groot, ongeveer 1/(s − 1)</span><span class="en">it grows without bound, roughly 1/(s − 1)</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">het blijft ongeveer 1,645</span><span class="en">it stays about 1.645</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p1-2.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p1-4.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,d){var s=x.toFixed(d);return T(s.replace('.',','),s);}
+function zref(s){var M=1000,t=0,n;for(n=1;n<M;n++)t+=Math.pow(n,-s);
+t+=Math.pow(M,1-s)/(s-1)+0.5*Math.pow(M,-s)+s*Math.pow(M,-s-1)/12-s*(s+1)*(s+2)*Math.pow(M,-s-3)/720;return t;}
+function zt(){var s=parseFloat(document.getElementById('zs').value),N=parseInt(document.getElementById('zn').value,10);
+var sum=0,n,pr=1,sv=new Uint8Array(N+1),j;
+for(n=N;n>=1;n--)sum+=Math.pow(n,-s);
+for(n=2;n<=N;n++){if(!sv[n]){pr*=1/(1-Math.pow(n,-s));for(j=n*n;j<=N;j+=n)sv[j]=1;}}
+var z=zref(s);
+document.getElementById('zout').innerHTML='<table class="nice">'
++'<tr><td>'+T('som over n &le; N','sum over n &le; N')+'</td><td><b>'+F(sum,6)+'</b></td><td>'+T('verschil met &zeta;(s): ','difference from &zeta;(s): ')+F(sum-z,6)+'</td></tr>'
++'<tr><td>'+T('product over priemgetallen p &le; N','product over primes p &le; N')+'</td><td><b>'+F(pr,6)+'</b></td><td>'+T('verschil met &zeta;(s): ','difference from &zeta;(s): ')+F(pr-z,6)+'</td></tr>'
++'<tr><td>&zeta;(s)</td><td><b>'+F(z,6)+'</b></td><td>1/(s&minus;1) = '+F(1/(s-1),4)+'</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',zt);
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P1.2 · Complexe getallen in tien minuten</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P1.2</b></div>
+    <h1 class="nl">Complexe getallen in tien minuten</h1><h1 class="en">Complex numbers in ten minutes</h1>
+    <p class="lead nl">Het vlak, het getal i, en waarom vermenigvuldigen draaien en uitrekken is.</p><p class="lead en">The plane, the number i, and why multiplying means rotating and scaling.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Waarom complexe getallen?</span><span class="en">Why complex numbers?</span></h2>
+    <p class="nl">De zèta-functie uit les P1.3 krijgt niet alleen gewone getallen als invoer, maar <b>complexe getallen</b>. En de nulpunten waar de Riemann-hypothese over gaat, liggen niet op de gewone getallenlijn. Je hebt deze getallen dus nodig. Ze zijn eenvoudiger dan hun reputatie.</p>
+    <p class="en">The zeta function of lesson P1.3 takes not only ordinary numbers as input but <b>complex numbers</b>. And the zeros the Riemann hypothesis is about do not lie on the ordinary number line. So you need these numbers. They are simpler than their reputation.</p><p class="nl">Het idee: er is geen gewoon getal waarvan het kwadraat −1 is. Daarom <i>spreken we af</i> dat er een nieuw getal <i>i</i> is met <b><i>i</i><sup>2</sup> = −1</b>. Een <b>complex getal</b> is dan een getal van de vorm <i>a</i> + <i>b</i> · <i>i</i>, met <i>a</i> en <i>b</i> gewone getallen. Hierbij heet <i>a</i> het <b>reële deel</b> en <i>b</i> het <b>imaginaire deel</b>. Voorbeelden: 3 + 4<i>i</i>, 2 (dat is 2 + 0<i>i</i>) en <i>i</i> zelf (0 + 1<i>i</i>).</p>
+    <p class="en">The idea: there is no ordinary number whose square is −1. So we <i>agree</i> that there is a new number <i>i</i> with <b><i>i</i><sup>2</sup> = −1</b>. A <b>complex number</b> is then a number of the form <i>a</i> + <i>b</i> · <i>i</i>, with <i>a</i> and <i>b</i> ordinary numbers. Here <i>a</i> is called the <b>real part</b> and <i>b</i> the <b>imaginary part</b>. Examples: 3 + 4<i>i</i>, 2 (that is 2 + 0<i>i</i>) and <i>i</i> itself (0 + 1<i>i</i>).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Het vlak en de absolute waarde</span><span class="en">The plane and the absolute value</span></h2>
+    <p class="nl">Een complex getal <i>a</i> + <i>b</i><i>i</i> zijn twee getallen, dus je tekent het als een <b>punt (<i>a</i>, <i>b</i>) in een vlak</b>: het reële deel gaat naar rechts, het imaginaire deel omhoog. De gewone getallenlijn is de horizontale as.</p>
+    <p class="en">A complex number <i>a</i> + <i>b</i><i>i</i> is two numbers, so you draw it as a <b>point (<i>a</i>, <i>b</i>) in a plane</b>: the real part goes to the right, the imaginary part goes up. The ordinary number line is the horizontal axis.</p><p class="nl">De <b>absolute waarde</b> (of <b>modulus</b>) is de afstand tot de oorsprong. Met de stelling van Pythagoras: |<i>a</i> + <i>b</i><i>i</i>| = √(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>). Voorbeeld: |3 + 4<i>i</i>| = √(9 + 16) = √25 = 5. Voor een gewoon getal (<i>b</i> = 0) is dit de bekende absolute waarde.</p>
+    <p class="en">The <b>absolute value</b> (or <b>modulus</b>) is the distance to the origin. By Pythagoras: |<i>a</i> + <i>b</i><i>i</i>| = √(<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>). Example: |3 + 4<i>i</i>| = √(9 + 16) = √25 = 5. For an ordinary number (<i>b</i> = 0) this is the familiar absolute value.</p><p class="nl">Optellen gaat per deel: (1 + 2<i>i</i>) + (3 − <i>i</i>) = 4 + <i>i</i>. In de zèta-functie schrijf je het getal waarin je invoert als <b><i>s</i> = σ + <i>i</i><i>t</i></b>: σ (sigma) is het reële deel, <i>t</i> het imaginaire deel. Deze letters zul je in de hele cursus terugzien.</p>
+    <p class="en">Adding goes part by part: (1 + 2<i>i</i>) + (3 − <i>i</i>) = 4 + <i>i</i>. In the zeta function you write the input number as <b><i>s</i> = σ + <i>i</i><i>t</i></b>: σ (sigma) is the real part, <i>t</i> the imaginary part. You will see these letters throughout the course.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Vermenigvuldigen is draaien en uitrekken</span><span class="en">Multiplying is rotating and scaling</span></h2>
+    <p class="nl">Vermenigvuldigen doe je uit, met de regel <i>i</i><sup>2</sup> = −1. Voorbeeld: (1 + 2<i>i</i>) · (3 − <i>i</i>) = 3 − <i>i</i> + 6<i>i</i> − 2<i>i</i><sup>2</sup> = 3 + 5<i>i</i> + 2 = <b>5 + 5<i>i</i></b>.</p>
+    <p class="en">You multiply by expanding, using the rule <i>i</i><sup>2</sup> = −1. Example: (1 + 2<i>i</i>) · (3 − <i>i</i>) = 3 − <i>i</i> + 6<i>i</i> − 2<i>i</i><sup>2</sup> = 3 + 5<i>i</i> + 2 = <b>5 + 5<i>i</i></b>.</p><p class="nl">Kijk wat er met de afstanden gebeurt: |1 + 2<i>i</i>| = √5 ≈ 2,236 en |3 − <i>i</i>| = √10 ≈ 3,162. Het product van die twee is √50 ≈ 7,071, en dat is precies |5 + 5<i>i</i>| = √50. En de hoeken (gemeten vanaf de positieve horizontale as): 1 + 2<i>i</i> staat onder 63,43°, 3 − <i>i</i> onder −18,43°, en 5 + 5<i>i</i> onder 45,00° = 63,43° + (−18,43°).</p>
+    <p class="en">Look at what happens to the distances: |1 + 2<i>i</i>| = √5 ≈ 2.236 and |3 − <i>i</i>| = √10 ≈ 3.162. Their product is √50 ≈ 7.071, which is exactly |5 + 5<i>i</i>| = √50. And the angles (measured from the positive horizontal axis): 1 + 2<i>i</i> sits at 63.43°, 3 − <i>i</i> at −18.43°, and 5 + 5<i>i</i> at 45.00° = 63.43° + (−18.43°).</p><p class="nl">Dat is de regel: <b>bij vermenigvuldigen worden de absolute waarden vermenigvuldigd en de hoeken opgeteld</b>. Het getal waarmee je vermenigvuldigt, rekt dus uit (of krimpt) en draait. Vermenigvuldigen met <i>i</i> (afstand 1, hoek 90°) is een kwartslag draaien: <i>i</i> · (3 + 4<i>i</i>) = 3<i>i</i> + 4<i>i</i><sup>2</sup> = −4 + 3<i>i</i>.</p>
+    <p class="en">That is the rule: <b>when multiplying, the absolute values are multiplied and the angles are added</b>. So the number you multiply by stretches (or shrinks) and rotates. Multiplying by <i>i</i> (distance 1, angle 90°) is a quarter turn: <i>i</i> · (3 + 4<i>i</i>) = 3<i>i</i> + 4<i>i</i><sup>2</sup> = −4 + 3<i>i</i>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">e<sup>it</sup> en machten met een complexe exponent</span><span class="en">e<sup>it</sup> and powers with a complex exponent</span></h2>
+    <p class="nl">Voor een gewoon getal <i>t</i> is <b>e<sup><i>it</i></sup> = cos <i>t</i> + <i>i</i> sin <i>t</i></b> (de formule van Euler; <i>t</i> in radialen). Dat is het punt op de cirkel met straal 1, onder hoek <i>t</i>. Voorbeelden: e<sup><i>i</i>π</sup> = −1 (een halve draai) en e<sup><i>i</i>π/3</sup> = 0,5 + 0,866<i>i</i>. De absolute waarde is altijd 1, voor elke <i>t</i>. Dit past bij de draairegel: e<sup><i>ia</i></sup> · e<sup><i>ib</i></sup> = e<sup><i>i</i>(<i>a</i>+<i>b</i>)</sup>, hoeken tellen op.</p>
+    <p class="en">For an ordinary number <i>t</i>, <b>e<sup><i>it</i></sup> = cos <i>t</i> + <i>i</i> sin <i>t</i></b> (Euler's formula; <i>t</i> in radians). That is the point on the circle of radius 1 at angle <i>t</i>. Examples: e<sup><i>i</i>π</sup> = −1 (a half turn) and e<sup><i>i</i>π/3</sup> = 0.5 + 0.866<i>i</i>. The absolute value is always 1, for every <i>t</i>. This fits the rotation rule: e<sup><i>ia</i></sup> · e<sup><i>ib</i></sup> = e<sup><i>i</i>(<i>a</i>+<i>b</i>)</sup>, angles add up.</p><p class="nl">Hiermee kun je <i>n</i><sup>−<i>s</i></sup> begrijpen voor een complexe <i>s</i> = σ + <i>it</i>. Voor een gewone exponent is <i>n</i><sup>−<i>s</i></sup> = e<sup>−<i>s</i> ln <i>n</i></sup>, en die schrijfwijze gebruik je ook voor complexe <i>s</i>. Dan is <i>n</i><sup>−<i>s</i></sup> = <i>n</i><sup>−σ</sup> · e<sup>−<i>it</i> ln <i>n</i></sup>. De eerste factor is een gewoon getal en bepaalt de <b>grootte</b>; de tweede heeft absolute waarde 1 en <b>draait</b> alleen.</p>
+    <p class="en">With this you can understand <i>n</i><sup>−<i>s</i></sup> for a complex <i>s</i> = σ + <i>it</i>. For an ordinary exponent, <i>n</i><sup>−<i>s</i></sup> = e<sup>−<i>s</i> ln <i>n</i></sup>, and you use that same way of writing for complex <i>s</i>. Then <i>n</i><sup>−<i>s</i></sup> = <i>n</i><sup>−σ</sup> · e<sup>−<i>it</i> ln <i>n</i></sup>. The first factor is an ordinary number and sets the <b>size</b>; the second has absolute value 1 and only <b>rotates</b>.</p><p class="nl">Voorbeeld met <i>n</i> = 2 en <i>s</i> = 2 + 3<i>i</i>: 2<sup>−<i>s</i></sup> = ¼ · (cos(3 ln 2) − <i>i</i> sin(3 ln 2)) = ¼ · (−0,4870 − 0,8734<i>i</i>) = −0,1217 − 0,2184<i>i</i>, met absolute waarde ¼ = 2<sup>−2</sup>. Alleen het reële deel σ bepaalt hoe groot de term is. Dat is de reden dat in P1.3 de voorwaarde 'reëel deel groter dan 1' opduikt.</p>
+    <p class="en">Example with <i>n</i> = 2 and <i>s</i> = 2 + 3<i>i</i>: 2<sup>−<i>s</i></sup> = ¼ · (cos(3 ln 2) − <i>i</i> sin(3 ln 2)) = ¼ · (−0.4870 − 0.8734<i>i</i>) = −0.1217 − 0.2184<i>i</i>, with absolute value ¼ = 2<sup>−2</sup>. Only the real part σ decides how large the term is. That is why the condition 'real part greater than 1' shows up in P1.3.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Probeer zelf</span><span class="en">Try it yourself</span></h2>
+    <p class="nl">Kies twee complexe getallen. De widget toont het product, de absolute waarden en de hoeken (in graden), en tekent de drie pijlen: <b>a</b> (blauw), <b>b</b> (groen) en <b>a · b</b> (rood). Controleer dat |a · b| = |a| · |b| en dat de hoeken optellen (tot een veelvoud van 360°).</p>
+    <p class="en">Pick two complex numbers. The widget shows the product, the absolute values and the angles (in degrees), and draws the three arrows: <b>a</b> (blue), <b>b</b> (green) and <b>a · b</b> (red). Check that |a · b| = |a| · |b| and that the angles add up (up to a multiple of 360°).</p><div class="figure"><div class="controls">
+<label>a = <input type="number" id="ar" value="1" step="0.5" style="width:70px" oninput="cx()"> + <input type="number" id="ai" value="2" step="0.5" style="width:70px" oninput="cx()"> i</label>
+<label>b = <input type="number" id="br" value="3" step="0.5" style="width:70px" oninput="cx()"> + <input type="number" id="bi" value="-1" step="0.5" style="width:70px" oninput="cx()"> i</label></div>
+<svg id="csvg" viewBox="0 0 360 360" width="360" role="img" aria-label="complex plane"></svg>
+<div id="cout"></div></div><p class="nl">Probeer a = 0 + 1<i>i</i>: het product met b is b, een kwartslag gedraaid. Probeer a = b = 0,6 + 0,8<i>i</i> (absolute waarde 1): a · b blijft op de cirkel met straal 1. Dat is precies hoe de factoren e<sup>−<i>it</i> ln <i>n</i></sup> zich gedragen.</p>
+    <p class="en">Try a = 0 + 1<i>i</i>: the product with b is b, turned a quarter. Try a = b = 0.6 + 0.8<i>i</i> (absolute value 1): a · b stays on the circle of radius 1. That is exactly how the factors e<sup>−<i>it</i> ln <i>n</i></sup> behave.</p><p class="nl">Hierna komt de zèta-functie zelf: <a href='p1-3.html'>les P1.3</a>.</p>
+    <p class="en">Next comes the zeta function itself: <a href='p1-3.html'>lesson P1.3</a>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is |3 + 4i|?</span><span class="en">What is |3 + 4i|?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">7</span><span class="en">7</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">5</span><span class="en">5</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">25</span><span class="en">25</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat is i · i?</span><span class="en">What is i · i?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">−1</span><span class="en">−1</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">1</span><span class="en">1</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">i</span><span class="en">i</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat is de absolute waarde van e^(it) voor een gewoon getal t?</span><span class="en">What is the absolute value of e^(it) for an ordinary number t?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">t</span><span class="en">t</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">0</span><span class="en">0</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">1</span><span class="en">1</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p1-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p1-3.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,d){var s=x.toFixed(d);if(s.indexOf('-')==0&&parseFloat(s)==0)s=s.substring(1);return T(s.replace('.',','),s);}
+function cx(){
+var ar=parseFloat(document.getElementById('ar').value)||0,ai=parseFloat(document.getElementById('ai').value)||0;
+var br=parseFloat(document.getElementById('br').value)||0,bi=parseFloat(document.getElementById('bi').value)||0;
+var pr=ar*br-ai*bi,pi=ar*bi+ai*br;
+var ma=Math.hypot(ar,ai),mb=Math.hypot(br,bi),mp=Math.hypot(pr,pi);
+var d=180/Math.PI,ga=Math.atan2(ai,ar)*d,gb=Math.atan2(bi,br)*d,gp=Math.atan2(pi,pr)*d;
+var ext=Math.max(1,ma,mb,mp)*1.15,k=160/ext,o=180;
+function X(v){return o+v*k}function Y(v){return o-v*k}
+var s='<line x1="10" y1="180" x2="350" y2="180" stroke="currentColor" stroke-opacity=".4"/><line x1="180" y1="10" x2="180" y2="350" stroke="currentColor" stroke-opacity=".4"/>';
+s+='<circle cx="180" cy="180" r="'+k+'" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 4"/>';
+function arrow(re,im,c){return '<line x1="180" y1="180" x2="'+X(re)+'" y2="'+Y(im)+'" stroke="'+c+'" stroke-width="3"/><circle cx="'+X(re)+'" cy="'+Y(im)+'" r="5" fill="'+c+'"/>';}
+s+=arrow(ar,ai,'#36c')+arrow(br,bi,'#2a8')+arrow(pr,pi,'#d33');
+s+='<text x="344" y="196" font-size="11" fill="currentColor">Re</text><text x="186" y="20" font-size="11" fill="currentColor">Im</text>';
+document.getElementById('csvg').innerHTML=s;
+function z(re,im){return F(re,3)+(im<0?' &minus; ':' + ')+F(Math.abs(im),3)+' i';}
+document.getElementById('cout').innerHTML='<table class="nice"><tr><td></td><td>'+T('getal','number')+'</td><td>'+T('absolute waarde','absolute value')+'</td><td>'+T('hoek (graden)','angle (degrees)')+'</td></tr>'
++'<tr><td>a</td><td>'+z(ar,ai)+'</td><td>'+F(ma,4)+'</td><td>'+F(ga,2)+'</td></tr>'
++'<tr><td>b</td><td>'+z(br,bi)+'</td><td>'+F(mb,4)+'</td><td>'+F(gb,2)+'</td></tr>'
++'<tr><td><b>a &middot; b</b></td><td><b>'+z(pr,pi)+'</b></td><td>'+F(mp,4)+'</td><td>'+F(gp,2)+'</td></tr>'
++'<tr><td>|a| &middot; |b|</td><td></td><td>'+F(ma*mb,4)+'</td><td>'+T('hoek a + hoek b = ','angle a + angle b = ')+F(ga+gb,2)+'</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',cx);
+</script>
+</body>
+</html>

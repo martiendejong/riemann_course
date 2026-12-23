@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P3.6 · De grootte van een lichaam</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P3.6</b></div>
+    <h1 class="nl">De grootte van een lichaam</h1><h1 class="en">The size of a number field</h1>
+    <p class="lead nl">Discriminant en wortel-discriminant, het tellen van oneindige plaatsen, de hoogte van een breuk, en de woordenlijst voor les 3.1.</p><p class="lead en">Discriminant and root discriminant, counting infinite places, the height of a fraction, and the word list for lesson 3.1.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De discriminant</span><span class="en">The discriminant</span></h2>
+    <p class="nl">De <b>discriminant</b> van een getallenlichaam is één geheel getal dat vastlegt hoe de ring van gehele getallen in elkaar zit. Je krijgt hem zo: neem een basis <i>ω</i><sub>1</sub>, …, <i>ω</i><sub><i>n</i></sub> van de ring van gehele getallen (als ℤ-modul), maak de matrix van de sporen Tr(<i>ω</i><sub><i>i</i></sub><i>ω</i><sub><i>j</i></sub>), en neem de determinant. Voor het kwadratische lichaam ℚ(√<i>d</i>), met <i>d</i> zonder kwadraatdeler:</p>
+    <p class="en">The <b>discriminant</b> of a number field is one whole number that records how the ring of integers is built. You get it like this: take a basis <i>ω</i><sub>1</sub>, …, <i>ω</i><sub><i>n</i></sub> of the ring of integers (as a ℤ-module), form the matrix of traces Tr(<i>ω</i><sub><i>i</i></sub><i>ω</i><sub><i>j</i></sub>), and take the determinant. For the quadratic field ℚ(√<i>d</i>), with <i>d</i> without square factor:</p><table class="nice"><tr><th><i>d</i> mod 4</th><th><span class="nl">basis</span><span class="en">basis</span></th><th><span class="nl">matrix van sporen</span><span class="en">matrix of traces</span></th><th><i>D</i></th></tr>
+<tr><td>2 of 3</td><td>1, √<i>d</i></td><td>[[2, 0], [0, 2<i>d</i>]]</td><td>4<i>d</i></td></tr>
+<tr><td>1</td><td>1, (1 + √<i>d</i>)/2</td><td>[[2, 1], [1, (1 + <i>d</i>)/2]]</td><td><i>d</i></td></tr></table><p class="nl">(Tweede rij: de determinant is 2 · (1 + <i>d</i>)/2 − 1 = <i>d</i>.) De waarden voor zes lichamen, met de priemgetallen die vertakken (standaard: precies de delers van <i>D</i>; vergelijk met P3.3). Bij een kwadratisch lichaam is <i>D</i> negatief precies als het lichaam een complexe plaats heeft, dus voor <i>d</i> &lt; 0:</p>
+    <p class="en">(Second row: the determinant is 2 · (1 + <i>d</i>)/2 − 1 = <i>d</i>.) The values for six fields, with the primes that ramify (standard: exactly the divisors of <i>D</i>; compare with P3.3). For a quadratic field <i>D</i> is negative exactly when the field has a complex place, so for <i>d</i> &lt; 0:</p><table class="nice"><tr><th><i>d</i></th><th><span class="nl">lichaam</span><span class="en">field</span></th><th><i>D</i></th><th><span class="nl">vertakte priemgetallen</span><span class="en">ramified primes</span></th></tr>
+<tr><td>−1</td><td>ℚ(<i>i</i>)</td><td>−4</td><td>2</td></tr>
+<tr><td>−3</td><td>ℚ(√−3)</td><td>−3</td><td>3</td></tr>
+<tr><td>−5</td><td>ℚ(√−5)</td><td>−20</td><td>2, 5</td></tr>
+<tr><td>−7</td><td>ℚ(√−7)</td><td>−7</td><td>7</td></tr>
+<tr><td>2</td><td>ℚ(√2)</td><td>8</td><td>2</td></tr>
+<tr><td>5</td><td>ℚ(√5)</td><td>5</td><td>5</td></tr></table><p class="nl">Voor ℚ(√−5) is <i>D</i> = −20 (want −5 ≡ 3 mod 4, dus 4<i>d</i>), en inderdaad vertakken 2 en 5 daar.</p>
+    <p class="en">For ℚ(√−5), <i>D</i> = −20 (because −5 ≡ 3 mod 4, so 4<i>d</i>), and indeed 2 and 5 ramify there.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De wortel-discriminant</span><span class="en">The root discriminant</span></h2>
+    <p class="nl">Bij een lichaam van graad <i>n</i> is de <b>wortel-discriminant</b> (<i>root discriminant</i>) rd = |<i>D</i>|<sup>1/<i>n</i></sup>. Voor een kwadratisch lichaam (<i>n</i> = 2) is dat gewoon √|<i>D</i>|:</p>
+    <p class="en">For a field of degree <i>n</i> the <b>root discriminant</b> is rd = |<i>D</i>|<sup>1/<i>n</i></sup>. For a quadratic field (<i>n</i> = 2) that is simply √|<i>D</i>|:</p><table class="nice"><tr><th><i>d</i></th><td>−1</td><td>−3</td><td>−5</td><td>−7</td><td>2</td><td>5</td></tr>
+<tr><th>|<i>D</i>|</th><td>4</td><td>3</td><td>20</td><td>7</td><td>8</td><td>5</td></tr>
+<tr><th>rd = √|<i>D</i>|</th><td><span class="nl">2,000</span><span class="en">2.000</span></td><td><span class="nl">1,732</span><span class="en">1.732</span></td><td><span class="nl">4,472</span><span class="en">4.472</span></td><td><span class="nl">2,646</span><span class="en">2.646</span></td><td><span class="nl">2,828</span><span class="en">2.828</span></td><td><span class="nl">2,236</span><span class="en">2.236</span></td></tr></table><p class="nl">Ook voor cyclotomische lichamen is dit uit te rekenen (de discriminant van de veelterm is hier de discriminant van het lichaam; nagerekend met sympy): ℚ(<i>ζ</i><sub>5</sub>) heeft <i>D</i> = 125 en rd = 125<sup>1/4</sup> ≈ 3,344; ℚ(<i>ζ</i><sub>12</sub>) heeft <i>D</i> = 144 en rd = 144<sup>1/4</sup> = √12 ≈ 3,464; ℚ(<i>ζ</i><sub>7</sub>) heeft <i>D</i> = −16 807 = −7<sup>5</sup> en rd = 7<sup>5/6</sup> ≈ 5,061.</p>
+    <p class="en">This can also be computed for cyclotomic fields (the discriminant of the polynomial is here the discriminant of the field; checked with sympy): ℚ(<i>ζ</i><sub>5</sub>) has <i>D</i> = 125 and rd = 125<sup>1/4</sup> ≈ 3.344; ℚ(<i>ζ</i><sub>12</sub>) has <i>D</i> = 144 and rd = 144<sup>1/4</sup> = √12 ≈ 3.464; ℚ(<i>ζ</i><sub>7</sub>) has <i>D</i> = −16,807 = −7<sup>5</sup> and rd = 7<sup>5/6</sup> ≈ 5.061.</p><p class="nl"><b>Waarom meet dit de 'grootte'?</b> Schets, geen bewijs. Leg de gehele getallen van het lichaam als punten in een ruimte van dimensie <i>n</i> (via de inbeddingen uit P3.3). Ze vormen een rooster, en het volume van één cel is, op een vaste macht van 2 na, √|<i>D</i>|. Een grotere discriminant betekent dus een ijler rooster: de gehele getallen liggen verder uit elkaar. De wortel-discriminant is dat per dimensie, zodat je lichamen van verschillende graad kunt vergelijken. Een standaard feit dat hierbij past: is een uitbreiding <i>L</i>/<i>K</i> op geen enkel eindig priemideaal vertakt, dan is rd(<i>L</i>) = rd(<i>K</i>).</p>
+    <p class="en"><b>Why does this measure 'size'?</b> A sketch, not a proof. Place the integers of the field as points in a space of dimension <i>n</i> (via the embeddings of P3.3). They form a lattice, and the volume of one cell is, up to a fixed power of 2, √|<i>D</i>|. A bigger discriminant therefore means a sparser lattice: the integers lie further apart. The root discriminant is that per dimension, so you can compare fields of different degree. A standard fact that fits this: if an extension <i>L</i>/<i>K</i> is ramified at no finite prime ideal, then rd(<i>L</i>) = rd(<i>K</i>).</p><div class="callout"><div class="title"><span class="nl">Eerlijk over deze term</span><span class="en">Honest about this term</span></div><p class="nl">Ik heb de term 'wortel-discriminant' niet met name in de lessen van de cursus gevonden. Hij staat hier omdat het de gebruikelijke maat is voor de grootte van een getallenlichaam en omdat je hem tegenkomt als je de gegevens in les 3.1 verder wilt lezen; ik beweer niet dat het bewijs hem noemt.</p>
+    <p class="en">I did not find the term 'root discriminant' by name in the lessons of the course. It is here because it is the usual measure of the size of a number field and because you will meet it if you read further about the data in lesson 3.1; I do not claim the proof names it.</p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Oneindige plaatsen tellen</span><span class="en">Counting infinite places</span></h2>
+    <p class="nl">Een lichaam van graad <i>n</i> heeft precies <i>n</i> inbeddingen in ℂ. Daarvan zijn <i>r</i><sub>1</sub> reëel (de waarden liggen op de reële lijn), en de rest komt in paren van complex geconjugeerde: <i>r</i><sub>2</sub> paren. Dus <b><i>n</i> = <i>r</i><sub>1</sub> + 2<i>r</i><sub>2</sub></b>, en het aantal oneindige plaatsen is <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub>.</p>
+    <p class="en">A field of degree <i>n</i> has exactly <i>n</i> embeddings in ℂ. Of these, <i>r</i><sub>1</sub> are real (the values lie on the real line), and the rest come in pairs of complex conjugates: <i>r</i><sub>2</sub> pairs. So <b><i>n</i> = <i>r</i><sub>1</sub> + 2<i>r</i><sub>2</sub></b>, and the number of infinite places is <i>r</i><sub>1</sub> + <i>r</i><sub>2</sub>.</p><table class="nice"><tr><th><span class="nl">lichaam</span><span class="en">field</span></th><th><i>n</i></th><th><i>r</i><sub>1</sub></th><th><i>r</i><sub>2</sub></th><th><span class="nl">oneindige plaatsen</span><span class="en">infinite places</span></th></tr>
+<tr><td>ℚ(√2)</td><td>2</td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>ℚ(<i>i</i>), ℚ(√−7)</td><td>2</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>ℚ(∛2)</td><td>3</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><td>ℚ(<i>ζ</i><sub>5</sub>), ℚ(<i>ζ</i><sub>12</sub>)</td><td>4</td><td>0</td><td>2</td><td>2</td></tr>
+<tr><td>ℚ(<i>ζ</i><sub>7</sub>)</td><td>6</td><td>0</td><td>3</td><td>3</td></tr></table><p class="nl">Voor ℚ(∛2): <i>x</i>³ − 2 heeft één reëel nulpunt (≈ 1,26, nagerekend) en twee complexe, dus <i>r</i><sub>1</sub> = 1, <i>r</i><sub>2</sub> = 1.</p>
+    <p class="en">For ℚ(∛2): <i>x</i>³ − 2 has one real root (≈ 1.26, checked) and two complex ones, so <i>r</i><sub>1</sub> = 1, <i>r</i><sub>2</sub> = 1.</p><p class="nl">Een nuttige gevolgtrekking: bevat een lichaam een imaginair kwadratisch lichaam (zoals ℚ(√−<i>d</i>)), dan zijn <i>alle</i> inbeddingen niet-reëel, dus <i>r</i><sub>1</sub> = 0 en het aantal oneindige plaatsen is <i>n</i>/2. Voor een lichaam dat <i>K</i> = ℚ(√−<i>d</i>) bevat, zoals <i>E</i> = <i>K</i>(<i>ζ</i>) in les 3.1, is het aantal oneindige plaatsen dus de helft van de graad. (In <a href="l8-2.html">les 8.2</a> telt de bron dat aantal en noemt het <i>f</i>.)</p>
+    <p class="en">A useful consequence: if a field contains an imaginary quadratic field (such as ℚ(√−<i>d</i>)), then <i>all</i> embeddings are non-real, so <i>r</i><sub>1</sub> = 0 and the number of infinite places is <i>n</i>/2. For a field that contains <i>K</i> = ℚ(√−<i>d</i>), such as <i>E</i> = <i>K</i>(<i>ζ</i>) in lesson 3.1, the number of infinite places is therefore half the degree. (In <a href="l8-2.html">lesson 8.2</a> the source counts that number and calls it <i>f</i>.)</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">De hoogte van een breuk</span><span class="en">The height of a fraction</span></h2>
+    <p class="nl">De <b>hoogte</b> van een breuk <i>x</i> = <i>a</i>/<i>b</i> in laagste termen (<i>b</i> &gt; 0) is h(<i>x</i>) = log max(|<i>a</i>|, <i>b</i>). Het meet hoe ingewikkeld de breuk is: 'het grootste getal dat je moet opschrijven'. Voorbeelden (natuurlijke logaritme):</p>
+    <p class="en">The <b>height</b> of a fraction <i>x</i> = <i>a</i>/<i>b</i> in lowest terms (<i>b</i> &gt; 0) is h(<i>x</i>) = log max(|<i>a</i>|, <i>b</i>). It measures how complicated the fraction is: 'the biggest number you have to write down'. Examples (natural logarithm):</p><table class="nice"><tr><th><i>x</i></th><td>3/7</td><td>12/35</td><td>5</td><td>1/1000</td><td>−22/15</td></tr>
+<tr><th>max(|<i>a</i>|, <i>b</i>)</th><td>7</td><td>35</td><td>5</td><td>1000</td><td>22</td></tr>
+<tr><th>h(<i>x</i>)</th><td><span class="nl">1,946</span><span class="en">1.946</span></td><td><span class="nl">3,555</span><span class="en">3.555</span></td><td><span class="nl">1,609</span><span class="en">1.609</span></td><td><span class="nl">6,908</span><span class="en">6.908</span></td><td><span class="nl">3,091</span><span class="en">3.091</span></td></tr></table><p class="nl">Merk op: h(<i>x</i>) = h(1/<i>x</i>) = h(−<i>x</i>). En er zijn maar eindig veel breuken met hoogte onder een gegeven grens (voor |<i>a</i>| ≤ 100 en 1 ≤ <i>b</i> ≤ 100 zijn er 12 175 in laagste termen, bij benadering 12 · 100² / π² ≈ 12 158,5; geteld met Python). Daarom is de hoogte een goede maat voor 'grootte' van een getal in ℚ.</p>
+    <p class="en">Note: h(<i>x</i>) = h(1/<i>x</i>) = h(−<i>x</i>). And there are only finitely many fractions with height below a given bound (for |<i>a</i>| ≤ 100 and 1 ≤ <i>b</i> ≤ 100 there are 12,175 in lowest terms, approximately 12 · 100² / π² ≈ 12,158.5; counted with Python). That is why height is a good measure of the 'size' of a number in ℚ.</p><p class="nl"><b>Het verband met plaatsen (P3.3).</b> De hoogte is ook de som van de 'grote' groottes over alle plaatsen: h(<i>x</i>) = Σ<sub><i>v</i></sub> log<sup>+</sup>|<i>x</i>|<sub><i>v</i></sub>, waar log<sup>+</sup>(<i>t</i>) = max(log <i>t</i>, 0). Voor 12/35: bij de gewone plaats 12/35 &lt; 1, dus 0; bij 5 is de grootte 5, dus log 5; bij 7 is hij 7, dus log 7; elders is hij ≤ 1. Totaal log 5 + log 7 = log 35. Dat is precies h(12/35). Zo'n hoogte over alle plaatsen tegelijk komt terug in <a href="l3-4.html">les 3.4</a>.</p>
+    <p class="en"><b>The link with places (P3.3).</b> The height is also the sum of the 'large' sizes over all places: h(<i>x</i>) = Σ<sub><i>v</i></sub> log<sup>+</sup>|<i>x</i>|<sub><i>v</i></sub>, where log<sup>+</sup>(<i>t</i>) = max(log <i>t</i>, 0). For 12/35: at the usual place 12/35 &lt; 1, so 0; at 5 the size is 5, so log 5; at 7 it is 7, so log 7; elsewhere it is ≤ 1. Total log 5 + log 7 = log 35. That is exactly h(12/35). Such a height over all places at once returns in <a href="l3-4.html">lesson 3.4</a>.</p><div class="figure"><div class="controls"><label><span class="nl">teller</span><span class="en">numerator</span> <input type="number" id="ha" value="12" style="width:100px"></label> / <label><span class="nl">noemer</span><span class="en">denominator</span> <input type="number" id="hb" value="35" style="width:100px"></label>
+<button onclick="ht()"><span class="nl">Hoogte</span><span class="en">Height</span></button></div>
+<div id="hout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Met deze woorden leest les 3.1</span><span class="en">With this vocabulary, lesson 3.1 will read</span></h2>
+    <p class="nl">Dit is de woordenlijst van het hele blok, gekoppeld aan de les waar het woord werkt. Alles in de rechterkolom staat al in de cursus; ik leg niet uit hoe het bewijs het gebruikt, alleen wat het woord betekent.</p>
+    <p class="en">This is the word list of the whole block, linked to the lesson where the word is at work. Everything in the right column is already in the course; I do not explain how the proof uses it, only what the word means.</p><table class="nice"><tr><th><span class="nl">woord</span><span class="en">word</span></th><th><span class="nl">uitgelegd in</span><span class="en">explained in</span></th><th><span class="nl">komt terug in</span><span class="en">returns in</span></th></tr>
+<tr><td><i>K</i> = ℚ(√−<i>d</i>), <span class="nl">getallenlichaam, graad 2</span><span class="en">number field, degree 2</span></td><td>P3.1</td><td><a href="l3-1.html">3.1</a></td></tr>
+<tr><td><span class="nl">splitsen van priemgetallen in K</span><span class="en">primes splitting in K</span></td><td>P3.3</td><td><a href="l1-3.html">1.3</a>, <a href="l3-1.html">3.1</a></td></tr>
+<tr><td><i>E</i> = <i>K</i>(<i>ζ</i>), <span class="nl">eenheidswortel van orde N₁, compositum</span><span class="en">root of unity of order N₁, compositum</span></td><td>P3.4</td><td><a href="l3-1.html">3.1</a></td></tr>
+<tr><td><span class="nl">plaatsen, oneindige plaatsen, f = aantal oneindige plaatsen</span><span class="en">places, infinite places, f = number of infinite places</span></td><td>P3.3, P3.6</td><td><a href="l3-9.html">3.9</a>, <a href="l8-2.html">8.2</a></td></tr>
+<tr><td><span class="nl">toppen en dikke plaatsen</span><span class="en">tops and thick places</span></td><td>P3.3 (<span class="nl">alleen 'plaats'</span><span class="en">only 'place'</span>)</td><td><a href="l3-9.html">3.9</a>, <a href="l8-2.html">8.2</a></td></tr>
+<tr><td><span class="nl">klassegetal, klassengroep</span><span class="en">class number, class group</span></td><td>P3.2</td><td><a href="l3-9.html">3.9</a>, <a href="l8-2.html">8.2</a></td></tr>
+<tr><td><span class="nl">hoogte</span><span class="en">height</span></td><td>P3.6</td><td><a href="l3-4.html">3.4</a>, <a href="l7-5.html">7.5</a></td></tr>
+<tr><td><span class="nl">Galoisgroep, Galois-representatie</span><span class="en">Galois group, Galois representation</span></td><td>P3.5</td><td><a href="l4-4.html">4.4</a></td></tr>
+<tr><td>Frobenius</td><td>P3.5</td><td><a href="l3-7.html">3.7</a>, <a href="l4-2.html">4.2</a>, <a href="l4-3.html">4.3</a>, <a href="l4-4.html">4.4</a></td></tr>
+<tr><td><span class="nl">wortel-discriminant</span><span class="en">root discriminant</span></td><td>P3.6</td><td><span class="nl">niet bij naam gevonden (zie hierboven)</span><span class="en">not found by name (see above)</span></td></tr></table><p class="nl">Met deze woorden lees je <a href="l3-1.html">les 3.1</a> zo: kies een getal <i>N</i><sub>0</sub> en een priemgetal <i>d</i>; bouw het lichaam <i>K</i> = ℚ(√−<i>d</i>) van graad 2; zet er een eenheidswortel van orde <i>N</i><sub>1</sub> bij om <i>E</i> te krijgen; de rest van het blok (Galoisgroepen, Frobenius) is nodig voor de latere lessen. Wat de bron met die gegevens doet, begint in les 3.1.</p>
+    <p class="en">With these words you read <a href="l3-1.html">lesson 3.1</a> like this: choose a number <i>N</i><sub>0</sub> and a prime <i>d</i>; build the field <i>K</i> = ℚ(√−<i>d</i>) of degree 2; adjoin a root of unity of order <i>N</i><sub>1</sub> to get <i>E</i>; the rest of the block (Galois groups, Frobenius) is needed for the later lessons. What the source does with those data starts in lesson 3.1.</p><p class="nl"><b>Volgende: <a href="l1-1.html">les 1.1, waar het over gaat</a>.</b></p>
+    <p class="en"><b>Next: <a href="l1-1.html">lesson 1.1, what it is about</a>.</b></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat is de discriminant van ℚ(√−5)?</span><span class="en">What is the discriminant of ℚ(√−5)?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">−20</span><span class="en">−20</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">−5</span><span class="en">−5</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">20</span><span class="en">20</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Hoeveel oneindige plaatsen heeft ℚ(i), en hoe volgt dat uit n = r₁ + 2r₂?</span><span class="en">How many infinite places does ℚ(i) have, and how does that follow from n = r₁ + 2r₂?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">2, want r₁ = 2</span><span class="en">2, because r₁ = 2</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">0, want n = 2</span><span class="en">0, because n = 2</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">1, want r₁ = 0 en r₂ = 1</span><span class="en">1, because r₁ = 0 and r₂ = 1</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is de hoogte van 12/35 (natuurlijke logaritme)?</span><span class="en">What is the height of 12/35 (natural logarithm)?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">log 12</span><span class="en">log 12</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">log 35</span><span class="en">log 35</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">log 47</span><span class="en">log 47</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p3-5.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l1-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,k){var s=x.toFixed(k);return T(s.replace('.',','),s);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function num(id,def,lo,hi){var v=Math.round(+document.getElementById(id).value);if(isNaN(v))v=def;if(v<lo)v=lo;if(v>hi)v=hi;return v;}
+function ht(){var a=num('ha',12,-1000000000,1000000000),b=num('hb',35,-1000000000,1000000000),o=document.getElementById('hout');
+if(b===0){o.innerHTML='<p>'+T('De noemer mag niet 0 zijn.','The denominator must not be 0.')+'</p>';return;}
+if(b<0){a=-a;b=-b;}var g=gcd(a,b);if(g>1){a/=g;b/=g;}
+if(a===0){o.innerHTML='<p>x = 0: h(x) = log 1 = <b>0</b></p>';return;}
+var A=Math.abs(a),h=Math.log(Math.max(A,b)),rows='',tot=0,v;
+var inf=Math.max(Math.log(A/b),0);tot+=inf;
+rows+='<tr><td>∞</td><td>log<sup>+</sup>('+A+'/'+b+') = '+F(inf,4)+'</td></tr>';
+var m=b,p=2;while(m>1&&p*p<=m){if(m%p===0){v=0;while(m%p===0){m/=p;v++;}tot+=v*Math.log(p);rows+='<tr><td>p = '+p+'</td><td>'+v+' · log '+p+' = '+F(v*Math.log(p),4)+'</td></tr>';}p++;}
+if(m>1){tot+=Math.log(m);rows+='<tr><td>p = '+m+'</td><td>log '+m+' = '+F(Math.log(m),4)+'</td></tr>';}
+o.innerHTML='<p>x = '+(a<0?'−':'')+A+'/'+b+T(' (laagste termen)',' (lowest terms)')+'</p><p>h(x) = log max('+A+', '+b+') = <b>'+F(h,4)+'</b></p>'
++'<table class="nice"><tr><th>'+T('plaats','place')+'</th><th>log<sup>+</sup> |x|<sub>v</sub></th></tr>'+rows+'<tr><td><b>'+T('som','sum')+'</b></td><td><b>'+F(tot,4)+'</b></td></tr></table>';}
+document.addEventListener('DOMContentLoaded',ht);
+</script>
+</body>
+</html>

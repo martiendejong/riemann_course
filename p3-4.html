@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P3.4 · Cyclotomische lichamen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P3.4</b></div>
+    <h1 class="nl">Cyclotomische lichamen</h1><h1 class="en">Cyclotomic fields</h1>
+    <p class="lead nl">Eenheidswortels als nieuwe getallen, graad φ(N), de eenheden modulo N als symmetrieën, en wat een compositum is.</p><p class="lead en">Roots of unity as new numbers, degree φ(N), the units mod N as symmetries, and what a compositum is.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Eenheidswortels</span><span class="en">Roots of unity</span></h2>
+    <p class="nl">Een <b>eenheidswortel</b> is een complex getal waarvan een macht gelijk is aan 1. De bijzondere is <i>ζ</i><sub><i>N</i></sub> = e<sup>2π<i>i</i>/<i>N</i></sup>, het punt op de eenheidscirkel dat een <i>N</i>-de van de omtrek van 1 af ligt; alle andere <i>N</i>-de-machtswortels van 1 zijn machten daarvan. Voorbeelden: <i>ζ</i><sub>4</sub> = <i>i</i>; <i>ζ</i><sub>3</sub> = (−1 + √−3)/2; <i>ζ</i><sub>6</sub> = (1 + √−3)/2; <i>ζ</i><sub>12</sub> = (√3 + <i>i</i>)/2 ≈ 0,866 + 0,5<i>i</i>.</p>
+    <p class="en">A <b>root of unity</b> is a complex number of which some power equals 1. The special one is <i>ζ</i><sub><i>N</i></sub> = e<sup>2π<i>i</i>/<i>N</i></sup>, the point on the unit circle that lies one <i>N</i>-th of the circumference away from 1; all other <i>N</i>-th roots of 1 are powers of it. Examples: <i>ζ</i><sub>4</sub> = <i>i</i>; <i>ζ</i><sub>3</sub> = (−1 + √−3)/2; <i>ζ</i><sub>6</sub> = (1 + √−3)/2; <i>ζ</i><sub>12</sub> = (√3 + <i>i</i>)/2 ≈ 0.866 + 0.5<i>i</i>.</p><p class="nl">Zet <i>ζ</i><sub><i>N</i></sub> bij ℚ en je krijgt het <b>cyclotomische lichaam</b> ℚ(<i>ζ</i><sub><i>N</i></sub>). Voorbeelden: ℚ(<i>ζ</i><sub>4</sub>) = ℚ(<i>i</i>), en ℚ(<i>ζ</i><sub>3</sub>) = ℚ(<i>ζ</i><sub>6</sub>) = ℚ(√−3). In les 3.1 is <i>ζ</i> zo'n eenheidswortel, van orde <i>N</i><sub>1</sub>.</p>
+    <p class="en">Adjoin <i>ζ</i><sub><i>N</i></sub> to ℚ and you get the <b>cyclotomic field</b> ℚ(<i>ζ</i><sub><i>N</i></sub>). Examples: ℚ(<i>ζ</i><sub>4</sub>) = ℚ(<i>i</i>), and ℚ(<i>ζ</i><sub>3</sub>) = ℚ(<i>ζ</i><sub>6</sub>) = ℚ(√−3). In lesson 3.1 <i>ζ</i> is such a root of unity, of order <i>N</i><sub>1</sub>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De graad is φ(N)</span><span class="en">The degree is φ(N)</span></h2>
+    <p class="nl">Hoeveel is [ℚ(<i>ζ</i><sub><i>N</i></sub>) : ℚ]? Antwoord (standaard): <b>φ(<i>N</i>)</b>, het aantal getallen tussen 1 en <i>N</i> die geen deler met <i>N</i> gemeen hebben (de Euler-φ-functie). Voor <i>N</i> = 5: φ(5) = 4. De minimale veelterm van <i>ζ</i><sub>5</sub> is 1 + <i>x</i> + <i>x</i>² + <i>x</i>³ + <i>x</i>⁴ (omdat <i>ζ</i>⁵ = 1, <i>ζ</i> ≠ 1, geldt (<i>ζ</i> − 1)(1 + <i>ζ</i> + … + <i>ζ</i>⁴) = 0). Graad 4, basis 1, <i>ζ</i>, <i>ζ</i>², <i>ζ</i>³. Voor <i>N</i> = 12: φ(12) = 4 (de getallen 1, 5, 7, 11) en de minimale veelterm is <i>x</i>⁴ − <i>x</i>² + 1.</p>
+    <p class="en">What is [ℚ(<i>ζ</i><sub><i>N</i></sub>) : ℚ]? Answer (standard): <b>φ(<i>N</i>)</b>, the number of integers between 1 and <i>N</i> that share no divisor with <i>N</i> (Euler's φ function). For <i>N</i> = 5: φ(5) = 4. The minimal polynomial of <i>ζ</i><sub>5</sub> is 1 + <i>x</i> + <i>x</i>² + <i>x</i>³ + <i>x</i>⁴ (because <i>ζ</i>⁵ = 1, <i>ζ</i> ≠ 1, we have (<i>ζ</i> − 1)(1 + <i>ζ</i> + … + <i>ζ</i>⁴) = 0). Degree 4, basis 1, <i>ζ</i>, <i>ζ</i>², <i>ζ</i>³. For <i>N</i> = 12: φ(12) = 4 (the numbers 1, 5, 7, 11) and the minimal polynomial is <i>x</i>⁴ − <i>x</i>² + 1.</p><table class="nice"><tr><td><i>N</i></td><td>3</td><td>4</td><td>5</td><td>7</td><td>8</td><td>12</td><td>13</td><td>15</td></tr>
+<tr><td>φ(<i>N</i>)</td><td>2</td><td>2</td><td>4</td><td>6</td><td>4</td><td>4</td><td>12</td><td>8</td></tr></table><p class="nl">Alle waarden zijn met sympy nagerekend, evenals de veeltermen 1 + <i>x</i> + <i>x</i>² + <i>x</i>³ + <i>x</i>⁴ en <i>x</i>⁴ − <i>x</i>² + 1.</p>
+    <p class="en">All values were checked with sympy, as were the polynomials 1 + <i>x</i> + <i>x</i>² + <i>x</i>³ + <i>x</i>⁴ and <i>x</i>⁴ − <i>x</i>² + 1.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">De eenheden modulo N komen terug</span><span class="en">The units mod N reappear</span></h2>
+    <p class="nl">Een symmetrie van ℚ(<i>ζ</i><sub><i>N</i></sub>) die ℚ vasthoudt, moet <i>ζ</i> naar een andere primitieve <i>N</i>-de eenheidswortel sturen: naar <i>ζ</i><sup><i>a</i></sup> met <i>a</i> en <i>N</i> zonder gemeenschappelijke deler. Noem die symmetrie <i>σ</i><sub><i>a</i></sub>. Er zijn er φ(<i>N</i>), en <i>σ</i><sub><i>a</i></sub> ∘ <i>σ</i><sub><i>b</i></sub> = <i>σ</i><sub><i>ab</i></sub>. De symmetrieën vormen dus de groep (ℤ/<i>N</i>)<sup>×</sup> van de eenheden modulo <i>N</i>; zie <a href="p2-1.html">P2.1</a> (rekenen met resten).</p>
+    <p class="en">A symmetry of ℚ(<i>ζ</i><sub><i>N</i></sub>) that fixes ℚ must send <i>ζ</i> to another primitive <i>N</i>-th root of unity: to <i>ζ</i><sup><i>a</i></sup> with <i>a</i> and <i>N</i> having no common divisor. Call that symmetry <i>σ</i><sub><i>a</i></sub>. There are φ(<i>N</i>) of them, and <i>σ</i><sub><i>a</i></sub> ∘ <i>σ</i><sub><i>b</i></sub> = <i>σ</i><sub><i>ab</i></sub>. So the symmetries form the group (ℤ/<i>N</i>)<sup>×</sup> of units modulo <i>N</i>; see <a href="p2-1.html">P2.1</a> (calculating with remainders).</p><p class="nl"><b>Voorbeeld ℚ(<i>ζ</i><sub>5</sub>):</b> de eenheden modulo 5 zijn 1, 2, 3, 4. De machten van 2 modulo 5 zijn 2, 4, 3, 1: één element genereert alles, dus de groep is cyclisch van orde 4.</p>
+    <p class="en"><b>Example ℚ(<i>ζ</i><sub>5</sub>):</b> the units modulo 5 are 1, 2, 3, 4. The powers of 2 modulo 5 are 2, 4, 3, 1: one element generates everything, so the group is cyclic of order 4.</p><p class="nl"><b>Voorbeeld ℚ(<i>ζ</i><sub>12</sub>) = ℚ(<i>i</i>, √3):</b> de eenheden modulo 12 zijn 1, 5, 7, 11, en elk kwadraat is 1 (5² = 25, 7² = 49, 11² = 121 zijn allemaal ≡ 1): geen cyclische groep, maar vier symmetrieën van orde ≤ 2. Controle: <i>i</i> = <i>ζ</i>³ en √3 = <i>ζ</i> + <i>ζ</i><sup>−1</sup> (≈ 1,732), dus ℚ(<i>ζ</i><sub>12</sub>) bevat zowel <i>i</i> als √3; omgekeerd is <i>ζ</i> = (√3 + <i>i</i>)/2. Dus ℚ(<i>ζ</i><sub>12</sub>) = ℚ(<i>i</i>, √3), graad 4. Wat <i>σ</i><sub><i>a</i></sub> met <i>i</i> en √3 doet (nagerekend met getallen):</p>
+    <p class="en"><b>Example ℚ(<i>ζ</i><sub>12</sub>) = ℚ(<i>i</i>, √3):</b> the units modulo 12 are 1, 5, 7, 11, and every square is 1 (5² = 25, 7² = 49, 11² = 121 are all ≡ 1): not a cyclic group, but four symmetries of order ≤ 2. Check: <i>i</i> = <i>ζ</i>³ and √3 = <i>ζ</i> + <i>ζ</i><sup>−1</sup> (≈ 1.732), so ℚ(<i>ζ</i><sub>12</sub>) contains both <i>i</i> and √3; conversely <i>ζ</i> = (√3 + <i>i</i>)/2. So ℚ(<i>ζ</i><sub>12</sub>) = ℚ(<i>i</i>, √3), degree 4. What <i>σ</i><sub><i>a</i></sub> does to <i>i</i> and √3 (checked numerically):</p><table class="nice"><tr><th><i>a</i></th><th><i>i</i> ↦</th><th>√3 ↦</th></tr>
+<tr><td>1</td><td><i>i</i></td><td>√3</td></tr><tr><td>5</td><td><i>i</i></td><td>−√3</td></tr><tr><td>7</td><td>−<i>i</i></td><td>−√3</td></tr><tr><td>11</td><td>−<i>i</i></td><td>√3</td></tr></table><p class="nl">Probeer het voor een eigen <i>N</i>: de widget laat de eenheden, hun orde en de vraag 'cyclisch of niet' zien.</p>
+    <p class="en">Try it for your own <i>N</i>: the widget shows the units, their order and the question 'cyclic or not'.</p><div class="figure"><div class="controls"><label><i>N</i> <input type="number" id="uN" value="12" min="2" max="60" style="width:90px"></label><button onclick="unitsTable()"><span class="nl">Toon</span><span class="en">Show</span></button></div>
+<div id="uout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Samengestelde lichamen</span><span class="en">Compositum of fields</span></h2>
+    <p class="nl">Hebben we twee lichamen <i>K</i> en <i>L</i> binnen één groter lichaam, dan heet het kleinste lichaam dat beide bevat het <b>compositum</b> <i>KL</i> (alle sommen van producten van een element van <i>K</i> met een element van <i>L</i>). Voorbeeld: ℚ(<i>i</i>) · ℚ(√3) = ℚ(<i>i</i>, √3) = ℚ(<i>ζ</i><sub>12</sub>). Is <i>K</i> een lichaam en <i>ζ</i> een getal, dan is <i>K</i>(<i>ζ</i>) het compositum van <i>K</i> en ℚ(<i>ζ</i>). Dat is het <i>E</i> = <i>K</i>(<i>ζ</i>) van les 3.1.</p>
+    <p class="en">If we have two fields <i>K</i> and <i>L</i> inside one bigger field, the smallest field that contains both is called the <b>compositum</b> <i>KL</i> (all sums of products of an element of <i>K</i> and an element of <i>L</i>). Example: ℚ(<i>i</i>) · ℚ(√3) = ℚ(<i>i</i>, √3) = ℚ(<i>ζ</i><sub>12</sub>). If <i>K</i> is a field and <i>ζ</i> a number, then <i>K</i>(<i>ζ</i>) is the compositum of <i>K</i> and ℚ(<i>ζ</i>). That is the <i>E</i> = <i>K</i>(<i>ζ</i>) of lesson 3.1.</p><p class="nl">Wat is de graad? Het compositum is hoogstens zo groot als het product van de graden, maar kan kleiner zijn als de lichamen elkaar overlappen. Twee voorbeelden, beide nagerekend door de minimale veelterm van de som te bepalen:</p>
+    <p class="en">What is the degree? The compositum is at most as large as the product of the degrees, but can be smaller if the fields overlap. Two examples, both checked by computing the minimal polynomial of the sum:</p><table class="nice"><tr><th><span class="nl">compositum</span><span class="en">compositum</span></th><th><span class="nl">product van graden</span><span class="en">product of degrees</span></th><th><span class="nl">echte graad</span><span class="en">actual degree</span></th></tr>
+<tr><td>ℚ(√−7) · ℚ(<i>ζ</i><sub>5</sub>)</td><td>2 · 4 = 8</td><td><b>8</b></td></tr>
+<tr><td>ℚ(√−7) · ℚ(<i>ζ</i><sub>7</sub>)</td><td>2 · 6 = 12</td><td><b>6</b></td></tr></table><p class="nl">In het tweede geval zit ℚ(√−7) al in ℚ(<i>ζ</i><sub>7</sub>): met <i>ζ</i> = <i>ζ</i><sub>7</sub> is <i>ζ</i> + <i>ζ</i>² + <i>ζ</i>⁴ − <i>ζ</i>³ − <i>ζ</i>⁵ − <i>ζ</i>⁶ = <i>i</i>√7 ≈ 2,6458<i>i</i> (een Gauss-som; de plus- en mintekens zijn de kwadraten en niet-kwadraten modulo 7, de waarden van het kwadratische karakter modulo 7). Standaard feit: voor een priemgetal <i>d</i> ≡ 3 mod 4 zit ℚ(√−<i>d</i>) in ℚ(<i>ζ</i><sub><i>N</i></sub>) precies als <i>d</i> een deler van <i>N</i> is. Voor het <i>E</i> uit les 3.1 betekent dit dat de graad [<i>E</i> : ℚ] gelijk is aan φ(<i>N</i><sub>1</sub>) of aan 2 · φ(<i>N</i><sub>1</sub>), afhankelijk van of <i>d</i> een deler van <i>N</i><sub>1</sub> is. Welke van de twee voor de gegevens geldt, zeg ik niet: dat staat niet in wat ik gelezen heb.</p>
+    <p class="en">In the second case ℚ(√−7) already sits inside ℚ(<i>ζ</i><sub>7</sub>): with <i>ζ</i> = <i>ζ</i><sub>7</sub>, <i>ζ</i> + <i>ζ</i>² + <i>ζ</i>⁴ − <i>ζ</i>³ − <i>ζ</i>⁵ − <i>ζ</i>⁶ = <i>i</i>√7 ≈ 2.6458<i>i</i> (a Gauss sum; the plus and minus signs are the squares and non-squares modulo 7, the values of the quadratic character modulo 7). Standard fact: for a prime <i>d</i> ≡ 3 mod 4, ℚ(√−<i>d</i>) lies in ℚ(<i>ζ</i><sub><i>N</i></sub>) exactly when <i>d</i> divides <i>N</i>. For the <i>E</i> of lesson 3.1 this means the degree [<i>E</i> : ℚ] equals φ(<i>N</i><sub>1</sub>) or 2 · φ(<i>N</i><sub>1</sub>), depending on whether <i>d</i> divides <i>N</i><sub>1</sub>. Which of the two holds for the data, I do not say: that is not in what I read.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Waarom het ertoe doet</span><span class="en">Why it matters</span></h2>
+    <p class="nl">Het getal 18480 uit <a href="l3-1.html">les 3.1</a> is deelbaar door 2, 3, 5, 7 en 11, en <i>N</i><sub>1</sub> is daar een veelvoud van. Het cyclotomische lichaam ℚ(<i>ζ</i><sub><i>N</i><sub>1</sub></sub>) heeft dus een groot aantal symmetrieën, en de groep ervan is (ℤ/<i>N</i><sub>1</sub>)<sup>×</sup>: precies het soort groep waarop de Dirichlet-karakters uit P2 leven. Restklassen modulo <i>N</i> en symmetrieën van ℚ(<i>ζ</i><sub><i>N</i></sub>) zijn dus dezelfde groep. (In <a href="l1-3.html">les 1.3</a> gaat het ook over restklassen, 'rest 1 bij deling door <i>M</i>'; hoe de bron die twee koppelt, zeg ik hier niet.) Dit verband werkt P3.5 uit.</p>
+    <p class="en">The number 18480 from <a href="l3-1.html">lesson 3.1</a> is divisible by 2, 3, 5, 7 and 11, and <i>N</i><sub>1</sub> is a multiple of it. The cyclotomic field ℚ(<i>ζ</i><sub><i>N</i><sub>1</sub></sub>) therefore has a large number of symmetries, and its group is (ℤ/<i>N</i><sub>1</sub>)<sup>×</sup>: exactly the kind of group on which the Dirichlet characters of P2 live. So remainder classes modulo <i>N</i> and symmetries of ℚ(<i>ζ</i><sub><i>N</i></sub>) are the same group. (<a href="l1-3.html">Lesson 1.3</a> also talks about remainder classes, 'remainder 1 on division by <i>M</i>'; how the source links the two, I do not say here.) P3.5 works this connection out.</p><p class="nl">Samengevat: een eenheidswortel geeft een lichaam; dat lichaam heeft φ(<i>N</i>) symmetrieën; en die symmetrieën zijn de eenheden modulo <i>N</i>.</p>
+    <p class="en">In short: a root of unity gives a field; that field has φ(<i>N</i>) symmetries; and those symmetries are the units modulo <i>N</i>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat is de graad van ℚ(ζ₁₂) over ℚ?</span><span class="en">What is the degree of ℚ(ζ₁₂) over ℚ?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">12</span><span class="en">12</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">2</span><span class="en">2</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">4</span><span class="en">4</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Welke groep is de groep van symmetrieën van ℚ(ζ₅)?</span><span class="en">Which group is the group of symmetries of ℚ(ζ₅)?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">de eenheden modulo 5: cyclisch van orde 4</span><span class="en">the units modulo 5: cyclic of order 4</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">alle getallen modulo 5, orde 5</span><span class="en">all numbers modulo 5, order 5</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">de eenheden modulo 4</span><span class="en">the units modulo 4</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is het compositum van ℚ(i) en ℚ(√3)?</span><span class="en">What is the compositum of ℚ(i) and ℚ(√3)?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">alleen ℚ</span><span class="en">only ℚ</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">ℚ(i, √3), het kleinste lichaam dat beide bevat</span><span class="en">ℚ(i, √3), the smallest field containing both</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">ℚ(√3) alleen</span><span class="en">ℚ(√3) alone</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p3-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p3-5.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,k){var s=x.toFixed(k);return T(s.replace('.',','),s);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function num(id,def,lo,hi){var v=Math.round(+document.getElementById(id).value);if(isNaN(v))v=def;if(v<lo)v=lo;if(v>hi)v=hi;return v;}
+function unitsTable(){var n=num('uN',12,2,60),u=[],a,k,x,rows='';
+for(a=1;a<n;a++){if(gcd(a,n)===1)u.push(a);}
+var phi=u.length,cyc=[],mx=1;
+for(var i=0;i<u.length;i++){a=u[i];x=a%n;k=1;while(x!==1){x=(x*a)%n;k++;}
+if(k===phi)cyc.push(a);if(k>mx)mx=k;
+rows+='<tr><td>'+a+'</td><td>'+k+'</td><td>ζ ↦ ζ<sup>'+a+'</sup></td></tr>';}
+document.getElementById('uout').innerHTML='<p>φ('+n+') = <b>'+phi+'</b>: '+T('graad van ℚ(ζ','degree of ℚ(ζ')+'<sub>'+n+'</sub>'+T(') over ℚ',') over ℚ')+'</p>'
++'<table class="nice"><tr><th>a</th><th>'+T('orde in (ℤ/'+n+')×','order in (ℤ/'+n+')×')+'</th><th>'+T('symmetrie','symmetry')+' σ<sub>a</sub></th></tr>'+rows+'</table>'
++'<p>'+(cyc.length?T('Cyclisch, bijvoorbeeld voortgebracht door ','Cyclic, for example generated by ')+'<b>'+cyc[0]+'</b>':T('Niet cyclisch: de grootste orde is ','Not cyclic: the largest order is ')+'<b>'+mx+'</b>'+T(', kleiner dan ',', smaller than ')+phi)+'.</p>';}
+document.addEventListener('DOMContentLoaded',unitsTable);
+</script>
+</body>
+</html>

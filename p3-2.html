@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P3.2 · Gehele getallen, idealen en klassegetal</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P3.2</b></div>
+    <h1 class="nl">Gehele getallen, idealen en klassegetal</h1><h1 class="en">Integers, ideals and the class number</h1>
+    <p class="lead nl">Waarom unieke priemontbinding in een groter lichaam kan falen, hoe idealen haar herstellen, en wat het klassegetal meet.</p><p class="lead en">Why unique prime factorisation can fail in a bigger field, how ideals restore it, and what the class number measures.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De gehele getallen van een lichaam</span><span class="en">The integers of a field</span></h2>
+    <p class="nl">Een <b>algebraïsch geheel getal</b> is een getal dat nulpunt is van een veelterm met <i>gehele</i> coëfficiënten en kopcoëfficiënt 1, zoals <i>x</i>² − 2 of <i>x</i>² + 1. Zo zijn √2 en <i>i</i> 'gehele getallen' van hun lichaam. Een breuk als ½ is dat niet; de enige breuken die het wel zijn, zijn de gewone gehele getallen. In een getallenlichaam <i>K</i> vormen de gehele getallen een <b>ring</b> (optellen, aftrekken en vermenigvuldigen kan, delen niet): de ring van gehele getallen <i>O</i><sub><i>K</i></sub>.</p>
+    <p class="en">An <b>algebraic integer</b> is a number that is a root of a polynomial with <i>whole</i> coefficients and leading coefficient 1, such as <i>x</i>² − 2 or <i>x</i>² + 1. So √2 and <i>i</i> are 'integers' of their field. A fraction such as ½ is not; the only fractions that are, are the ordinary whole numbers. In a number field <i>K</i> the integers form a <b>ring</b> (you can add, subtract and multiply, but not divide): the ring of integers <i>O</i><sub><i>K</i></sub>.</p><p class="nl">Voor ℚ(<i>i</i>) is dat ℤ[<i>i</i>]: alle <i>a</i> + <i>bi</i> met <i>a</i>, <i>b</i> gewoon geheel (de <b>Gauss-getallen</b>). Voor ℚ(√−5) is het ℤ[√−5]. Let op bij ℚ(√−7): daar hoort ook <i>w</i> = (1 + √−7)/2 bij, want <i>w</i>² = (−3 + √−7)/2, en dus <i>w</i>² − <i>w</i> = −2, ofwel <i>w</i>² − <i>w</i> + 2 = 0.</p>
+    <p class="en">For ℚ(<i>i</i>) that is ℤ[<i>i</i>]: all <i>a</i> + <i>bi</i> with <i>a</i>, <i>b</i> ordinary whole numbers (the <b>Gaussian integers</b>). For ℚ(√−5) it is ℤ[√−5]. Take care with ℚ(√−7): there <i>w</i> = (1 + √−7)/2 belongs too, because <i>w</i>² = (−3 + √−7)/2, so <i>w</i>² − <i>w</i> = −2, i.e. <i>w</i>² − <i>w</i> + 2 = 0.</p><p class="nl">De regel (standaard): voor een geheel getal <i>d</i> zonder kwadraatdeler is <i>O</i> = ℤ[√<i>d</i>] als <i>d</i> bij deling door 4 rest 2 of 3 geeft, en <i>O</i> = ℤ[(1 + √<i>d</i>)/2] als de rest 1 is. Dus <i>d</i> = −1 (rest 3) en <i>d</i> = −5 (rest 3) geven ℤ[<i>i</i>] en ℤ[√−5], <i>d</i> = −7 (rest 1) en <i>d</i> = −3 (rest 1) geven de versie met de helft.</p>
+    <p class="en">The rule (standard): for a whole number <i>d</i> without square factor, <i>O</i> = ℤ[√<i>d</i>] if <i>d</i> leaves remainder 2 or 3 on division by 4, and <i>O</i> = ℤ[(1 + √<i>d</i>)/2] if the remainder is 1. So <i>d</i> = −1 (remainder 3) and <i>d</i> = −5 (remainder 3) give ℤ[<i>i</i>] and ℤ[√−5], while <i>d</i> = −7 (remainder 1) and <i>d</i> = −3 (remainder 1) give the version with the half.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">In ℤ[i] gaat alles goed</span><span class="en">In ℤ[i] all is well</span></h2>
+    <p class="nl">In ℤ[<i>i</i>] is de norm N(<i>a</i> + <i>bi</i>) = <i>a</i>² + <i>b</i>² een gewoon geheel getal. Omdat de norm vermenigvuldigt, zijn de <b>eenheden</b> (getallen met een inverse in de ring) precies de getallen met norm 1: ±1 en ±<i>i</i>. Een getal heet <b>onontbindbaar</b> als je het niet als product van twee niet-eenheden kunt schrijven. Heeft een getal als norm een priemgetal, dan is het onontbindbaar (de normen van factoren vermenigvuldigen tot dat priemgetal, dus één factor heeft norm 1).</p>
+    <p class="en">In ℤ[<i>i</i>] the norm N(<i>a</i> + <i>bi</i>) = <i>a</i>² + <i>b</i>² is an ordinary whole number. Because the norm multiplies, the <b>units</b> (numbers with an inverse in the ring) are exactly the numbers of norm 1: ±1 and ±<i>i</i>. A number is called <b>irreducible</b> if you cannot write it as a product of two non-units. If its norm is a prime number it is irreducible (the norms of the factors multiply to that prime, so one factor has norm 1).</p><p class="nl">Voorbeeld: het gewone priemgetal 5 is in ℤ[<i>i</i>] niet meer onontbindbaar: 5 = (2 + <i>i</i>)(2 − <i>i</i>), want 4 + 1 = 5. Beide factoren hebben norm 5, dus zij zijn onontbindbaar, en N(5) = 25 = 5 · 5 klopt. Het getal 3 blijft wel onontbindbaar: een ontbinding zou twee factoren met norm 3 vragen, en <i>a</i>² + <i>b</i>² = 3 heeft geen oplossing. En 2 = −<i>i</i>(1 + <i>i</i>)², want (1 + <i>i</i>)² = 2<i>i</i> en −<i>i</i> · 2<i>i</i> = 2.</p>
+    <p class="en">Example: the ordinary prime 5 is no longer irreducible in ℤ[<i>i</i>]: 5 = (2 + <i>i</i>)(2 − <i>i</i>), since 4 + 1 = 5. Both factors have norm 5, so they are irreducible, and N(5) = 25 = 5 · 5 fits. The number 3 does stay irreducible: a factorisation would need two factors of norm 3, and <i>a</i>² + <i>b</i>² = 3 has no solution. And 2 = −<i>i</i>(1 + <i>i</i>)², since (1 + <i>i</i>)² = 2<i>i</i> and −<i>i</i> · 2<i>i</i> = 2.</p><p class="nl">In ℤ[<i>i</i>] geldt nog steeds: elk getal is op volgorde en eenheden na op precies één manier een product van onontbindbare getallen. Bijvoorbeeld 10 = 2 · 5 = −<i>i</i>(1 + <i>i</i>)²(2 + <i>i</i>)(2 − <i>i</i>). (Reden, standaard: je kunt in ℤ[<i>i</i>] delen met rest, zoals in ℤ.)</p>
+    <p class="en">In ℤ[<i>i</i>] it is still true that every number is, up to order and units, a product of irreducible numbers in exactly one way. For example 10 = 2 · 5 = −<i>i</i>(1 + <i>i</i>)²(2 + <i>i</i>)(2 − <i>i</i>). (Reason, standard: in ℤ[<i>i</i>] you can divide with remainder, as in ℤ.)</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">In ℤ[√−5] gaat het mis</span><span class="en">In ℤ[√−5] it goes wrong</span></h2>
+    <p class="nl">In ℤ[√−5] is de norm N(<i>a</i> + <i>b</i>√−5) = <i>a</i>² + 5<i>b</i>². Nu geldt: <b>6 = 2 · 3 = (1 + √−5)(1 − √−5)</b>. Reken het product rechts na: 1 + 5 = 6. Zijn dit twee echt verschillende ontbindingen? Kijk naar de normen: N(2) = 4, N(3) = 9, N(1 ± √−5) = 6.</p>
+    <p class="en">In ℤ[√−5] the norm is N(<i>a</i> + <i>b</i>√−5) = <i>a</i>² + 5<i>b</i>². Now: <b>6 = 2 · 3 = (1 + √−5)(1 − √−5)</b>. Check the product on the right: 1 + 5 = 6. Are these two really different factorisations? Look at the norms: N(2) = 4, N(3) = 9, N(1 ± √−5) = 6.</p><p class="nl">Geen enkel getal heeft norm 2 of 3: <i>a</i>² + 5<i>b</i>² = 2 of 3 kan niet (met <i>b</i> = 0 moet <i>a</i>² gelijk zijn aan 2 of 3, en met <i>b</i> ≠ 0 is de norm al minstens 5). Een echte ontbinding van 2 (norm 4) zou factoren met norm 2 vragen; van 3 (norm 9) factoren met norm 3; van 1 ± √−5 (norm 6) factoren met norm 2 en 3. Dus alle vier zijn onontbindbaar. De eenheden zijn alleen ±1, dus 2 is geen eenheid maal 1 + √−5. Conclusie: <b>6 heeft twee verschillende ontbindingen in onontbindbare getallen</b>. De unieke ontbinding is weg.</p>
+    <p class="en">No number has norm 2 or 3: <i>a</i>² + 5<i>b</i>² = 2 or 3 is impossible (with <i>b</i> = 0, <i>a</i>² would have to be 2 or 3, and with <i>b</i> ≠ 0 the norm is already at least 5). A real factorisation of 2 (norm 4) would need factors of norm 2; of 3 (norm 9) factors of norm 3; of 1 ± √−5 (norm 6) factors of norms 2 and 3. So all four are irreducible. The only units are ±1, so 2 is not a unit times 1 + √−5. Conclusion: <b>6 has two different factorisations into irreducibles</b>. Unique factorisation is gone.</p><p class="nl">Zoek zelf: de widget geeft alle getallen <i>a</i> + <i>b</i>√−<i>m</i> met een gegeven norm, en zegt of ze onontbindbaar zijn. Probeer norm 5 in ℤ[<i>i</i>] en norm 6, 2, 3 in ℤ[√−5].</p>
+    <p class="en">Search yourself: the widget lists all numbers <i>a</i> + <i>b</i>√−<i>m</i> of a given norm and says whether they are irreducible. Try norm 5 in ℤ[<i>i</i>] and norms 6, 2, 3 in ℤ[√−5].</p><div class="figure"><div class="controls"><label><span class="nl">ring</span><span class="en">ring</span> <select id="hm" onchange="nh()"><option value="1">ℤ[i]</option><option value="5" selected>ℤ[√−5]</option></select></label>
+<label><span class="nl">norm</span><span class="en">norm</span> <input type="number" id="hn" value="6" min="1" max="500" style="width:90px"></label>
+<button onclick="nh()"><span class="nl">Zoek</span><span class="en">Search</span></button></div>
+<div id="hout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Ideaal herstelt de ontbinding</span><span class="en">Ideals restore the factorisation</span></h2>
+    <p class="nl">Dedekind vond het redmiddel: kijk niet naar getallen maar naar <b>idealen</b>. Een ideaal is een deelverzameling van de ring die gesloten is onder optellen en onder vermenigvuldigen met elk ringelement. Het ideaal (<i>α</i>) bestaat uit alle veelvouden van <i>α</i>; (2, 1 + √−5) bestaat uit alle <i>x</i> · 2 + <i>y</i> · (1 + √−5) met <i>x</i>, <i>y</i> in de ring. Idealen kun je vermenigvuldigen (met de producten van hun elementen).</p>
+    <p class="en">Dedekind found the remedy: look not at numbers but at <b>ideals</b>. An ideal is a subset of the ring that is closed under addition and under multiplication by every ring element. The ideal (<i>α</i>) consists of all multiples of <i>α</i>; (2, 1 + √−5) consists of all <i>x</i> · 2 + <i>y</i> · (1 + √−5) with <i>x</i>, <i>y</i> in the ring. You can multiply ideals (using the products of their elements).</p><p class="nl"><b>Stelling (Dedekind, standaard):</b> in de ring van gehele getallen van elk getallenlichaam is elk ideaal ongelijk aan 0 op volgorde na op precies één manier een product van <b>priemidealen</b>. Voor ℤ[√−5] zijn er drie ideaal-priemfactoren die ertoe doen: <i>P</i> = (2, 1 + √−5), <i>Q</i> = (3, 1 + √−5) en <i>Q</i>′ = (3, 1 − √−5). Ik heb de volgende gelijkheden nagerekend door de idealen als roosters van gehele punten uit te schrijven:</p>
+    <p class="en"><b>Theorem (Dedekind, standard):</b> in the ring of integers of any number field every nonzero ideal is, up to order, a product of <b>prime ideals</b> in exactly one way. For ℤ[√−5] three prime ideals matter here: <i>P</i> = (2, 1 + √−5), <i>Q</i> = (3, 1 + √−5) and <i>Q</i>′ = (3, 1 − √−5). I checked the following equalities by writing the ideals out as lattices of integer points:</p><table class="nice"><tr><td>(2) = <i>P</i>²</td><td>(3) = <i>Q</i> <i>Q</i>′</td><td>(1 + √−5) = <i>P</i> <i>Q</i></td><td>(1 − √−5) = <i>P</i> <i>Q</i>′</td></tr></table><p class="nl">Nu verdwijnt de dubbelzinnigheid: (6) = (2)(3) = <i>P</i>² <i>Q</i> <i>Q</i>′, en ook (6) = (1 + √−5)(1 − √−5) = <i>P</i><i>Q</i> · <i>P</i><i>Q</i>′ = <i>P</i>² <i>Q</i> <i>Q</i>′. Dezelfde priemidealen, dezelfde machten. De twee getal-ontbindingen waren gewoon twee manieren om dezelfde ideaal-factoren te groeperen. De idealen <i>P</i> en <i>Q</i> zelf zijn geen veelvouden van één getal ('niet hoofdideaal'): <i>P</i> heeft index 2 in de ring, en een hoofdideaal van index 2 zou een element met norm 2 vragen; dat bestaat niet.</p>
+    <p class="en">Now the ambiguity disappears: (6) = (2)(3) = <i>P</i>² <i>Q</i> <i>Q</i>′, and also (6) = (1 + √−5)(1 − √−5) = <i>P</i><i>Q</i> · <i>P</i><i>Q</i>′ = <i>P</i>² <i>Q</i> <i>Q</i>′. The same prime ideals, the same powers. The two factorisations of numbers were just two ways of grouping the same ideal factors. The ideals <i>P</i> and <i>Q</i> themselves are not multiples of a single number ('not principal'): <i>P</i> has index 2 in the ring, and a principal ideal of index 2 would need an element of norm 2; none exists.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Het klassegetal</span><span class="en">The class number</span></h2>
+    <p class="nl">Het <b>klassegetal</b> <i>h</i> meet hoe ver de ring van unieke ontbinding af zit. Stop twee idealen <i>I</i> en <i>J</i> in dezelfde klasse als ze door schalen met getallen in elkaar overgaan (<i>aI</i> = <i>bJ</i>); het aantal klassen is <i>h</i>. Dan geldt (standaard): <i>h</i> = 1 precies als alle idealen hoofdidealen zijn, en dat is precies als de ring unieke ontbinding van getallen heeft. Voor ℚ(<i>i</i>) is <i>h</i> = 1; voor ℚ(√−5) is <i>h</i> = 2: de klassen zijn 'hoofdidealen' en 'het ideaal <i>P</i> met zijn veelvouden'. (Merk op dat <i>P</i>² = (2) wel hoofdideaal is.)</p>
+    <p class="en">The <b>class number</b> <i>h</i> measures how far the ring is from unique factorisation. Put two ideals <i>I</i> and <i>J</i> in the same class if scaling by numbers turns one into the other (<i>aI</i> = <i>bJ</i>); the number of classes is <i>h</i>. Then (standard): <i>h</i> = 1 exactly when all ideals are principal, and that is exactly when the ring has unique factorisation of numbers. For ℚ(<i>i</i>) <i>h</i> = 1; for ℚ(√−5) <i>h</i> = 2: the classes are 'principal ideals' and 'the ideal <i>P</i> with its multiples'. (Note that <i>P</i>² = (2) is principal.)</p><p class="nl">Ik heb de klassegetallen van ℚ(√−<i>d</i>) berekend door de gereduceerde kwadratische vormen van de discriminant te tellen (zie P3.6), een standaardmethode:</p>
+    <p class="en">I computed the class numbers of ℚ(√−<i>d</i>) by counting the reduced quadratic forms of the discriminant (see P3.6), a standard method:</p><table class="nice"><tr><td><i>d</i></td><td>1</td><td>2</td><td>3</td><td>5</td><td>6</td><td>7</td><td>11</td><td>23</td></tr>
+<tr><td><i>h</i></td><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>1</td><td>1</td><td>3</td></tr></table><p class="nl">Voor <i>h</i> = 1 zijn er verrassend weinig lichamen: de enige <i>d</i> waarvoor ℚ(√−<i>d</i>) klassegetal 1 heeft, zijn 1, 2, 3, 7, 11, 19, 43, 67 en 163 (stelling van Heegner, Baker en Stark; ik heb voor <i>d</i> tot 500 nagerekend dat alleen deze negen voorkomen).</p>
+    <p class="en">Fields with <i>h</i> = 1 are surprisingly rare: the only <i>d</i> for which ℚ(√−<i>d</i>) has class number 1 are 1, 2, 3, 7, 11, 19, 43, 67 and 163 (a theorem of Heegner, Baker and Stark; I verified for <i>d</i> up to 500 that only these nine occur).</p><div class="callout"><div class="title"><span class="nl">Naar les 3.1 en verder</span><span class="en">Towards lesson 3.1 and beyond</span></div><p class="nl">De klassengroep komt in de cursus één keer voor als ingrediënt: de bron noemt een duiventilprincipe in een klassengroep bij het bestaan van de gegevens (zie <a href="l3-9.html">les 3.9</a> en <a href="l8-2.html">les 8.2</a>). Hoe dat precies werkt, leg ik hier niet uit en het is ook niet nodig voor les 3.1.</p>
+    <p class="en">The class group occurs once in the course as an ingredient: the source mentions a pigeonhole principle in a class group in the existence of the data (see <a href="l3-9.html">lesson 3.9</a> and <a href="l8-2.html">lesson 8.2</a>). How exactly that works I do not explain here, and it is not needed for lesson 3.1.</p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waarom laat 6 = 2 · 3 = (1 + √−5)(1 − √−5) de unieke ontbinding falen?</span><span class="en">Why does 6 = 2 · 3 = (1 + √−5)(1 − √−5) show failure of unique factorisation?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">omdat 6 geen geheel getal is in ℤ[√−5]</span><span class="en">because 6 is not a whole number in ℤ[√−5]</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">omdat 2 en 3 geen priemgetallen zijn</span><span class="en">because 2 and 3 are not prime numbers</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">omdat beide ontbindingen uit onontbindbare getallen bestaan en verschillen</span><span class="en">because both factorisations consist of irreducibles and differ</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat is het klassegetal van ℚ(i)?</span><span class="en">What is the class number of ℚ(i)?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">1</span><span class="en">1</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">2</span><span class="en">2</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">4</span><span class="en">4</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Hoe ontbindt 5 in ℤ[i]?</span><span class="en">How does 5 factor in ℤ[i]?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">5 blijft onontbindbaar</span><span class="en">5 stays irreducible</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">5 = (2 + i)(2 − i)</span><span class="en">5 = (2 + i)(2 − i)</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">5 = −i(1 + i)²</span><span class="en">5 = −i(1 + i)²</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p3-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p3-3.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,k){var s=x.toFixed(k);return T(s.replace('.',','),s);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function num(id,def,lo,hi){var v=Math.round(+document.getElementById(id).value);if(isNaN(v))v=def;if(v<lo)v=lo;if(v>hi)v=hi;return v;}
+function nh(){var m=parseInt(document.getElementById('hm').value,10),n=num('hn',6,1,500);
+function nm(a,b){return a*a+m*b*b;}
+var lim=Math.floor(Math.sqrt(n))+1,sols=[],a,b,c,e;
+for(a=-lim;a<=lim;a++)for(b=-lim;b<=lim;b++){if(nm(a,b)===n&&(a>0||(a===0&&b>0)))sols.push([a,b]);}
+function divides(be,al){var q=nm(be[0],be[1]);var x=al[0]*be[0]+m*al[1]*be[1];var y=al[1]*be[0]-al[0]*be[1];return x%q===0&&y%q===0;}
+function irr(al){if(n===1)return false;for(c=-lim;c<=lim;c++)for(e=-lim;e<=lim;e++){var q=nm(c,e);if(q>1&&q<n&&divides([c,e],al))return false;}return true;}
+function show(x,y){var r=m===1?'i':'√−'+m;if(y===0)return ''+x;var c=Math.abs(y)===1?'':Math.abs(y);if(x===0)return (y<0?'−':'')+c+r;return x+(y<0?' − ':' + ')+c+r;}
+var h='<table class="nice"><tr><th>a + b'+(m===1?'i':'√−'+m)+'</th><th>a² + '+(m===1?'':m)+'b²</th><th>'+T('onontbindbaar?','irreducible?')+'</th></tr>';
+for(var i=0;i<sols.length;i++){var s=sols[i];h+='<tr><td>'+show(s[0],s[1])+'</td><td>'+n+'</td><td>'+(irr(s)?T('ja','yes'):(n===1?T('eenheid','unit'):T('nee','no')))+'</td></tr>';}
+h+='</table>';
+if(!sols.length)h='<p>'+T('Geen enkel getal heeft norm ','No number has norm ')+n+T(' in deze ring.',' in this ring.')+'</p>';
+else h='<p>'+T('Getallen met norm ','Numbers of norm ')+n+T(' (elk ook met het teken omgekeerd):',' (each also with the sign reversed):')+'</p>'+h;
+document.getElementById('hout').innerHTML=h;}
+document.addEventListener('DOMContentLoaded',nh);
+</script>
+</body>
+</html>

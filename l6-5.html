@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 6.5 · Chebyshev, met een rest</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>6.5</b></div>
+    <h1 class="nl">Chebyshev, met een rest</h1><h1 class="en">Chebyshev, with a rest</h1>
+    <p class="lead nl">Een getal met bekende grootte dat door alle priemgetallen in een stuk deelbaar is, en waarom de oude grens te hoog is: hij vergeet de rest.</p><p class="lead en">A number of known size that every prime in a stretch divides, and why the old bound is too high: it forgets the rest.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs van de Riemann-hypothese, en niet door een mens nagekeken. De rekenvoorbeelden zijn door mij nagerekend; de koppeling met het bewijs van Alpöge is de lezing van een uitlegfilm en van mij, niet van de Lean-bron. Door AI geschreven.</p>
+    <p class="en">Not a proof of the Riemann hypothesis, and not checked by a human. The worked examples were recomputed by me; the link to Alpöge's proof is the reading of an explainer film and mine, not the Lean source's. Written by AI.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Het getal van Chebyshev</span><span class="en">Chebyshev's number</span></h2>
+    <p class="nl">Neem een getal <i>n</i> en kijk naar <b>C(2<i>n</i>, <i>n</i>) = (2<i>n</i>)! / (<i>n</i>!)²</b>. Elk priemgetal <i>p</i> met <i>n</i> &lt; <i>p</i> ≤ 2<i>n</i> deelt dit getal: <i>p</i> komt één keer voor in de teller (2<i>n</i>)! en niet in de noemer, want <i>p</i> is groter dan <i>n</i>. Dat is het idee van Chebyshev (rond 1850): een getal waarvan je de grootte kunt uitrekenen en dat deelbaar is door al die priemgetallen, zonder dat je er één hoeft te zoeken.</p>
+    <p class="en">Take a number <i>n</i> and look at <b>C(2<i>n</i>, <i>n</i>) = (2<i>n</i>)! / (<i>n</i>!)²</b>. Every prime <i>p</i> with <i>n</i> &lt; <i>p</i> ≤ 2<i>n</i> divides this number: <i>p</i> occurs once in the numerator (2<i>n</i>)! and not in the denominator, because <i>p</i> is larger than <i>n</i>. That is Chebyshev's idea (around 1850): a number whose size you can compute and that is divisible by all those primes, without your having to find a single one.</p><p class="nl">Klein voorbeeld, <i>n</i> = 10: C(20, 10) = 184 756 = 4 · 46 189, en 46 189 = 11 · 13 · 17 · 19. Dat zijn precies de priemgetallen tussen 10 en 20. Het getal heeft dus twee delen: het <b>priemdeel</b> 46 189 en een <b>rest</b>, hier 4 (= 2 · 2, afkomstig van de kleine getallen onder de 10).</p>
+    <p class="en">Small example, <i>n</i> = 10: C(20, 10) = 184,756 = 4 · 46,189, and 46,189 = 11 · 13 · 17 · 19. Those are exactly the primes between 10 and 20. So the number has two parts: the <b>primes part</b> 46,189 and a <b>rest</b>, here 4 (= 2 · 2, coming from the small numbers below 10).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Een bovengrens zonder te zoeken</span><span class="en">An upper bound without searching</span></h2>
+    <p class="nl">Hoeveel priemgetallen kunnen er tussen 10 en 20 zitten? Stel dat het er vijf waren. Ze zijn allemaal verschillend en minstens 11, dus hun product is minstens 11 · 12 · 13 · 14 · 15 = 360 360. Maar ze delen allemaal 184 756, en dus is hun product hoogstens 184 756. Tegenspraak: er zijn er <b>hoogstens vier</b>. Er zijn er precies vier.</p>
+    <p class="en">How many primes can lie between 10 and 20? Suppose there were five. They are all different and at least 11, so their product is at least 11 · 12 · 13 · 14 · 15 = 360,360. But they all divide 184,756, so their product is at most 184,756. Contradiction: there are <b>at most four</b>. There are exactly four.</p><p class="nl">Dit is dezelfde gedachte als in les 6.1, maar nu aan de andere kant. Les 6.1 gaf een ondergrens voor het aantal priemgetallen (het kleinste gemeen veelvoud is groot). Hier komt een <b>bovengrens</b>: een getal van bekende grootte kan niet door te veel grote priemgetallen worden gedeeld. Dat is de kant die het grote bewijs nodig heeft (les 1.3 en 3.13).</p>
+    <p class="en">This is the same thought as in lesson 6.1, but from the other side. Lesson 6.1 gave a lower bound for the number of primes (the least common multiple is large). Here comes an <b>upper bound</b>: a number of known size cannot be divided by too many large primes. That is the side the big proof needs (lessons 1.3 and 3.13).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Ver weg: waar de grens te hoog is</span><span class="en">Far out: where the bound is too high</span></h2>
+    <p class="nl">Neem <i>n</i> = 1 000 000. Het getal C(2<i>n</i>, <i>n</i>) heeft 602 057 cijfers; dat kun je uitrekenen zonder een enkel priemgetal te kennen. Elk priemgetal boven een miljoen is minstens zeven cijfers groot, dus levert elk priemgetal meer dan zes cijfers (een factor boven 10<sup>6</sup>). Het getal kan dus door minder dan 602 057 / 6 ≈ 100 343 priemgetallen worden gedeeld. In werkelijkheid zijn er 70 435 priemgetallen tussen 1 000 000 en 2 000 000. De grens laat dus ongeveer 29 900 priemgetallen te veel toe, en merkt dat niet.</p>
+    <p class="en">Take <i>n</i> = 1,000,000. The number C(2<i>n</i>, <i>n</i>) has 602,057 digits; you can work that out without knowing a single prime. Every prime above a million is at least seven digits long, so each prime contributes more than six digits (a factor above 10<sup>6</sup>). So the number can be divided by fewer than 602,057 / 6 ≈ 100,343 primes. In reality there are 70,435 primes between 1,000,000 and 2,000,000. So the bound allows about 29,900 primes too many, and does not notice.</p><p class="nl">Ter vergelijking: de Riemann-hypothese zegt dat het aantal priemgetallen tot op een kleine factor √(2 000 000) ≈ 1 414 nauwkeurig is (les P1.1). De grens van Chebyshev zit er twintig keer naast.</p>
+    <p class="en">For comparison: the Riemann hypothesis says the number of primes is accurate to within a small factor times √(2,000,000) ≈ 1,414 (lesson P1.1). Chebyshev's bound is off by about twenty times that.</p><p class="nl">Probeer andere waarden van <i>n</i>:</p>
+    <p class="en">Try other values of <i>n</i>:</p><div class="figure"><div class="controls"><label>n <select id="cn" onchange="cheb()">
+        <option value="10">10</option><option value="100">100</option><option value="1000">1 000</option><option value="10000">10 000</option><option value="100000">100 000</option><option value="1000000" selected>1 000 000</option></select></label></div>
+        <div id="cout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Het getal heeft twee delen</span><span class="en">The number has two parts</span></h2>
+    <p class="nl">Waarom zit de grens er zo ver naast? Kijk weer naar het kleine voorbeeld: 184 756 = 46 189 · 4. De 4 heeft niets met de priemgetallen tussen 10 en 20 te maken; ze komt van de kleine getallen. De oude methode weet dat niet: ze laat <b>alle</b> cijfers van het getal beschikbaar voor de priemgetallen.</p>
+    <p class="en">Why is the bound so far off? Look at the small example again: 184,756 = 46,189 · 4. The 4 has nothing to do with the primes between 10 and 20; it comes from the small numbers. The old method does not know that: it leaves <b>all</b> the digits of the number available to the primes.</p><p class="nl">Bij <i>n</i> = 1 000 000 is dat verschil groot. Het getal heeft ongeveer 602 056,7 cijfers (de tiendelige logaritme). Daarvan zitten ongeveer 434 339,5 in het priemdeel en ongeveer 167 717,3 in de rest. Zou iemand kunnen bewijzen dat de rest minstens 167 000 cijfers beslaat, dan blijven er voor de priemgetallen maar 435 000 cijfers over, en dat geeft een grens van ongeveer 72 400 priemgetallen in plaats van 100 000. De widget hierboven laat voor elke <i>n</i> beide grenzen zien.</p>
+    <p class="en">At <i>n</i> = 1,000,000 that difference is large. The number has about 602,056.7 digits (the base-10 logarithm). About 434,339.5 of them sit in the primes part and about 167,717.3 in the rest. If someone could prove that the rest takes up at least 167,000 digits, only 435,000 digits would be left for the primes, and that gives a bound of about 72,400 primes instead of 100,000. The widget above shows both bounds for every <i>n</i>.</p><p class="nl">Voor het getal van Chebyshev zelf is er geen onafhankelijke manier om de rest van onderen te begrenzen: de rest bestaat uit de kleine priemgetallen, en die wil je juist niet hoeven kennen. Dat is de zin waarin de methode te grof is. In les 6.6 zie je een getal waarvan de rest wel een ondergrens heeft.</p>
+    <p class="en">For Chebyshev's own number there is no independent way to bound the rest from below: the rest is made of the small primes, and those are exactly what you do not want to have to know. That is the sense in which the method is too coarse. In lesson 6.6 you see a number whose rest does have a lower bound.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat dit met het grote bewijs te maken heeft</span><span class="en">What this has to do with the big proof</span></h2>
+    <p class="nl">De gedachte van een uitleg­film over het bewijs is: Chebyshev vroeg alleen hoe groot het hele getal is. Het bewijs van Alpöge vraagt er bovendien <b>hoe groot de rest minstens moet zijn</b>. De priemgetallen krijgen dan alleen wat overblijft, en dat is te weinig voor een te grote stapel. In onze woorden is dat de vloer uit les 1.4: stelling C zegt dat gehele vormen lang zijn.</p>
+    <p class="en">The thought of an explainer film about the proof is: Chebyshev only asked how big the whole number is. Alpöge's proof also asks <b>how big the rest has to be at least</b>. The primes then get only what is left, and that is too little for too big a pile. In our words that is the floor of lesson 1.4: theorem C says that integral forms are long.</p><p class="nl">Let op: die koppeling is de lezing van de film en van mij, niet een uitspraak van de Lean-bron. De les laat alleen zien dat ‘te veel priemgetallen’ en ‘een rest met een ondergrens’ in het klein al zo samenhangen.</p>
+    <p class="en">Note: that link is the film's reading and mine, not a statement of the Lean source. The lesson only shows that ‘too many primes’ and ‘a rest with a lower bound’ already fit together like this in miniature.</p><p class="src"><span class="nl">De getallen in deze les heb ik zelf nagerekend: de binomiaalcoëfficiënten exact, het aantal priemgetallen met een zeef, de verdeling in priemdeel en rest met de formule van Legendre. De opbouw volgt een populaire uitlegfilm over het bewijs waarvan ik de maker niet heb kunnen vaststellen; daarom citeer ik hem niet als bron. Chebyshev ‘rond 1850’ is algemene kennis, niet uit een bron gehaald.</span><span class="en">I recomputed the numbers in this lesson myself: the binomial coefficients exactly, the number of primes with a sieve, the split into primes part and rest with Legendre's formula. The structure follows a popular explainer film about the proof whose maker I could not identify, so I do not cite it as a source. Chebyshev ‘around 1850’ is general knowledge, not taken from a source.</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waarom kunnen er geen vijf priemgetallen tussen 10 en 20 zitten?</span><span class="en">Why can there not be five primes between 10 and 20?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">omdat 5 zelf een priemgetal is</span><span class="en">because 5 is itself a prime</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">omdat 184 756 even is</span><span class="en">because 184,756 is even</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">omdat hun product minstens 360 360 zou zijn en dat is meer dan 184 756</span><span class="en">because their product would be at least 360,360, and that is more than 184,756</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom is de grens bij een miljoen te hoog?</span><span class="en">Why is the bound too high at a million?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">hij geeft alle cijfers van het getal aan de priemgetallen, ook die van de rest</span><span class="en">it gives all the digits of the number to the primes, including those of the rest</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">omdat priemgetallen oneindig veel zijn</span><span class="en">because there are infinitely many primes</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">omdat 602 057 een priemgetal is</span><span class="en">because 602,057 is a prime</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat zou een ondergrens voor de rest opleveren?</span><span class="en">What would a lower bound for the rest give?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">niets</span><span class="en">nothing</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">minder cijfers voor de priemgetallen en dus een scherpere grens</span><span class="en">fewer digits for the primes and so a sharper bound</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">meer priemgetallen</span><span class="en">more primes</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l6-4.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l6-6.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function cheb(){var n=parseInt(document.getElementById('cn').value,10),M=2*n;
+var s=new Uint8Array(M+1),i,j,tot=0,pp=0,cnt=0;
+for(i=2;i<=M;i++){if(!s[i]){for(j=i*i;j<=M;j+=i)s[j]=1;
+var v=0,q=i;while(q<=M){v+=Math.floor(M/q)-2*Math.floor(n/q);q*=i;}
+var l=Math.log10(i);tot+=v*l;if(i>n){pp+=l;cnt++;}}}
+var rest=tot-pp,ln=Math.log10(n),naive=Math.floor(tot/ln),known=Math.floor(pp/ln);
+function f(x){return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009');}
+function B(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function d(x){return x.toFixed(1);}
+document.getElementById('cout').innerHTML='<table class="nice">'
++'<tr><td>'+B('log\u2081\u2080 C(2n, n) (ongeveer het aantal cijfers)','log\u2081\u2080 C(2n, n) (about the number of digits)')+'</td><td>'+d(tot)+'</td></tr>'
++'<tr><td>'+B('waarvan priemdeel','of which primes part')+'</td><td>'+d(pp)+'</td></tr>'
++'<tr><td>'+B('waarvan rest','of which rest')+'</td><td>'+d(rest)+'</td></tr>'
++'<tr><td>'+B('echt aantal priemgetallen tussen n en 2n','real number of primes between n and 2n')+'</td><td><b>'+f(cnt)+'</b></td></tr>'
++'<tr><td>'+B('grens als de rest onbekend is','bound if the rest is unknown')+'</td><td>'+f(naive)+' ('+B('te veel: ','too many: ')+f(naive-cnt)+')</td></tr>'
++'<tr><td>'+B('grens als de rest bekend is','bound if the rest is known')+'</td><td>'+f(known)+' ('+B('te veel: ','too many: ')+f(known-cnt)+')</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',cheb);
+</script>
+</body>
+</html>

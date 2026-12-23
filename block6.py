@@ -244,7 +244,7 @@ function f(v){return v.toFixed(0).replace(/\\B(?=(\\d{3})+(?!\\d))/g,'\\u2009');
 var x=Math.pow(10,k),a=0.31*x,s=Math.sqrt(x);
 document.getElementById('pout').innerHTML='<table class="nice"><tr><td><span class="nl">0,31 \\u00b7 x</span><span class="en">0.31 \\u00b7 x</span></td><td>'+f(a)+'</td></tr><tr><td>\\u221ax</td><td>'+f(s)+'</td></tr><tr><td><span class="nl">verhouding</span><span class="en">ratio</span></td><td>'+f(a/s)+' : 1</td></tr></table>';}
 document.addEventListener('DOMContentLoaded',prec);"""
-    L["l6-4"] = page("6.4", "l6-3.html", "l7-1.html",
+    L["l6-4"] = page("6.4", "l6-3.html", "l6-5.html",
         ("Wat het grote bewijs erbij moet doen", "What the big proof has to add"),
         ("Het kleine bewijs en het grote naast elkaar: wat in het klein vanzelf gaat en in het groot de zes delen van de kaart kost.", "The small proof and the big one side by side: what goes without saying in miniature and costs the six parts of the map in the big proof."),
         b, js, end=("Volgende: blok 7, afdalen in de drie stellingen", "Next: block 7, descending into the three theorems"),

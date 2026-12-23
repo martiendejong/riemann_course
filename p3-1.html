@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P3.1 · Getallenlichamen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P3.1</b></div>
+    <h1 class="nl">Getallenlichamen</h1><h1 class="en">Number fields</h1>
+    <p class="lead nl">Hoe je een getal als √2 bij de breuken voegt, en wat graad, geconjugeerde, norm en spoor zijn.</p><p class="lead en">How to adjoin a number such as √2 to the fractions, and what degree, conjugates, norm and trace are.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Een getal erbij zetten</span><span class="en">Adding a number</span></h2>
+    <p class="nl">De <b>rationale getallen</b> ℚ zijn alle breuken. Je kunt erin optellen, aftrekken, vermenigvuldigen en delen (niet door 0) zonder eruit te vallen. Zo'n verzameling heet een <b>lichaam</b> (<i>field</i>). Maar ℚ mist getallen zoals √2: dat is geen breuk. (Klassiek bewijs: stel √2 = <i>a</i>/<i>b</i> in laagste termen, dan <i>a</i>² = 2<i>b</i>², dus <i>a</i> is even, dus ook <i>b</i>: tegenspraak.)</p>
+    <p class="en">The <b>rational numbers</b> ℚ are all fractions. You can add, subtract, multiply and divide (not by 0) without leaving them. Such a set is called a <b>field</b>. But ℚ lacks numbers such as √2: that is not a fraction. (Classical proof: suppose √2 = <i>a</i>/<i>b</i> in lowest terms, then <i>a</i>² = 2<i>b</i>², so <i>a</i> is even, so <i>b</i> is even too: contradiction.)</p><p class="nl">Je kunt √2 gewoon <b>erbij zetten</b>. Neem het kleinste lichaam dat ℚ en √2 bevat; dat schrijf je ℚ(√2). Omdat (√2)² = 2 weer een breuk is, heeft elk getal in dit lichaam de vorm <i>a</i> + <i>b</i>√2 met <i>a</i>, <i>b</i> breuken. Delen blijft binnen die vorm: 1/(1 + √2) = √2 − 1, want (1 + √2)(√2 − 1) = 2 − 1 = 1. En 1/(3 + 2√2) = 3 − 2√2, want (3 + 2√2)(3 − 2√2) = 9 − 8 = 1.</p>
+    <p class="en">You can simply <b>adjoin</b> √2. Take the smallest field that contains ℚ and √2; you write it ℚ(√2). Because (√2)² = 2 is a fraction again, every number in this field has the form <i>a</i> + <i>b</i>√2 with <i>a</i>, <i>b</i> fractions. Division stays inside that form: 1/(1 + √2) = √2 − 1, because (1 + √2)(√2 − 1) = 2 − 1 = 1. And 1/(3 + 2√2) = 3 − 2√2, because (3 + 2√2)(3 − 2√2) = 9 − 8 = 1.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Drie voorbeelden</span><span class="en">Three examples</span></h2>
+    <p class="nl">Hetzelfde trucje werkt met elk nulpunt van een veelterm met rationale coëfficiënten. Een lichaam dat zo uit ℚ ontstaat (en eindig veel 'ruimte' heeft, zie sectie 3) heet een <b>getallenlichaam</b> (<i>number field</i>).</p>
+    <p class="en">The same trick works with any root of a polynomial with rational coefficients. A field that arises from ℚ in this way (and has finitely much 'room', see section 3) is called a <b>number field</b>.</p><table class="nice"><tr><th><span class="nl">lichaam</span><span class="en">field</span></th><th><span class="nl">erbij gezet</span><span class="en">adjoined</span></th><th><span class="nl">voorbeeldgetal</span><span class="en">example number</span></th><th><span class="nl">reëel?</span><span class="en">real?</span></th></tr>
+<tr><td>ℚ(<i>i</i>)</td><td><i>i</i> met <i>i</i>² = −1</td><td>2 + 3<i>i</i></td><td><span class="nl">nee, complex</span><span class="en">no, complex</span></td></tr>
+<tr><td>ℚ(√2)</td><td>√2 ≈ <span class="nl">1,4142</span><span class="en">1.4142</span></td><td>3 + 2√2 ≈ <span class="nl">5,8284</span><span class="en">5.8284</span></td><td><span class="nl">ja</span><span class="en">yes</span></td></tr>
+<tr><td>ℚ(√−7)</td><td>√−7 = <i>i</i>√7 ≈ <span class="nl">2,6458</span><span class="en">2.6458</span><i>i</i></td><td>1 + √−7</td><td><span class="nl">nee, complex</span><span class="en">no, complex</span></td></tr>
+<tr><td>ℚ(∛2)</td><td>∛2 ≈ <span class="nl">1,2599</span><span class="en">1.2599</span></td><td>1 + ∛2 + ∛4</td><td><span class="nl">ja</span><span class="en">yes</span></td></tr></table><p class="nl">In les 3.1 heet het eerste stelsel <i>K</i> = ℚ(√−<i>d</i>): hetzelfde als ℚ(√−7) hierboven, maar dan met een ander priemgetal <i>d</i> onder de wortel. Het zijn dus de getallen <i>a</i> + <i>b</i>√−<i>d</i>, en ze zijn nooit reëel (behalve als <i>b</i> = 0).</p>
+    <p class="en">In lesson 3.1 the first number system is <i>K</i> = ℚ(√−<i>d</i>): the same kind of field as ℚ(√−7) above, but with another prime <i>d</i> under the root. So these are the numbers <i>a</i> + <i>b</i>√−<i>d</i>, and they are never real (unless <i>b</i> = 0).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Een lichaam is een vectorruimte; de graad</span><span class="en">A field is a vector space; the degree</span></h2>
+    <p class="nl">Een getal <i>a</i> + <i>b</i>√2 wordt vastgelegd door het paar (<i>a</i>, <i>b</i>), net als een punt in het vlak. Optellen gaat per coördinaat, en je kunt met een breuk <i>r</i> schalen: <i>r</i>(<i>a</i> + <i>b</i>√2) = <i>ra</i> + <i>rb</i>√2. Dus ℚ(√2) is een <b>vectorruimte over ℚ</b> met <b>basis</b> 1, √2. Het aantal basiselementen is de <b>graad</b> [ℚ(√2) : ℚ] = 2.</p>
+    <p class="en">A number <i>a</i> + <i>b</i>√2 is fixed by the pair (<i>a</i>, <i>b</i>), like a point in the plane. Addition goes per coordinate, and you can scale by a fraction <i>r</i>: <i>r</i>(<i>a</i> + <i>b</i>√2) = <i>ra</i> + <i>rb</i>√2. So ℚ(√2) is a <b>vector space over ℚ</b> with <b>basis</b> 1, √2. The number of basis elements is the <b>degree</b> [ℚ(√2) : ℚ] = 2.</p><p class="nl">De graad is ook de graad van de <b>minimale veelterm</b> van het erbij gezette getal: de veelterm met rationale coëfficiënten van laagste graad die het getal als nulpunt heeft. Voor √2 is dat <i>x</i>² − 2, voor <i>i</i> is het <i>x</i>² + 1, voor √−7 is het <i>x</i>² + 7, en voor ∛2 is het <i>x</i>³ − 2 (graad 3, basis 1, ∛2, ∛4). Alle vier zijn nagerekend met sympy.</p>
+    <p class="en">The degree is also the degree of the <b>minimal polynomial</b> of the adjoined number: the polynomial with rational coefficients of lowest degree that has the number as a root. For √2 that is <i>x</i>² − 2, for <i>i</i> it is <i>x</i>² + 1, for √−7 it is <i>x</i>² + 7, and for ∛2 it is <i>x</i>³ − 2 (degree 3, basis 1, ∛2, ∛4). All four were checked with sympy.</p><p class="nl">De andere nulpunten van die minimale veelterm heten de <b>geconjugeerden</b> van het getal: √2 en −√2, <i>i</i> en −<i>i</i>, √−7 en −√−7. Het verwisselen van een getal met zijn geconjugeerde is de kern van sectie 4 hier en van les P3.5.</p>
+    <p class="en">The other roots of that minimal polynomial are called the <b>conjugates</b> of the number: √2 and −√2, <i>i</i> and −<i>i</i>, √−7 and −√−7. Swapping a number with its conjugate is the heart of section 4 here and of lesson P3.5.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Norm en spoor, met getallen</span><span class="en">Norm and trace, with numbers</span></h2>
+    <p class="nl">Voor <i>α</i> = <i>a</i> + <i>b</i>√<i>d</i> is de geconjugeerde <i>ᾱ</i> = <i>a</i> − <i>b</i>√<i>d</i> (vervang √<i>d</i> door −√<i>d</i>). Het <b>spoor</b> (<i>trace</i>) is Tr(<i>α</i>) = <i>α</i> + <i>ᾱ</i> = 2<i>a</i>. De <b>norm</b> is N(<i>α</i>) = <i>α</i> · <i>ᾱ</i> = <i>a</i>² − <i>d</i><i>b</i>². Beide zijn weer gewone breuken, en <i>α</i> is een nulpunt van <i>x</i>² − Tr(<i>α</i>)<i>x</i> + N(<i>α</i>).</p>
+    <p class="en">For <i>α</i> = <i>a</i> + <i>b</i>√<i>d</i> the conjugate is <i>ᾱ</i> = <i>a</i> − <i>b</i>√<i>d</i> (replace √<i>d</i> by −√<i>d</i>). The <b>trace</b> is Tr(<i>α</i>) = <i>α</i> + <i>ᾱ</i> = 2<i>a</i>. The <b>norm</b> is N(<i>α</i>) = <i>α</i> · <i>ᾱ</i> = <i>a</i>² − <i>d</i><i>b</i>². Both are ordinary fractions again, and <i>α</i> is a root of <i>x</i>² − Tr(<i>α</i>)<i>x</i> + N(<i>α</i>).</p><table class="nice"><tr><th><i>α</i></th><th><span class="nl">lichaam</span><span class="en">field</span></th><th>Tr</th><th>N</th><th><span class="nl">minimale veelterm</span><span class="en">minimal polynomial</span></th></tr>
+<tr><td>3 + 2√2</td><td>ℚ(√2)</td><td>6</td><td>9 − 8 = 1</td><td><i>x</i>² − 6<i>x</i> + 1</td></tr>
+<tr><td>2 + 3<i>i</i></td><td>ℚ(<i>i</i>)</td><td>4</td><td>4 + 9 = 13</td><td><i>x</i>² − 4<i>x</i> + 13</td></tr>
+<tr><td>1 + √−7</td><td>ℚ(√−7)</td><td>2</td><td>1 + 7 = 8</td><td><i>x</i>² − 2<i>x</i> + 8</td></tr></table><p class="nl">De norm is <b>multiplicatief</b>: N(<i>αβ</i>) = N(<i>α</i>) · N(<i>β</i>). Controle: (3 + 2√2)(1 + √2) = 3 + 3√2 + 2√2 + 4 = 7 + 5√2. Norm links: 49 − 2 · 25 = −1. Norm rechts: N(3 + 2√2) · N(1 + √2) = 1 · (1 − 2) = −1. Gelijk. In ℚ(<i>i</i>) is N(<i>a</i> + <i>bi</i>) = <i>a</i>² + <i>b</i>², het kwadraat van de gewone lengte van het getal in het vlak.</p>
+    <p class="en">The norm is <b>multiplicative</b>: N(<i>αβ</i>) = N(<i>α</i>) · N(<i>β</i>). Check: (3 + 2√2)(1 + √2) = 3 + 3√2 + 2√2 + 4 = 7 + 5√2. Norm of the left side: 49 − 2 · 25 = −1. Norm of the right side: N(3 + 2√2) · N(1 + √2) = 1 · (1 − 2) = −1. Equal. In ℚ(<i>i</i>) the norm N(<i>a</i> + <i>bi</i>) = <i>a</i>² + <i>b</i>² is the square of the ordinary length of the number in the plane.</p><p class="nl">Waarom precies deze twee? Vermenigvuldigen met <i>α</i> is een lineaire afbeelding van de vectorruimte naar zichzelf. Voor <i>α</i> = 3 + 2√2 op de basis 1, √2: <i>α</i> · 1 = 3 + 2√2 en <i>α</i> · √2 = 4 + 3√2, dus de matrix is [[3, 4], [2, 3]]. Het spoor van die matrix is 6 en de determinant is 9 − 8 = 1: precies Tr en N. Dat geldt in elke graad (standaard).</p>
+    <p class="en">Why exactly these two? Multiplying by <i>α</i> is a linear map from the vector space to itself. For <i>α</i> = 3 + 2√2 on the basis 1, √2: <i>α</i> · 1 = 3 + 2√2 and <i>α</i> · √2 = 4 + 3√2, so the matrix is [[3, 4], [2, 3]]. The trace of that matrix is 6 and its determinant is 9 − 8 = 1: exactly Tr and N. That holds in every degree (standard).</p><p class="nl">Probeer het zelf. Kies een lichaam, vul twee elementen in en kijk of de norm van het product gelijk is aan het product van de normen.</p>
+    <p class="en">Try it yourself. Pick a field, enter two elements and see whether the norm of the product equals the product of the norms.</p><div class="figure"><div class="controls"><label>ℚ(√<i>d</i>) <select id="nd" onchange="nf()"><option value="-1">d = −1 (ℚ(i))</option><option value="2" selected>d = 2</option><option value="-7">d = −7</option><option value="-5">d = −5</option></select></label>
+<label><i>α</i>: a <input type="number" id="na" value="3" style="width:70px"> b <input type="number" id="nb" value="2" style="width:70px"></label>
+<label><i>β</i>: c <input type="number" id="nc" value="1" style="width:70px"> e <input type="number" id="ne" value="1" style="width:70px"></label>
+<button onclick="nf()"><span class="nl">Reken</span><span class="en">Compute</span></button></div>
+<div id="nout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Waar je dit weer tegenkomt</span><span class="en">Where you will meet this again</span></h2>
+    <div class="callout"><div class="title"><span class="nl">Naar les 3.1</span><span class="en">Towards lesson 3.1</span></div><p class="nl">In <a href="l3-1.html">les 3.1</a> is <i>K</i> = ℚ(√−<i>d</i>) een getallenlichaam van graad 2 met getallen <i>a</i> + <i>b</i>√−<i>d</i>. De norm <i>a</i>² + <i>d</i><i>b</i>² van zo'n getal is altijd een positief geheel getal als <i>a</i>, <i>b</i> gehele getallen zijn; die norm blijft de rest van deze cursus terugkomen als maat voor 'hoe groot' een getal is. De geconjugeerde (<i>b</i> wordt −<i>b</i>) is het eerste voorbeeld van een symmetrie van het lichaam; daar gaat les P3.5 over.</p>
+    <p class="en">In <a href="l3-1.html">lesson 3.1</a>, <i>K</i> = ℚ(√−<i>d</i>) is a number field of degree 2 with numbers <i>a</i> + <i>b</i>√−<i>d</i>. The norm <i>a</i>² + <i>d</i><i>b</i>² of such a number is always a positive whole number when <i>a</i>, <i>b</i> are whole numbers; the norm keeps coming back in this course as a measure of 'how big' a number is. The conjugate (<i>b</i> becomes −<i>b</i>) is the first example of a symmetry of the field; lesson P3.5 is about that.</p></div><p class="nl">Volgende les: welke getallen in zo'n lichaam 'gewone gehele getallen' spelen, en wat er met priemontbinding gebeurt.</p>
+    <p class="en">Next lesson: which numbers in such a field play the role of 'ordinary whole numbers', and what happens to prime factorisation.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is de graad van ℚ(√−7) over ℚ?</span><span class="en">What is the degree of ℚ(√−7) over ℚ?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">1</span><span class="en">1</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">2</span><span class="en">2</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">7</span><span class="en">7</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat is de norm van 2 + 3i in ℚ(i)?</span><span class="en">What is the norm of 2 + 3i in ℚ(i)?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">13</span><span class="en">13</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">5</span><span class="en">5</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">−5</span><span class="en">−5</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Welke verzameling is een basis van ℚ(√2) als vectorruimte over ℚ?</span><span class="en">Which set is a basis of ℚ(√2) as a vector space over ℚ?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">alleen √2</span><span class="en">only √2</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">1, √2 en 2</span><span class="en">1, √2 and 2</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">1 en √2</span><span class="en">1 and √2</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p2-5.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p3-2.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,k){var s=x.toFixed(k);return T(s.replace('.',','),s);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function num(id,def,lo,hi){var v=Math.round(+document.getElementById(id).value);if(isNaN(v))v=def;if(v<lo)v=lo;if(v>hi)v=hi;return v;}
+function rt(d){return d==-1?'i':'√'+(d<0?'−'+(-d):d);}
+function el(a,b,d){if(b===0)return ''+a;var c=Math.abs(b)===1?'':Math.abs(b);if(a===0)return (b<0?'−':'')+c+rt(d);return a+(b<0?' − ':' + ')+c+rt(d);}
+function pl(t,n){var s='x²';if(t!==0)s+=(t>0?' − ':' + ')+(Math.abs(t)===1?'':Math.abs(t))+'x';if(n!==0)s+=(n>0?' + ':' − ')+Math.abs(n);return s;}
+function nrm(a,b,d){return a*a-d*b*b;}
+function nf(){var d=parseInt(document.getElementById('nd').value,10);
+var a=num('na',3,-1000,1000),b=num('nb',2,-1000,1000),c=num('nc',1,-1000,1000),e=num('ne',1,-1000,1000);
+var pa=a*c+d*b*e,pb=a*e+b*c,na=nrm(a,b,d),nb=nrm(c,e,d),np=nrm(pa,pb,d);
+function approx(x,y){if(d>0)return F(x+y*Math.sqrt(d),4);return F(x,4)+(y<0?' − ':' + ')+F(Math.abs(y)*Math.sqrt(-d),4)+'i';}
+function row(nm,x,y){var t=2*x,n=nrm(x,y,d);return '<tr><td>'+nm+'</td><td>'+el(x,y,d)+'</td><td>'+el(x,-y,d)+'</td><td>'+t+'</td><td>'+n+'</td><td>'+(y===0?T('rationaal','rational'):pl(t,n))+'</td></tr>';}
+document.getElementById('nout').innerHTML='<table class="nice"><tr><th></th><th>'+T('getal','number')+'</th><th>'+T('geconjugeerde','conjugate')+'</th><th>Tr</th><th>N</th><th>'+T('minimale veelterm','minimal polynomial')+'</th></tr>'
++row('α',a,b)+row('β',c,e)+row('αβ',pa,pb)+'</table>'
++'<p>'+T('Numeriek','Numerically')+': α ≈ '+approx(a,b)+', β ≈ '+approx(c,e)+'</p>'
++'<p>N(α) · N(β) = '+na+' · '+nb+' = <b>'+(na*nb)+'</b>; N(αβ) = <b>'+np+'</b> '+(na*nb===np?'(= ok)':'(!)')+'</p>';}
+document.addEventListener('DOMContentLoaded',nf);
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P1.1 · Priemgetallen en hoeveel er zijn</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P1.1</b></div>
+    <h1 class="nl">Priemgetallen en hoeveel er zijn</h1><h1 class="en">Primes and how many there are</h1>
+    <p class="lead nl">Wat een priemgetal is, waarom er oneindig veel zijn, en hoe goed je ze kunt tellen.</p><p class="lead en">What a prime is, why there are infinitely many, and how well you can count them.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat is een priemgetal?</span><span class="en">What is a prime?</span></h2>
+    <p class="nl">Een <b>priemgetal</b> is een geheel getal groter dan 1 dat je alleen door 1 en door zichzelf kunt delen zonder rest: 2, 3, 5, 7, 11, 13, … Het getal 1 telt niet mee. Een getal dat geen priemgetal is, heet <b>samengesteld</b>: 12 = 3 · 4.</p>
+    <p class="en">A <b>prime</b> is a whole number greater than 1 that you can divide only by 1 and by itself without a remainder: 2, 3, 5, 7, 11, 13, … The number 1 does not count. A number that is not prime is called <b>composite</b>: 12 = 3 · 4.</p><p class="nl">Het belangrijkste feit: <b>elk geheel getal groter dan 1 is, op volgorde na, op precies één manier een product van priemgetallen</b>. Bijvoorbeeld 360 = 2 · 2 · 2 · 3 · 3 · 5 = 2<sup>3</sup> · 3<sup>2</sup> · 5. Priemgetallen zijn dus de bouwstenen van alle getallen, zoals atomen van stoffen.</p>
+    <p class="en">The key fact: <b>every whole number greater than 1 is, up to order, a product of primes in exactly one way</b>. For example 360 = 2 · 2 · 2 · 3 · 3 · 5 = 2<sup>3</sup> · 3<sup>2</sup> · 5. So primes are the building blocks of all numbers, like atoms of substances.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Er zijn er oneindig veel</span><span class="en">There are infinitely many</span></h2>
+    <p class="nl">Euclides bewees dit meer dan tweeduizend jaar geleden. Stel dat er maar eindig veel priemgetallen waren: <i>p</i><sub>1</sub>, …, <i>p</i><sub><i>k</i></sub>. Bekijk het getal <i>M</i> = <i>p</i><sub>1</sub> · … · <i>p</i><sub><i>k</i></sub> + 1.</p>
+    <p class="en">Euclid proved this more than two thousand years ago. Suppose there were only finitely many primes: <i>p</i><sub>1</sub>, …, <i>p</i><sub><i>k</i></sub>. Look at the number <i>M</i> = <i>p</i><sub>1</sub> · … · <i>p</i><sub><i>k</i></sub> + 1.</p><p class="nl">Geen van de <i>p</i><sub><i>i</i></sub> deelt <i>M</i> (je houdt steeds rest 1). Maar <i>M</i> is een product van priemgetallen, dus een priemgetal deelt <i>M</i>, en dat priemgetal staat niet in de lijst. Dat is een tegenspraak. Dus de lijst is nooit compleet.</p>
+    <p class="en">None of the <i>p</i><sub><i>i</i></sub> divides <i>M</i> (you always keep remainder 1). But <i>M</i> is a product of primes, so some prime divides <i>M</i>, and that prime is not on the list. That is a contradiction. So the list is never complete.</p><p class="nl">Voorbeeld: 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30031 = 59 · 509. Geen van beide is 2, 3, 5, 7, 11 of 13: twee nieuwe priemgetallen. (Het bewijs zegt dus niet dat <i>M</i> zelf priem is, alleen dat er een nieuw priemgetal is.)</p>
+    <p class="en">Example: 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30031 = 59 · 509. Neither is 2, 3, 5, 7, 11 or 13: two new primes. (So the proof does not say that <i>M</i> itself is prime, only that there is a new prime.)</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Hoeveel zijn er tot x?</span><span class="en">How many are there up to x?</span></h2>
+    <p class="nl">Noem <b>π(<i>x</i>)</b> het aantal priemgetallen ≤ <i>x</i>. (Deze π heeft niets met het getal 3,14… te maken.) Dit zijn de echte waarden:</p>
+    <p class="en">Call <b>π(<i>x</i>)</b> the number of primes ≤ <i>x</i>. (This π has nothing to do with the number 3.14….) These are the real values:</p><table class="nice"><tr><td><i>x</i></td><td>10</td><td>100</td><td>1 000</td><td>10 000</td><td>100 000</td><td>1 000 000</td></tr>
+<tr><td>π(<i>x</i>)</td><td>4</td><td>25</td><td>168</td><td>1 229</td><td>9 592</td><td>78 498</td></tr>
+<tr><td><i>x</i> / π(<i>x</i>)</td><td>2,5</td><td>4,0</td><td>5,95</td><td>8,14</td><td>10,43</td><td>12,74</td></tr>
+<tr><td>ln <i>x</i></td><td>2,30</td><td>4,61</td><td>6,91</td><td>9,21</td><td>11,51</td><td>13,82</td></tr></table><p class="nl">Kijk naar de laatste twee rijen. De priemgetallen worden ijler, en hoe ijl wordt netjes beschreven door de <b>natuurlijke logaritme</b> ln <i>x</i>: op ongeveer één op de ln <i>x</i> getallen rond <i>x</i> is een priemgetal. Dat is de <b>priemgetalstelling</b>: π(<i>x</i>) is ongeveer <i>x</i> / ln <i>x</i>. Hadamard en de la Vallée Poussin bewezen haar onafhankelijk van elkaar in 1896.</p>
+    <p class="en">Look at the last two rows. The primes thin out, and how much they thin out is described neatly by the <b>natural logarithm</b> ln <i>x</i>: about one in ln <i>x</i> numbers near <i>x</i> is prime. That is the <b>prime number theorem</b>: π(<i>x</i>) is roughly <i>x</i> / ln <i>x</i>. Hadamard and de la Vallée Poussin proved it independently in 1896.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Reken zelf mee</span><span class="en">Count along</span></h2>
+    <p class="nl">De widget telt de priemgetallen met een zeef (Eratosthenes: streep de veelvouden van elk priemgetal weg). Hij vergelijkt π(<i>x</i>) met <i>x</i> / ln <i>x</i> en met een betere schatting <b>Li(<i>x</i>)</b>, de oppervlakte onder de kromme 1 / ln <i>t</i> tussen 2 en <i>x</i>.</p>
+    <p class="en">The widget counts the primes with a sieve (Eratosthenes: strike out the multiples of each prime). It compares π(<i>x</i>) with <i>x</i> / ln <i>x</i> and with a better estimate <b>Li(<i>x</i>)</b>, the area under the curve 1 / ln <i>t</i> between 2 and <i>x</i>.</p><div class="figure"><div class="controls"><label>x <select id="px" onchange="pri()"><option>10</option><option>100</option><option selected>1000</option><option>10000</option><option>100000</option><option>1000000</option></select></label></div>
+        <div id="pout"></div></div><p class="nl">Zie wat er gebeurt. <i>x</i> / ln <i>x</i> blijft steeds te laag (de verhouding blijft boven 1). Li(<i>x</i>) zit er veel dichter bij, maar blijft ook net te hoog. Het verschil π(<i>x</i>) − Li(<i>x</i>) is de <b>fout</b>; bij <i>x</i> = 1 000 000 is die ongeveer −128,5, terwijl √<i>x</i> = 1 000.</p>
+    <p class="en">See what happens. <i>x</i> / ln <i>x</i> stays too low (the ratio stays above 1). Li(<i>x</i>) is much closer, but also stays slightly too high. The difference π(<i>x</i>) − Li(<i>x</i>) is the <b>error</b>; at <i>x</i> = 1,000,000 it is about −128.5, while √<i>x</i> = 1,000.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Waarom de fout ertoe doet</span><span class="en">Why the error matters</span></h2>
+    <p class="nl">Dat de fout zo klein blijft (hier ver onder √<i>x</i>) is precies waar de Riemann-hypothese over gaat. Ze zegt: de fout is nooit veel groter dan √<i>x</i> (tot een logaritmische factor). Of dat voor <b>alle</b> <i>x</i> zo is, weet niemand uit de metingen alleen: een patroon dat tot een miljoen klopt, kan daarna nog breken. Daarom is een bewijs nodig.</p>
+    <p class="en">That the error stays so small (here far below √<i>x</i>) is exactly what the Riemann hypothesis is about. It says: the error is never much larger than √<i>x</i> (up to a logarithmic factor). Whether that holds for <b>all</b> <i>x</i> cannot be known from measurements alone: a pattern that holds up to a million may still break afterwards. That is why a proof is needed.</p><p class="nl">Hoe die fout aan de <b>nulpunten van een functie</b> hangt, zie je in de volgende lessen: eerst complexe getallen (les P1.2), dan de zèta-functie (P1.3). Het blok 'De bovenkant' laat daarna zien hoe het Lean-bewijs hierop aansluit, vanaf <a href="l1-1.html">les 1.1</a>.</p>
+    <p class="en">How that error depends on the <b>zeros of a function</b> you will see in the next lessons: first complex numbers (lesson P1.2), then the zeta function (P1.3). The block 'The top' then shows how the Lean proof connects, from <a href="l1-1.html">lesson 1.1</a>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Is 1 een priemgetal?</span><span class="en">Is 1 a prime?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">ja, het is deelbaar door 1 en zichzelf</span><span class="en">yes, it is divisible by 1 and itself</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">nee, een priemgetal is groter dan 1</span><span class="en">no, a prime is greater than 1</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">alleen als je het schrijft als 1 · 1</span><span class="en">only if you write it as 1 · 1</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat laat het bewijs van Euclides zien?</span><span class="en">What does Euclid's proof show?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">dat 2 · 3 · 5 + 1 altijd priem is</span><span class="en">that 2 · 3 · 5 + 1 is always prime</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">dat priemgetallen gelijkmatig verdeeld zijn</span><span class="en">that primes are evenly spread</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">dat elke eindige lijst priemgetallen er een mist</span><span class="en">that every finite list of primes misses one</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat zegt de priemgetalstelling ongeveer?</span><span class="en">Roughly what does the prime number theorem say?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">π(x) is ongeveer x / ln x</span><span class="en">π(x) is about x / ln x</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">π(x) is precies x / 2</span><span class="en">π(x) is exactly x / 2</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">π(x) is altijd een priemgetal</span><span class="en">π(x) is always a prime</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="index.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p1-2.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function pri(){var x=parseInt(document.getElementById('px').value,10);
+var s=new Uint8Array(x+1),c=0,i,j;for(i=2;i<=x;i++){if(!s[i]){c++;for(j=i*i;j<=x;j+=i)s[j]=1;}}
+var n=200000,a=Math.log(2),h=(Math.log(x)-a)/n,f=function(u){return Math.exp(u)/u},t=f(a)+f(Math.log(x));for(i=1;i<n;i++)t+=(i%2?4:2)*f(a+i*h);var li=t*h/3;
+function g(v){return v.toFixed(1)}
+document.getElementById('pout').innerHTML='<table class="nice">'
++'<tr><td>\u03c0('+x+')</td><td><b>'+c+'</b></td></tr>'
++'<tr><td>x / ln x</td><td>'+g(x/Math.log(x))+' (\u03c0 / (x / ln x) = '+(c/(x/Math.log(x))).toFixed(3)+')</td></tr>'
++'<tr><td>Li(x)</td><td>'+g(li)+'</td></tr>'
++'<tr><td>\u03c0 \u2212 Li(x)</td><td><b>'+g(c-li)+'</b></td></tr>'
++'<tr><td>\u221ax</td><td>'+g(Math.sqrt(x))+'</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',pri);
+</script>
+</body>
+</html>

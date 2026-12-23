@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P2.2 · Dirichlet-karakters</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P2.2</b></div>
+    <h1 class="nl">Dirichlet-karakters</h1><h1 class="en">Dirichlet characters</h1>
+    <p class="lead nl">Afbeeldingen van de eenheden naar de eenheidscirkel die producten respecteren, en wanneer zo'n afbeelding 'primitief' is.</p><p class="lead en">Maps from the units to the unit circle that respect products, and when such a map is 'primitive'.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Een karakter: een vermenigvuldigbare afbeelding</span><span class="en">A character: a multiplicative map</span></h2>
+    <p class="nl">De <b>eenheidscirkel</b> bestaat uit de complexe getallen met absolute waarde 1 (zie <a href="p1-2.html">les P1.2</a>). Het product van twee zulke getallen ligt weer op de cirkel. Een <b>Dirichlet-karakter</b> χ modulo <i>N</i> is een afbeelding van de eenheden modulo <i>N</i> naar die cirkel die producten respecteert: χ(<i>a</i> · <i>b</i>) = χ(<i>a</i>) · χ(<i>b</i>).</p>
+    <p class="en">The <b>unit circle</b> consists of the complex numbers of absolute value 1 (see <a href="p1-2.html">lesson P1.2</a>). The product of two such numbers lies on the circle again. A <b>Dirichlet character</b> χ modulo <i>N</i> is a map from the units modulo <i>N</i> to that circle that respects products: χ(<i>a</i> · <i>b</i>) = χ(<i>a</i>) · χ(<i>b</i>).</p><p class="nl">Voor de getallen die geen eenheid zijn spreken we af: χ(<i>n</i>) = 0. Dan is χ(<i>n</i>) voor <b>elk</b> geheel getal <i>n</i> gedefinieerd, de rij herhaalt zich na <i>N</i> stappen, en χ(<i>a</i> · <i>b</i>) = χ(<i>a</i>) · χ(<i>b</i>) geldt voor alle <i>a</i>, <i>b</i>. Twee gevolgen: χ(1) = 1, en elke waarde is een <b>eenheidswortel</b> (een getal dat na een aantal keer vermenigvuldigen met zichzelf 1 wordt), omdat <i>a</i><sup>φ(<i>N</i>)</sup> ≡ 1 geeft dat χ(<i>a</i>)<sup>φ(<i>N</i>)</sup> = 1.</p>
+    <p class="en">For the numbers that are not units we agree: χ(<i>n</i>) = 0. Then χ(<i>n</i>) is defined for <b>every</b> whole number <i>n</i>, the sequence repeats after <i>N</i> steps, and χ(<i>a</i> · <i>b</i>) = χ(<i>a</i>) · χ(<i>b</i>) holds for all <i>a</i>, <i>b</i>. Two consequences: χ(1) = 1, and every value is a <b>root of unity</b> (a number that becomes 1 after multiplying it by itself some number of times), because <i>a</i><sup>φ(<i>N</i>)</sup> ≡ 1 gives χ(<i>a</i>)<sup>φ(<i>N</i>)</sup> = 1.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De twee karakters modulo 4</span><span class="en">The two characters modulo 4</span></h2>
+    <p class="nl">De eenheden modulo 4 zijn 1 en 3, en 3 · 3 = 9 ≡ 1. Een karakter moet χ(1) = 1 hebben, en χ(3)<sup>2</sup> = χ(9) = χ(1) = 1, dus χ(3) = 1 of χ(3) = −1. Er zijn dus precies twee karakters:</p>
+    <p class="en">The units modulo 4 are 1 and 3, and 3 · 3 = 9 ≡ 1. A character must have χ(1) = 1, and χ(3)<sup>2</sup> = χ(9) = χ(1) = 1, so χ(3) = 1 or χ(3) = −1. So there are exactly two characters:</p><table class="nice"><tr><th><i>n</i></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+<tr><td>χ<sub>0</sub>(<i>n</i>)</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>χ<sub>4</sub>(<i>n</i>)</td><td>1</td><td>0</td><td>−1</td><td>0</td><td>1</td><td>0</td><td>−1</td><td>0</td></tr></table><p class="nl">Het eerste, χ<sub>0</sub>, geeft 1 op alle eenheden en heet het <b>hoofdkarakter</b> (of triviale karakter, 'principal'). Het tweede, χ<sub>4</sub>, geeft +1 op getallen die 1 zijn modulo 4 en −1 op getallen die 3 zijn modulo 4. Het onderscheidt dus priemgetallen als 5, 13, 17 van priemgetallen als 3, 7, 11. Controle van de regel: χ<sub>4</sub>(3 · 7) = χ<sub>4</sub>(21) = χ<sub>4</sub>(1) = 1, en χ<sub>4</sub>(3) · χ<sub>4</sub>(7) = (−1) · (−1) = 1.</p>
+    <p class="en">The first, χ<sub>0</sub>, gives 1 on all units and is called the <b>principal character</b> (or trivial character). The second, χ<sub>4</sub>, gives +1 on numbers that are 1 modulo 4 and −1 on numbers that are 3 modulo 4. So it tells primes like 5, 13, 17 from primes like 3, 7, 11. Check of the rule: χ<sub>4</sub>(3 · 7) = χ<sub>4</sub>(21) = χ<sub>4</sub>(1) = 1, and χ<sub>4</sub>(3) · χ<sub>4</sub>(7) = (−1) · (−1) = 1.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">De vier karakters modulo 5</span><span class="en">The four characters modulo 5</span></h2>
+    <p class="nl">Modulo 5 zijn de eenheden 1, 2, 3, 4. De machten van 2 zijn 2, 4, 3, 1 (want 2<sup>1</sup> = 2, 2<sup>2</sup> = 4, 2<sup>3</sup> = 8 ≡ 3, 2<sup>4</sup> = 16 ≡ 1). Dus 2 genereert alle eenheden, en een karakter ligt vast zodra je χ(2) kiest. Omdat 2<sup>4</sup> ≡ 1, moet χ(2)<sup>4</sup> = 1, dus χ(2) is een van 1, <i>i</i>, −1, −<i>i</i>. Dat geeft vier karakters:</p>
+    <p class="en">Modulo 5 the units are 1, 2, 3, 4. The powers of 2 are 2, 4, 3, 1 (because 2<sup>1</sup> = 2, 2<sup>2</sup> = 4, 2<sup>3</sup> = 8 ≡ 3, 2<sup>4</sup> = 16 ≡ 1). So 2 generates all units, and a character is fixed once you choose χ(2). Because 2<sup>4</sup> ≡ 1, we need χ(2)<sup>4</sup> = 1, so χ(2) is one of 1, <i>i</i>, −1, −<i>i</i>. That gives four characters:</p><table class="nice"><tr><th><i>n</i> mod 5</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>χ<sub>0</sub> (χ(2) = 1)</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>χ<sub>1</sub> (χ(2) = <i>i</i>)</td><td>1</td><td><i>i</i></td><td>−<i>i</i></td><td>−1</td></tr>
+<tr><td>χ<sub>2</sub> (χ(2) = −1)</td><td>1</td><td>−1</td><td>−1</td><td>1</td></tr>
+<tr><td>χ<sub>3</sub> (χ(2) = −<i>i</i>)</td><td>1</td><td>−<i>i</i></td><td><i>i</i></td><td>−1</td></tr></table><p class="nl">Hoe komen de kolommen? Neem χ<sub>1</sub>: χ(4) = χ(2 · 2) = <i>i</i> · <i>i</i> = −1, en χ(3) = χ(2<sup>3</sup>) = <i>i</i><sup>3</sup> = −<i>i</i>. Controle: χ<sub>1</sub>(2 · 3) = χ<sub>1</sub>(6) = χ<sub>1</sub>(1) = 1, en χ<sub>1</sub>(2) · χ<sub>1</sub>(3) = <i>i</i> · (−<i>i</i>) = 1. Het aantal karakters modulo <i>N</i> is altijd φ(<i>N</i>) (standaardfeit): hier 4, modulo 4 dus 2.</p>
+    <p class="en">How do the columns come about? Take χ<sub>1</sub>: χ(4) = χ(2 · 2) = <i>i</i> · <i>i</i> = −1, and χ(3) = χ(2<sup>3</sup>) = <i>i</i><sup>3</sup> = −<i>i</i>. Check: χ<sub>1</sub>(2 · 3) = χ<sub>1</sub>(6) = χ<sub>1</sub>(1) = 1, and χ<sub>1</sub>(2) · χ<sub>1</sub>(3) = <i>i</i> · (−<i>i</i>) = 1. The number of characters modulo <i>N</i> is always φ(<i>N</i>) (a standard fact): here 4, modulo 4 it was 2.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Orthogonaliteit in één zin</span><span class="en">Orthogonality in one sentence</span></h2>
+    <p class="nl"><b>Orthogonaliteit:</b> de som van χ(<i>a</i>) over alle eenheden <i>a</i> is 0 voor elk karakter behalve het hoofdkarakter, en omgekeerd is de som van χ(<i>a</i>) over alle karakters χ gelijk aan 0 voor elke <i>a</i> behalve <i>a</i> ≡ 1.</p>
+    <p class="en"><b>Orthogonality:</b> the sum of χ(<i>a</i>) over all units <i>a</i> is 0 for every character except the principal one, and conversely the sum of χ(<i>a</i>) over all characters χ is 0 for every <i>a</i> except <i>a</i> ≡ 1.</p><p class="nl"><b>Gecontroleerd modulo 5.</b> Voor χ<sub>1</sub>: 1 + <i>i</i> + (−<i>i</i>) + (−1) = 0. Voor het hoofdkarakter: 1 + 1 + 1 + 1 = 4 = φ(5). De andere kant, voor <i>a</i> = 2: χ<sub>0</sub>(2) + χ<sub>1</sub>(2) + χ<sub>2</sub>(2) + χ<sub>3</sub>(2) = 1 + <i>i</i> + (−1) + (−<i>i</i>) = 0. Voor <i>a</i> = 1 is de som 1 + 1 + 1 + 1 = 4. Waarom? Kies <i>b</i> met χ(<i>b</i>) ≠ 1 en noem de som <i>S</i>. Vermenigvuldig je alle <i>a</i> met <i>b</i>, dan doorloop je dezelfde eenheden in andere volgorde, dus <i>S</i> = χ(<i>b</i>) · <i>S</i>, en dat kan alleen als <i>S</i> = 0.</p>
+    <p class="en"><b>Checked modulo 5.</b> For χ<sub>1</sub>: 1 + <i>i</i> + (−<i>i</i>) + (−1) = 0. For the principal character: 1 + 1 + 1 + 1 = 4 = φ(5). The other direction, for <i>a</i> = 2: χ<sub>0</sub>(2) + χ<sub>1</sub>(2) + χ<sub>2</sub>(2) + χ<sub>3</sub>(2) = 1 + <i>i</i> + (−1) + (−<i>i</i>) = 0. For <i>a</i> = 1 the sum is 1 + 1 + 1 + 1 = 4. Why? Pick <i>b</i> with χ(<i>b</i>) ≠ 1 and call the sum <i>S</i>. If you multiply all <i>a</i> by <i>b</i>, you run through the same units in another order, so <i>S</i> = χ(<i>b</i>) · <i>S</i>, and that is only possible if <i>S</i> = 0.</p><p class="nl">Dit is het gereedschap van les P2.4: met karakters kun je uit alle priemgetallen precies de priemgetallen in één restklasse filteren.</p>
+    <p class="en">This is the tool for lesson P2.4: with characters you can filter out exactly the primes in one residue class from all the primes.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Primitief en niet-primitief</span><span class="en">Primitive and imprimitive</span></h2>
+    <p class="nl">Soms 'kijkt' een karakter modulo <i>N</i> eigenlijk alleen naar de rest modulo een kleiner getal. Neem modulo 8 het karakter dat 1, 3, 5, 7 afbeeldt op 1, −1, 1, −1. Dat is precies χ<sub>4</sub> uit sectie 2: χ(<i>n</i>) hangt alleen af van <i>n</i> mod 4 (voor oneven <i>n</i>), en voor even <i>n</i> is het 0. Zo'n karakter heet <b>niet-primitief</b> (imprimitief). Het komt 'van' modulus 4.</p>
+    <p class="en">Sometimes a character modulo <i>N</i> in fact 'looks' only at the remainder modulo a smaller number. Take modulo 8 the character mapping 1, 3, 5, 7 to 1, −1, 1, −1. That is exactly χ<sub>4</sub> from section 2: χ(<i>n</i>) depends only on <i>n</i> mod 4 (for odd <i>n</i>), and for even <i>n</i> it is 0. Such a character is called <b>imprimitive</b>. It comes 'from' modulus 4.</p><p class="nl">De andere twee niet-hoofdkarakters modulo 8 doen dat niet. Ze geven (op 1, 3, 5, 7) de waarden 1, −1, −1, 1 en 1, 1, −1, −1, en geen van beide is te schrijven met een kleinere modulus. Die heten <b>primitief</b>. De kleinste modulus waar een karakter vandaan komt heet zijn <b>conductor</b>: modulo 8 zijn de conductoren 1 (hoofdkarakter), 4 (het geleende χ<sub>4</sub>), 8 en 8. Een karakter is primitief precies als zijn conductor gelijk is aan <i>N</i>. Het hoofdkarakter modulo <i>N</i> &gt; 1 is dus altijd niet-primitief: het komt van modulus 1. Modulo een priemgetal zijn alle karakters behalve het hoofdkarakter primitief.</p>
+    <p class="en">The other two non-principal characters modulo 8 do not do that. They give (on 1, 3, 5, 7) the values 1, −1, −1, 1 and 1, 1, −1, −1, and neither can be written with a smaller modulus. These are <b>primitive</b>. The smallest modulus a character comes from is called its <b>conductor</b>: modulo 8 the conductors are 1 (principal), 4 (the borrowed χ<sub>4</sub>), 8 and 8. A character is primitive exactly when its conductor equals <i>N</i>. So the principal character modulo <i>N</i> &gt; 1 is always imprimitive: it comes from modulus 1. Modulo a prime, all characters except the principal one are primitive.</p><p class="nl">Waarom dit ertoe doet: de mooie eigenschappen (in les P2.5 de spiegel) gelden echt voor de primitieve karakters; voor de andere komen er extra factoren bij. Kies hieronder een modulus en bekijk alle karakters, met hun conductor.</p>
+    <p class="en">Why this matters: the nice properties (in lesson P2.5 the mirror) hold truly for the primitive characters; for the others extra factors appear. Pick a modulus below and look at all the characters, with their conductor.</p><div class="figure"><div class="controls"><label>N <select id="cn" onchange="charsw()"><option>3</option><option>4</option><option selected>5</option><option>7</option><option>8</option></select></label></div>
+        <div id="cout" style="overflow-x:auto"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Hoeveel Dirichlet-karakters zijn er modulo 5?</span><span class="en">How many Dirichlet characters are there modulo 5?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">4</span><span class="en">4</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">2</span><span class="en">2</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">5</span><span class="en">5</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat is χ<sub>4</sub>(6), met χ<sub>4</sub> het karakter modulo 4?</span><span class="en">What is χ<sub>4</sub>(6), with χ<sub>4</sub> the character modulo 4?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">−1</span><span class="en">−1</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">1</span><span class="en">1</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">0, want 6 is geen eenheid modulo 4</span><span class="en">0, because 6 is not a unit modulo 4</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Welk karakter modulo 8 is niet-primitief?</span><span class="en">Which character modulo 8 is imprimitive (apart from the principal one)?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">dat met waarden 1, 1, −1, −1 op 1, 3, 5, 7</span><span class="en">the one with values 1, 1, −1, −1 on 1, 3, 5, 7</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">dat met waarden 1, −1, 1, −1 (hangt alleen af van <i>n</i> mod 4)</span><span class="en">the one with values 1, −1, 1, −1 (depends only on <i>n</i> mod 4)</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">dat met waarden 1, −1, −1, 1 op 1, 3, 5, 7</span><span class="en">the one with values 1, −1, −1, 1 on 1, 3, 5, 7</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p2-1.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p2-3.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function T(nl,en){return '<span class="nl">'+nl+'</span><span class="en">'+en+'</span>';}
+var DATA={3:{g:[2],o:[2]},4:{g:[3],o:[2]},5:{g:[2],o:[4]},7:{g:[3],o:[6]},8:{g:[3,5],o:[2,2]}};
+var VAL={2:['1','−1'],4:['1','i','−1','−i'],6:['1','½+(√3/2)i','−½+(√3/2)i','−1','−½−(√3/2)i','½−(√3/2)i']};
+function lcm(a,b){return a*b/gcd(a,b);}
+function charsw(){var n=parseInt(document.getElementById('cn').value,10),d=DATA[n],k=d.g.length,m=1,i,j,t;
+for(i=0;i<k;i++)m=lcm(m,d.o[i]);
+var expo={};var idx=[];for(i=0;i<k;i++)idx.push(0);
+function rec(p){if(p==k){var a=1;for(var q=0;q<k;q++)for(var r=0;r<idx[q];r++)a=a*d.g[q]%n;expo[a]=idx.slice();return;}
+for(var e=0;e<d.o[p];e++){idx[p]=e;rec(p+1);}}
+rec(0);
+var units=[];for(i=1;i<=n;i++)if(gcd(i,n)==1)units.push(i);
+var chars=[];var js2=[];for(i=0;i<k;i++)js2.push(0);
+function rec2(p){if(p==k){chars.push(js2.slice());return;}for(var e=0;e<d.o[p];e++){js2[p]=e;rec2(p+1);}}
+rec2(0);
+function kk(c,a){var s=0,q;for(q=0;q<k;q++)s+=expo[a][q]*c[q]*(m/d.o[q]);return s%m;}
+var s='<table class="nice"><tr><th>χ mod '+n+'</th>';for(i=1;i<=n;i++)s+='<th>'+i+'</th>';
+s+='<th>'+T('conductor','conductor')+'</th><th>'+T('primitief?','primitive?')+'</th><th>χ(−1)</th></tr>';
+for(j=0;j<chars.length;j++){var c=chars[j];
+s+='<tr><td>χ<sub>'+j+'</sub>'+(j==0?' ('+T('hoofd','principal')+')':'')+'</td>';
+for(i=1;i<=n;i++)s+='<td>'+(gcd(i,n)==1?VAL[m][kk(c,i)]:'0')+'</td>';
+var cond=n;
+for(t=1;t<=n;t++){if(n%t)continue;var ok=true;for(i=0;i<units.length;i++){if(units[i]%t==1%t&&kk(c,units[i])!=0){ok=false;break;}}
+if(ok){cond=t;break;}}
+var par=kk(c,n-1)==0?'+1':'−1';
+s+='<td>'+cond+'</td><td>'+(cond==n?T('ja','yes'):T('nee','no'))+'</td><td>'+par+'</td></tr>';}
+s+='</table>';
+document.getElementById('cout').innerHTML=s;}
+document.addEventListener('DOMContentLoaded',charsw);
+</script>
+</body>
+</html>

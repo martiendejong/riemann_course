@@ -283,7 +283,7 @@ lessons["l1-5"] = page("1.5", "l1-4.html", "l2-1.html",
     ("Vijf stappen van de vijf stellingen naar het diepste werk.", "Five steps from the five theorems to the deepest work."), b, "")
 
 
-import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block3i, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block5f, block6, block7, block7b, block7c, block7d, block7e, block7f, block8a, block8b, block8c, block8d, block8e, block8f, glossary, kaart, correcties, kort, diep, wegwijzer, proef
+import block2, block2b, block3, block3b, block3c, block3d, block3e, block3f, block3g, block3h, block3i, block4, block4b, block4c, block4d, block5, block5b, block5c, block5d, block5e, block5f, block6, block6b, block7, block7b, block7c, block7d, block7e, block7f, block8a, block8b, block8c, block8d, block8e, block8f, block9a, block9b, block9c, blockp1, blockp2, blockp3, blockp4, blockp5, glossary, kaart, correcties, kort, diep, wegwijzer, proef
 lessons.update(block2.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block2b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block3.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -306,6 +306,7 @@ lessons.update(block5d.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5e.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block5f.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block6.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block6b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block7.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block7b.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block7c.build(N, P, subject, quiz, page, PIN, GH, RR))
@@ -318,11 +319,66 @@ lessons.update(block8c.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block8d.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block8e.build(N, P, subject, quiz, page, PIN, GH, RR))
 lessons.update(block8f.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block9a.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block9b.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(block9c.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(blockp1.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(blockp2.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(blockp3.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(blockp4.build(N, P, subject, quiz, page, PIN, GH, RR))
+lessons.update(blockp5.build(N, P, subject, quiz, page, PIN, GH, RR))
 
 
 # ---------------------------------------------------------------- index
 import stand
 ROADMAP = stand.fragment(N, P)
+
+
+PRE = [
+    ("Cursus P1 · Priemgetallen, zèta en de nulpunten", "Course P1 · Primes, zeta and the zeros", [
+        ("p1-1.html", "P1.1", "Priemgetallen en hoeveel er zijn", "Primes and how many there are"),
+        ("p1-2.html", "P1.2", "Complexe getallen in tien minuten", "Complex numbers in ten minutes"),
+        ("p1-3.html", "P1.3", "De zèta-functie", "The zeta function"),
+        ("p1-4.html", "P1.4", "Voortzetting en de nulpunten", "Continuation and the zeros"),
+        ("p1-5.html", "P1.5", "Wat de hypothese zegt en waarom ze de priemgetallen stuurt", "What the hypothesis says and why it steers the primes")]),
+    ("Cursus P2 · Resten, karakters en L-functies", "Course P2 · Remainders, characters and L-functions", [
+        ("p2-1.html", "P2.1", "Resten en klokrekenen", "Remainders and clock arithmetic"),
+        ("p2-2.html", "P2.2", "Dirichlet-karakters", "Dirichlet characters"),
+        ("p2-3.html", "P2.3", "L-functies", "L-functions"),
+        ("p2-4.html", "P2.4", "Priemgetallen in restklassen", "Primes in residue classes"),
+        ("p2-5.html", "P2.5", "De gegeneraliseerde Riemann-hypothese en de stelling", "The generalised Riemann hypothesis and the theorem")]),
+    ("Cursus P3 · Getallenlichamen en Galoisgroepen", "Course P3 · Number fields and Galois groups", [
+        ("p3-1.html", "P3.1", "Getallenlichamen", "Number fields"),
+        ("p3-2.html", "P3.2", "Gehele getallen, idealen en klassegetal", "Integers, ideals and the class number"),
+        ("p3-3.html", "P3.3", "Priemgetallen in een groter lichaam, en plaatsen", "Primes in a bigger field, and places"),
+        ("p3-4.html", "P3.4", "Cyclotomische lichamen", "Cyclotomic fields"),
+        ("p3-5.html", "P3.5", "Galoisgroepen en Frobenius", "Galois groups and Frobenius"),
+        ("p3-6.html", "P3.6", "De grootte van een lichaam", "The size of a number field")]),
+    ("Cursus P4 · Vormen en representaties", "Course P4 · Forms and representations", [
+        ('p4-1.html', 'P4.1', 'Modulaire vormen aan de hand van voorbeelden', 'Modular forms by example'),
+        ('p4-2.html', 'P4.2', 'Hecke-operatoren en eigenvormen', 'Hecke operators and eigenforms'),
+        ('p4-3.html', 'P4.3', 'Congruenties tussen vormen', 'Congruences between forms'),
+        ('p4-4.html', 'P4.4', 'Representaties van groepen', 'Representations of groups'),
+        ('p4-5.html', 'P4.5', 'Galois-representaties', 'Galois representations'),
+        ('p4-6.html', 'P4.6', 'Thetaliften en automorfe vormen', 'Theta lifts and automorphic forms'),
+    ]),
+    ("Cursus P5 · Lean lezen", "Course P5 · Reading Lean", [
+        ('p5-1.html', 'P5.1', 'Wat een bewijsassistent is', 'What a proof assistant is'),
+        ('p5-2.html', 'P5.2', 'Definities, stellingen en structuren', 'Definitions, theorems and structures'),
+        ('p5-3.html', 'P5.3', 'De hoofdstelling lezen', 'Reading the main theorem'),
+        ('p5-4.html', 'P5.4', 'Vertrouwen, en zelf nacontroleren', 'Trusting it, and checking it yourself'),
+    ]),
+]
+
+
+def pre_fragment():
+    out = ['<div class="subject" id="voor"><h2><span class="snum">P</span>%s</h2>' % N("Voor je begint", "Before you start"),
+           '<p class="nl">Nog nooit van priemgetallen, getallenlichamen of L-functies gehoord? Begin hier. Vijf korte cursussen, in deze volgorde, standaardwiskunde en een eerste kennismaking met Lean, die leiden naar les 1.1. Door AI geschreven, door geen mens nagelezen.</p>',
+           '<p class="en">Never met primes, number fields or L-functions? Start here. Five short courses, in this order, standard mathematics and a first look at Lean, leading to lesson 1.1. Written by AI, read by no human.</p>']
+    for nl, en, items in PRE:
+        out.append('<h3>%s</h3>' % N(nl, en))
+        out.append(chr(10).join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items))
+    return chr(10).join(out) + '</div>'
 
 
 def idx():
@@ -364,7 +420,9 @@ def idx():
     b6 = [("l6-1.html", "6.1", "Het idee in het klein", "The idea in miniature"),
           ("l6-2.html", "6.2", "E\u00e9n maat groter: krommen over eindige lichamen", "One size up: curves over finite fields"),
           ("l6-3.html", "6.3", "E\u00e9n echt Lean-bewijs, stap voor stap", "One real Lean proof, step by step"),
-          ("l6-4.html", "6.4", "Wat het grote bewijs erbij moet doen", "What the big proof has to add")]
+          ("l6-4.html", "6.4", "Wat het grote bewijs erbij moet doen", "What the big proof has to add"),
+          ("l6-5.html", "6.5", "Chebyshev, met een rest", "Chebyshev, with a rest"),
+          ("l6-6.html", "6.6", "Pijlen en oppervlakte", "Arrows and area")]
     b7 = [("l7-1.html", "7.1", "Stelling B: weinig verschuivingen volstaan", "Theorem B: few translates suffice"),
           ("l7-2.html", "7.2", "Stelling C: de slotzet, regel voor regel", "Theorem C: the final move, line by line"),
           ("l7-3.html", "7.3", "Het plafond: van korte vormen naar een klein volume", "The ceiling: from short forms to a small volume"),
@@ -378,6 +436,13 @@ def idx():
           ("l8-4.html", "8.4", "Het lemma van Landau, regel voor regel", "Landau's lemma, line by line"),
           ("l8-5.html", "8.5", "De telling voor de twists: wat het is en wat de bron bevat", "The twist count: what it is and what the source contains"),
           ("l8-6.html", "8.6", "De hele top in één blik", "The whole top at a glance")]
+
+    b9 = [("l9-1.html", "9.1", "Wat is een theta-lift?", "What is a theta lift?"),
+          ("l9-2.html", "9.2", "De Weil-representatie en haar modellen", "The Weil representation and its models"),
+          ("l9-3.html", "9.3", "De Siegel–Weil-formule", "The Siegel–Weil formula"),
+          ("l9-4.html", "9.4", "Het inproduct van Rallis en de toren", "The Rallis inner product and the tower"),
+          ("l9-5.html", "9.5", "Tellen hoe een getal door een vorm wordt voorgesteld", "Counting how a number is represented by a form"),
+          ("l9-6.html", "9.6", "Hoe het bewijs het gebruikt: de New-bestanden", "How the proof uses it: the New files")]
 
     def li(items):
         return "\n".join('<p><a href="%s">%s %s</a></p>' % (h, n, N(a, b)) for h, n, a, b in items)
@@ -401,6 +466,7 @@ def idx():
 <div class="subject"><h2><span class="snum">6</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">7</span>%s</h2>%s</div>
 <div class="subject"><h2><span class="snum">8</span>%s</h2>%s</div>
+<div class="subject"><h2><span class="snum">9</span>%s</h2>%s</div>
 <div class="subject" id="stand"><h2><span class="snum">+</span>%s</h2>%s</div>
 <p><a href="kaart.html"><b>%s</b></a> \u00b7 <a href="woordenlijst.html">%s</a> \u00b7 <a href="correcties.html">%s</a></p>
 <p style="opacity:.6">%s</p></div></body></html>
@@ -411,6 +477,7 @@ def idx():
        N("Waar het idee vandaan komt", "Where the idea comes from"), li(b6),
        N("Afdalen: de drie stellingen van binnen", "Descending: inside the three theorems"), li(b7),
        N("De top volledig uitgelegd", "The top explained in full"), li(b8),
+       N("Theta-liften en de Weil-representatie", "Theta lifts and the Weil representation"), li(b9),
        N("Stand van de cursus", "State of the course"), ROADMAP,
        N("De kaart: het bewijs in zes delen", "The map: the proof in six parts"), N("Woordenlijst", "Glossary"), N("Correcties", "Corrections"),
        N("Bron: github.com/lsernau/grh-lean (commit 72fead1) en github.com/nasqret/riemann-rev. Fouten melden kan als issue in de repository van deze cursus.",
@@ -441,7 +508,7 @@ with io.open("index.html", "w", encoding="utf-8", newline="\n") as f:
     _i = _i.replace(_w, '<a href="wegwijzer.html">' + N('Wegwijzer', 'Signpost') + '</a> ' + chr(183) + ' ' + _w, 1)
     _m = '<div class="subject"><h2><span class="snum">1</span>'
     assert _m in _i
-    f.write(_i.replace(_m, kort.fragment(N, P) + '\n' + _m, 1))
+    f.write(_i.replace(_m, kort.fragment(N, P) + '\n' + pre_fragment() + '\n' + _m, 1))
 with io.open("proef.html", "w", encoding="utf-8", newline="\n") as f:
     f.write(proef.build(N, P, GH))
 with io.open("wegwijzer.html", "w", encoding="utf-8", newline="\n") as f:

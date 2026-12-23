@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P4.3 · Congruenties tussen vormen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P4.3</b></div>
+    <h1 class="nl">Congruenties tussen vormen</h1><h1 class="en">Congruences between forms</h1>
+    <p class="lead nl">Wat het betekent dat twee vormen modulo een getal gelijk zijn, het voorbeeld τ(n) ≡ σ₁₁(n) modulo 691 met bewijs, en waar dat in de cursus voor dient.</p><p class="lead en">What it means for two forms to be equal modulo a number, the example τ(n) ≡ σ₁₁(n) modulo 691 with proof, and what it is for in the course.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over modulaire vormen en representatietheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen. Waar ik een stelling alleen noem, staat dat erbij.</p>
+    <p class="en">This is standard mathematics from any textbook on modular forms and representation theory, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson. Where I only state a theorem, I say so.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat een congruentie tussen vormen is</span><span class="en">What a congruence between forms is</span></h2>
+    <p class="nl">Twee getallen zijn congruent modulo <i>m</i> als hun verschil een veelvoud van <i>m</i> is (<a href="l4-1.html">les 4.1</a>). Twee vormen met gehele coëfficiënten, <i>f</i> = Σ <i>a</i><sub><i>n</i></sub><i>q</i><sup><i>n</i></sup> en <i>g</i> = Σ <i>b</i><sub><i>n</i></sub><i>q</i><sup><i>n</i></sup>, heten <b>congruent modulo <i>m</i></b> als <i>a</i><sub><i>n</i></sub> ≡ <i>b</i><sub><i>n</i></sub> (mod <i>m</i>) voor <i>elke</i> <i>n</i>. Het zijn dus twee verschillende vormen die toch dezelfde resten geven.</p>
+    <p class="en">Two numbers are congruent modulo <i>m</i> if their difference is a multiple of <i>m</i> (<a href="l4-1.html">lesson 4.1</a>). Two forms with whole-number coefficients, <i>f</i> = Σ <i>a</i><sub><i>n</i></sub><i>q</i><sup><i>n</i></sup> and <i>g</i> = Σ <i>b</i><sub><i>n</i></sub><i>q</i><sup><i>n</i></sup>, are called <b>congruent modulo <i>m</i></b> if <i>a</i><sub><i>n</i></sub> ≡ <i>b</i><sub><i>n</i></sub> (mod <i>m</i>) for <i>every</i> <i>n</i>. So they are two different forms that nevertheless give the same remainders.</p><p class="nl"><b>Eerste voorbeeld: modulo 2.</b> Reken je modulo 2, dan is (1 − <i>x</i>)² = 1 − 2<i>x</i> + <i>x</i>² ≡ 1 − <i>x</i>², en herhaald (1 − <i>x</i>)<sup>8</sup> ≡ 1 − <i>x</i><sup>8</sup>. Dus (1 − <i>q</i><sup><i>n</i></sup>)<sup>24</sup> = ((1 − <i>q</i><sup><i>n</i></sup>)<sup>8</sup>)³ ≡ (1 − <i>q</i><sup>8<i>n</i></sup>)³ en Δ ≡ <i>q</i> ∏ (1 − <i>q</i><sup>8<i>n</i></sup>)³. Gebruik de identiteit van Jacobi (standaard) ∏ (1 − <i>x</i><sup><i>n</i></sup>)³ = Σ<sub><i>k</i>≥0</sub> (−1)<sup><i>k</i></sup>(2<i>k</i> + 1) <i>x</i><sup><i>k</i>(<i>k</i>+1)/2</sup> met <i>x</i> = <i>q</i><sup>8</sup>. Modulo 2 zijn alle coëfficiënten 1, en de exponent wordt 1 + 4<i>k</i>(<i>k</i> + 1) = (2<i>k</i> + 1)². Dus Δ ≡ <i>q</i> + <i>q</i><sup>9</sup> + <i>q</i><sup>25</sup> + <i>q</i><sup>49</sup> + … (mod 2): τ(<i>n</i>) is oneven precies als <i>n</i> een oneven kwadraat is. Voor <i>n</i> &lt; 60 zijn de oneven τ(<i>n</i>) die bij <i>n</i> = 1, 9, 25, 49; τ(9) = −113643 en τ(25) = −25499225 zijn inderdaad oneven.</p>
+    <p class="en"><b>First example: modulo 2.</b> Calculating modulo 2, (1 − <i>x</i>)² = 1 − 2<i>x</i> + <i>x</i>² ≡ 1 − <i>x</i>², and repeatedly (1 − <i>x</i>)<sup>8</sup> ≡ 1 − <i>x</i><sup>8</sup>. So (1 − <i>q</i><sup><i>n</i></sup>)<sup>24</sup> = ((1 − <i>q</i><sup><i>n</i></sup>)<sup>8</sup>)³ ≡ (1 − <i>q</i><sup>8<i>n</i></sup>)³ and Δ ≡ <i>q</i> ∏ (1 − <i>q</i><sup>8<i>n</i></sup>)³. Use Jacobi's identity (standard) ∏ (1 − <i>x</i><sup><i>n</i></sup>)³ = Σ<sub><i>k</i>≥0</sub> (−1)<sup><i>k</i></sup>(2<i>k</i> + 1) <i>x</i><sup><i>k</i>(<i>k</i>+1)/2</sup> with <i>x</i> = <i>q</i><sup>8</sup>. Modulo 2 all coefficients are 1, and the exponent becomes 1 + 4<i>k</i>(<i>k</i> + 1) = (2<i>k</i> + 1)². So Δ ≡ <i>q</i> + <i>q</i><sup>9</sup> + <i>q</i><sup>25</sup> + <i>q</i><sup>49</sup> + … (mod 2): τ(<i>n</i>) is odd exactly when <i>n</i> is an odd square. For <i>n</i> &lt; 60 the odd τ(<i>n</i>) are those at <i>n</i> = 1, 9, 25, 49; τ(9) = −113643 and τ(25) = −25499225 are indeed odd.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Het getal 691</span><span class="en">The number 691</span></h2>
+    <p class="nl">Het beroemdste voorbeeld: <b>τ(<i>n</i>) ≡ σ<sub>11</sub>(<i>n</i>) (mod 691)</b> voor elke <i>n</i> ≥ 1, met σ<sub>11</sub>(<i>n</i>) de som van de 11-de machten van de delers van <i>n</i>. Een spitsvorm en een Eisenstein-reeks hebben dus dezelfde coëfficiënten modulo 691. De eerste acht:</p>
+    <p class="en">The most famous example: <b>τ(<i>n</i>) ≡ σ<sub>11</sub>(<i>n</i>) (mod 691)</b> for every <i>n</i> ≥ 1, with σ<sub>11</sub>(<i>n</i>) the sum of the 11th powers of the divisors of <i>n</i>. So a cusp form and an Eisenstein series have the same coefficients modulo 691. The first eight:</p><table class="nice"><tr><th><i>n</i></th><th>τ(<i>n</i>)</th><th>σ<sub>11</sub>(<i>n</i>)</th><th>(τ(<i>n</i>) − σ<sub>11</sub>(<i>n</i>)) / 691</th></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>2</td><td>−24</td><td>2049</td><td>−3</td></tr>
+<tr><td>3</td><td>252</td><td>177148</td><td>−256</td></tr>
+<tr><td>4</td><td>−1472</td><td>4196353</td><td>−6075</td></tr>
+<tr><td>5</td><td>4830</td><td>48828126</td><td>−70656</td></tr>
+<tr><td>6</td><td>−6048</td><td>362976252</td><td>−525300</td></tr>
+<tr><td>7</td><td>−16744</td><td>1977326744</td><td>−2861568</td></tr>
+<tr><td>8</td><td>84480</td><td>8594130945</td><td>−12437115</td></tr></table><p class="nl">De laatste kolom is steeds een geheel getal. Ik heb het voor alle <i>n</i> tot en met 3000 gecontroleerd: nul afwijkingen. Kies in de widget hieronder (sectie 4) een andere modulus om te zien dat zo'n regel niet toevallig overal geldt.</p>
+    <p class="en">The last column is always a whole number. I checked it for all <i>n</i> up to 3000: zero deviations. In the widget below (section 4) choose another modulus to see that such a rule does not hold by accident everywhere.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Waarom 691? Het bewijs in vier regels</span><span class="en">Why 691? The proof in four lines</span></h2>
+    <p class="nl">Ingrediënten (standaard; ik heb ze beide tot en met <i>q</i><sup>60</sup> met exacte breuken nagerekend, en omdat de ruimte van gewicht 12 dimensie 2 heeft zijn ze daarmee ook als bewijs voldoende):</p>
+    <p class="en">Ingredients (standard; I checked both up to <i>q</i><sup>60</sup> with exact fractions, and since the space of weight 12 has dimension 2 that suffices as a proof):</p><p style="text-align:center">(1) &nbsp; 1728 Δ = <i>E</i><sub>4</sub>³ − <i>E</i><sub>6</sub>² &nbsp;&nbsp;&nbsp; (2) &nbsp; 691 <i>E</i><sub>12</sub> = 441 <i>E</i><sub>4</sub>³ + 250 <i>E</i><sub>6</sub>²</p><p class="nl">Controle van (2) bij <i>q</i><sup>0</sup>: 441 + 250 = 691. Vermenigvuldig (1) met 441: 441 · 1728 Δ = 441 <i>E</i><sub>4</sub>³ − 441 <i>E</i><sub>6</sub>². Vul 441 <i>E</i><sub>4</sub>³ = 691 <i>E</i><sub>12</sub> − 250 <i>E</i><sub>6</sub>² in uit (2): 762048 Δ = 691 <i>E</i><sub>12</sub> − 691 <i>E</i><sub>6</sub>². Nu is 691 <i>E</i><sub>12</sub> = 691 + 65520 Σ σ<sub>11</sub>(<i>n</i>) <i>q</i><sup><i>n</i></sup>: de noemer 691 van 65520/691 valt weg. En <i>E</i><sub>6</sub>² heeft gehele coëfficiënten. Vergelijk het coëfficiënt van <i>q</i><sup><i>n</i></sup> voor <i>n</i> ≥ 1:</p>
+    <p class="en">Check of (2) at <i>q</i><sup>0</sup>: 441 + 250 = 691. Multiply (1) by 441: 441 · 1728 Δ = 441 <i>E</i><sub>4</sub>³ − 441 <i>E</i><sub>6</sub>². Substitute 441 <i>E</i><sub>4</sub>³ = 691 <i>E</i><sub>12</sub> − 250 <i>E</i><sub>6</sub>² from (2): 762048 Δ = 691 <i>E</i><sub>12</sub> − 691 <i>E</i><sub>6</sub>². Now 691 <i>E</i><sub>12</sub> = 691 + 65520 Σ σ<sub>11</sub>(<i>n</i>) <i>q</i><sup><i>n</i></sup>: the denominator 691 of 65520/691 cancels. And <i>E</i><sub>6</sub>² has whole-number coefficients. Compare the coefficient of <i>q</i><sup><i>n</i></sup> for <i>n</i> ≥ 1:</p><p style="text-align:center">762048 τ(<i>n</i>) = 65520 σ<sub>11</sub>(<i>n</i>) − 691 · (a whole number)</p><p class="nl">Dus 762048 τ(<i>n</i>) ≡ 65520 σ<sub>11</sub>(<i>n</i>) (mod 691). Nu is 762048 − 65520 = 696528 = 691 · 1008, dus 762048 ≡ 65520 (mod 691), en 65520 = 2<sup>4</sup> · 3² · 5 · 7 · 13 is niet deelbaar door het priemgetal 691. Delen door 65520 mag dus modulo 691, en je houdt over: <b>τ(<i>n</i>) ≡ σ<sub>11</sub>(<i>n</i>) (mod 691)</b>. Het getal 691 komt uit de noemer van <i>E</i><sub>12</sub>, en dat is de teller van het Bernoulli-getal <i>B</i><sub>12</sub> = −691/2730.</p>
+    <p class="en">So 762048 τ(<i>n</i>) ≡ 65520 σ<sub>11</sub>(<i>n</i>) (mod 691). Now 762048 − 65520 = 696528 = 691 · 1008, so 762048 ≡ 65520 (mod 691), and 65520 = 2<sup>4</sup> · 3² · 5 · 7 · 13 is not divisible by the prime 691. So dividing by 65520 is allowed modulo 691, and what remains is: <b>τ(<i>n</i>) ≡ σ<sub>11</sub>(<i>n</i>) (mod 691)</b>. The number 691 comes from the denominator of <i>E</i><sub>12</sub>, and that is the numerator of the Bernoulli number <i>B</i><sub>12</sub> = −691/2730.</p><p class="nl">Zo ziet de kern eruit: 691<i>E</i><sub>12</sub> heeft modulo 691 constante term 0 (want 691 ≡ 0), dus modulo 691 ziet die Eisenstein-reeks er uit als een spitsvorm, en de enige spitsvorm in dit gewicht is Δ.</p>
+    <p class="en">This is the core: 691<i>E</i><sub>12</sub> has constant term 0 modulo 691 (since 691 ≡ 0), so modulo 691 that Eisenstein series looks like a cusp form, and the only cusp form in this weight is Δ.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Meer congruenties, en een widget</span><span class="en">More congruences, and a widget</span></h2>
+    <p class="nl">Er zijn er meer van dit soort. Elk is met de computer gecontroleerd voor alle <i>n</i> tot en met 1500 (niet bewezen door mij):</p>
+    <p class="en">There are more of this kind. Each was checked by computer for all <i>n</i> up to 1500 (not proved by me):</p><table class="nice"><tr><th><span class="nl">modulus</span><span class="en">modulus</span></th><th><span class="nl">congruentie</span><span class="en">congruence</span></th><th><span class="nl">voorbeeld n = 2</span><span class="en">example n = 2</span></th></tr>
+<tr><td>2</td><td><span class="nl">τ(<i>n</i>) is oneven precies als <i>n</i> een oneven kwadraat is</span><span class="en">τ(<i>n</i>) is odd exactly when <i>n</i> is an odd square</span></td><td>−24 <span class="nl">is even</span><span class="en">is even</span></td></tr>
+<tr><td>7</td><td>τ(<i>n</i>) ≡ <i>n</i> σ<sub>3</sub>(<i>n</i>)</td><td>−24 ≡ 4, 2 · 9 = 18 ≡ 4</td></tr>
+<tr><td>25</td><td>τ(<i>n</i>) ≡ <i>n</i> σ<sub>9</sub>(<i>n</i>)</td><td>−24 ≡ 1, 2 · 513 = 1026 ≡ 1</td></tr>
+<tr><td>27</td><td>τ(<i>n</i>) ≡ <i>n</i>² σ<sub>7</sub>(<i>n</i>)</td><td>−24 ≡ 3, 4 · 129 = 516 ≡ 3</td></tr>
+<tr><td>691</td><td>τ(<i>n</i>) ≡ σ<sub>11</sub>(<i>n</i>)</td><td>−24 ≡ 667, 2049 ≡ 667</td></tr></table><p class="nl">Daarnaast geldt modulo 23 een congruentie van een andere soort (τ(<i>n</i>) ≡ 0 als <i>n</i> geen kwadraat modulo 23 is; ook gecontroleerd tot 3000). In leerboeken (Swinnerton-Dyer, Serre) staan 2, 3, 5, 7, 23 en 691 als de priemgetallen waar zoiets voor Δ gebeurt; dat die lijst volledig is, heb ik niet zelf nagegaan. Voor andere priemgetallen, zoals 11 of 13, gaat een regel van dit type mis, en dat zie je meteen: in de widget klopt τ(<i>n</i>) ≡ σ<sub>11</sub>(<i>n</i>) modulo 11 voor 9 van de eerste 100 waarden van <i>n</i>, en modulo 13 voor 11 van de 100; bij <i>n</i> = 2, 3, 4 gaat het al mis.</p>
+    <p class="en">In addition there is a congruence of another kind modulo 23 (τ(<i>n</i>) ≡ 0 if <i>n</i> is not a square modulo 23; also checked up to 3000). In textbooks (Swinnerton-Dyer, Serre) 2, 3, 5, 7, 23 and 691 are listed as the primes where something like this happens for Δ; that this list is complete I did not check myself. For other primes, such as 11 or 13, a rule of this type fails, and you see it right away: in the widget τ(<i>n</i>) ≡ σ<sub>11</sub>(<i>n</i>) modulo 11 holds for 9 of the first 100 values of <i>n</i>, and modulo 13 for 11 of the 100; it already fails at <i>n</i> = 2, 3, 4.</p><div class="figure"><div class="controls"><label><span class="nl">regel</span><span class="en">rule</span> <select id="cg" onchange="cgk()"><option value="691">τ(n) ≡ σ₁₁(n) mod 691</option><option value="7">τ(n) ≡ n σ₃(n) mod 7</option><option value="25">τ(n) ≡ n σ₉(n) mod 25</option><option value="27">τ(n) ≡ n² σ₇(n) mod 27</option><option value="f11">τ(n) ≡ σ₁₁(n) mod 11</option><option value="f13">τ(n) ≡ σ₁₁(n) mod 13</option></select></label>
+<label><i>n</i> ≤ <input type="number" id="cn" value="100" min="5" max="400" style="width:80px"></label>
+<button onclick="cgk()"><span class="nl">Controleer</span><span class="en">Check</span></button></div>
+<div id="cgout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat dit met het bewijs te maken heeft, eerlijk</span><span class="en">What this has to do with the proof, honestly</span></h2>
+    <p class="nl">Twee eigenvormen zijn congruent modulo ℓ als hun eigensystemen modulo ℓ gelijk zijn: <i>a</i><sub><i>p</i></sub> ≡ <i>b</i><sub><i>p</i></sub> voor alle <i>p</i>. Dat is hetzelfde als congruent als vormen, want de coëfficiënten volgen uit het eigensysteem. In het 691-voorbeeld zie je ook de vorm waarin congruenties zich in het algemeen aandienen: een priemgetal in de <i>noemer</i> van een vorm. Om 65520/691 · Σ σ<sub>11</sub>(<i>n</i>) <i>q</i><sup><i>n</i></sup> overal geheel te maken, moet je met 691 vermenigvuldigen, en dan blijkt de reeks modulo 691 een spitsvorm te zijn. Zo'n verband 'priemgetal in de noemer van een Eisenstein-reeks ↔ congruentie met een spitsvorm' is, voor zover ik uit leerboeken weet, een standaardthema; ik bewijs het hier alleen voor 691.</p>
+    <p class="en">Two eigenforms are congruent modulo ℓ if their eigensystems modulo ℓ are equal: <i>a</i><sub><i>p</i></sub> ≡ <i>b</i><sub><i>p</i></sub> for all <i>p</i>. That is the same as congruent as forms, because the coefficients follow from the eigensystem. In the 691 example you also see the shape in which congruences appear in general: a prime in the <i>denominator</i> of a form. To make 65520/691 · Σ σ<sub>11</sub>(<i>n</i>) <i>q</i><sup><i>n</i></sup> whole everywhere you must multiply by 691, and then the series turns out to be a cusp form modulo 691. Such a link 'prime in the denominator of an Eisenstein series ↔ congruence with a cusp form' is, as far as I know from textbooks, a standard theme; I prove it here only for 691.</p><p class="nl">Het verband met het bewijs is de lezing van de cursus zelf, geen uitspraak van de bron. <a href="l4-1.html">Les 4.1</a> zegt: volgens de bron horen weinig congruenties bij kleine noemers van projecties op theta-liften, en de bron wil daarom twists met een begrensd aantal congruenties. <a href="l4-3.html">Les 4.3</a> noemt de methode van Ribet, 'Hecke-elementen die congruenties tussen vormen beheersen'. Dit leerboekvoorbeeld laat alleen zien <i>wat</i> een congruentie tussen vormen is en dat ze als priemgetal in een noemer verschijnt. Dat de noemers in het bewijs van die soort zijn, is les 4.1's woord ('de noemers geven Selmer-klassen'), niet iets wat ik hier heb nagegaan. Voor zover ik weet bouwt Ribet's methode in haar klassieke gebruik juist congruenties tussen spitsvormen en Eisenstein-reeksen; het bewijs gebruikt een variant met 'gebonden hulpprieme', die ik niet uitleg.</p>
+    <p class="en">The link with the proof is the course's own reading, not a statement of the source. <a href="l4-1.html">Lesson 4.1</a> says: according to the source few congruences go with small denominators of projections onto theta lifts, and the source therefore wants twists with a bounded number of congruences. <a href="l4-3.html">Lesson 4.3</a> mentions Ribet's method, 'Hecke elements that control congruences between forms'. This textbook example only shows <i>what</i> a congruence between forms is and that it shows up as a prime in a denominator. That the denominators in the proof are of this kind is lesson 4.1's word ('the denominators give Selmer classes'), not something I checked here. As far as I know, Ribet's method in its classical use builds congruences between cusp forms and Eisenstein series; the proof uses a variant with 'tied auxiliary primes', which I do not explain.</p><div class="callout"><div class="title"><span class="nl">Naar les 4.1 en verder</span><span class="en">Towards lesson 4.1 and beyond</span></div><p class="nl">Wat je moet onthouden: een congruentie tussen vormen is gelijkheid van alle coëfficiënten modulo een getal; het voorbeeld τ(<i>n</i>) ≡ σ<sub>11</sub>(<i>n</i>) modulo 691 heeft een eenvoudig bewijs, en het priemgetal komt uit een noemer. In <a href="p4-5.html">P4.5</a> zie je dezelfde congruentie als een uitspraak over matrices.</p>
+    <p class="en">What to remember: a congruence between forms is equality of all coefficients modulo a number; the example τ(<i>n</i>) ≡ σ<sub>11</sub>(<i>n</i>) modulo 691 has a simple proof, and the prime comes from a denominator. In <a href="p4-5.html">P4.5</a> you see the same congruence as a statement about matrices.</p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">τ(2) = −24 en σ₁₁(2) = 2049. Zijn ze congruent modulo 691?</span><span class="en">τ(2) = −24 and σ₁₁(2) = 2049. Are they congruent modulo 691?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">ja: 2049 + 24 = 2073 = 3 · 691</span><span class="en">yes: 2049 + 24 = 2073 = 3 · 691</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">nee: het verschil is 2000</span><span class="en">no: the difference is 2000</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">nee: 691 deelt 2049 niet</span><span class="en">no: 691 does not divide 2049</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waar komt het priemgetal 691 vandaan?</span><span class="en">Where does the prime 691 come from?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">τ(691) = 0</span><span class="en">τ(691) = 0</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">691 is het 12e priemgetal</span><span class="en">691 is the 12th prime</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">het is de teller van B₁₂ = −691/2730, dus een noemer in E₁₂</span><span class="en">it is the numerator of B₁₂ = −691/2730, so a denominator in E₁₂</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wanneer is τ(n) oneven?</span><span class="en">When is τ(n) odd?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">als n priem is</span><span class="en">when n is prime</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">als n een oneven kwadraat is</span><span class="en">when n is an odd square</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">altijd</span><span class="en">always</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p4-2.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p4-4.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,k){var s=x.toFixed(k);return T(s.replace('.',','),s);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function num(id,def,lo,hi){var v=Math.round(+document.getElementById(id).value);if(isNaN(v))v=def;if(v<lo)v=lo;if(v>hi)v=hi;return v;}
+function isP(n){if(n<2)return false;for(var i=2;i*i<=n;i++)if(n%i===0)return false;return true;}
+function sigB(k,n){var s=0n,d;for(d=1;d<=n;d++)if(n%d===0)s+=BigInt(d)**BigInt(k);return s;}
+function sigN(k,n){var s=0,d;for(d=1;d<=n;d++)if(n%d===0)s+=Math.pow(d,k);return s;}
+function tauBig(N){var M=N,J=new Array(M+1).fill(0n),k=0,i;
+while(k*(k+1)/2<=M){J[k*(k+1)/2]+=(k%2?-1n:1n)*BigInt(2*k+1);k++;}
+function mul(a,b){var r=new Array(M+1).fill(0n),i,j;for(i=0;i<=M;i++){if(a[i]===0n)continue;for(j=0;i+j<=M;j++){if(b[j]!==0n)r[i+j]+=a[i]*b[j];}}return r;}
+var J2=mul(J,J),J4=mul(J2,J2),J8=mul(J4,J4),t=[0n];for(i=1;i<=N;i++)t.push(J8[i-1]);return t;}
+var TB=null;function tauC(){if(!TB)TB=tauBig(400);return TB;}
+function cgk(){var v=document.getElementById('cg').value,Nn=num('cn',100,5,400),t=tauC(),m,fn,n,ok=0,first=[],rows='';
+if(v==='691'){m=691n;fn=function(n){return sigB(11,n);};}
+else if(v==='7'){m=7n;fn=function(n){return BigInt(n)*sigB(3,n);};}
+else if(v==='25'){m=25n;fn=function(n){return BigInt(n)*sigB(9,n);};}
+else if(v==='27'){m=27n;fn=function(n){return BigInt(n)*BigInt(n)*sigB(7,n);};}
+else if(v==='f11'){m=11n;fn=function(n){return sigB(11,n);};}
+else{m=13n;fn=function(n){return sigB(11,n);};}
+function md(x){return ((x%m)+m)%m;}
+for(n=1;n<=Nn;n++){var a=md(t[n]),b=md(fn(n));if(a===b)ok++;else if(first.length<3)first.push(n);if(n<=10)rows+='<tr><td>'+n+'</td><td>'+a+'</td><td>'+b+'</td><td>'+(a===b?'=':'≠')+'</td></tr>';}
+var o='<p>'+T('Klopt voor ','Holds for ')+'<b>'+ok+'</b> '+T('van de ','of the ')+Nn+' '+T('waarden van n','values of n')+(ok===Nn?' (= ok)':'')+'.</p>';
+if(first.length)o+='<p>'+T('Eerste afwijkingen bij n = ','First deviations at n = ')+first.join(', ')+'.</p>';
+o+='<table class="nice"><tr><th>n</th><th>τ(n) mod '+m+'</th><th>'+T('andere kant','other side')+' mod '+m+'</th><th></th></tr>'+rows+'</table>';
+document.getElementById('cgout').innerHTML=o;}
+document.addEventListener('DOMContentLoaded',cgk);
+</script>
+</body>
+</html>

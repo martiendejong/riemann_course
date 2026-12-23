@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P2.1 · Resten en klokrekenen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P2.1</b></div>
+    <h1 class="nl">Resten en klokrekenen</h1><h1 class="en">Remainders and clock arithmetic</h1>
+    <p class="lead nl">Rekenen met resten, de getallen die je kunt terugdraaien, en de eerste groep die je tegenkomt.</p><p class="lead en">Calculating with remainders, the numbers you can undo, and the first group you meet.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Rest en klokrekenen</span><span class="en">Remainders and clock arithmetic</span></h2>
+    <p class="nl">Op een klok van 12 uur is 15:00 gewoon 3 uur. Je telt door en begint bij 12 weer opnieuw. Dat is rekenen met <b>resten</b>. We zeggen: <i>a</i> is <b>congruent</b> met <i>b</i> modulo <i>N</i> (geschreven <i>a</i> ≡ <i>b</i> mod <i>N</i>) als <i>N</i> het verschil <i>a</i> − <i>b</i> deelt. Dus 17 ≡ 5 mod 12, want 17 − 5 = 12. En 100 ≡ 2 mod 7, want 100 = 14 · 7 + 2.</p>
+    <p class="en">On a 12-hour clock, 15:00 is simply 3 o'clock. You keep counting and start again at 12. That is calculating with <b>remainders</b>. We say: <i>a</i> is <b>congruent</b> to <i>b</i> modulo <i>N</i> (written <i>a</i> ≡ <i>b</i> mod <i>N</i>) if <i>N</i> divides the difference <i>a</i> − <i>b</i>. So 17 ≡ 5 mod 12, because 17 − 5 = 12. And 100 ≡ 2 mod 7, because 100 = 14 · 7 + 2.</p><p class="nl">Het handige is dat optellen en vermenigvuldigen met resten werkt. Voorbeeld modulo 12: 17 · 19 = 323, en 323 = 26 · 12 + 11, dus de rest is 11. Reken je alleen met de resten, dan krijg je hetzelfde: 5 · 7 = 35 = 2 · 12 + 11. Je mag dus eerst de resten nemen en dan vermenigvuldigen.</p>
+    <p class="en">The handy thing is that adding and multiplying works with remainders. Example modulo 12: 17 · 19 = 323, and 323 = 26 · 12 + 11, so the remainder is 11. If you only calculate with the remainders you get the same: 5 · 7 = 35 = 2 · 12 + 11. So you may take remainders first and multiply afterwards.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Eenheden: getallen die je kunt terugdraaien</span><span class="en">Units: numbers you can undo</span></h2>
+    <p class="nl">Kun je ook delen modulo <i>N</i>? Soms. Een getal <i>a</i> heet een <b>eenheid</b> modulo <i>N</i> als er een <i>b</i> bestaat met <i>a</i> · <i>b</i> ≡ 1 mod <i>N</i>. Dat gebeurt precies als <i>a</i> en <i>N</i> <b>geen gemeenschappelijke deler</b> groter dan 1 hebben (ze zijn <b>onderling ondeelbaar</b>, 'coprime'). Dat is een standaardfeit.</p>
+    <p class="en">Can you also divide modulo <i>N</i>? Sometimes. A number <i>a</i> is called a <b>unit</b> modulo <i>N</i> if some <i>b</i> exists with <i>a</i> · <i>b</i> ≡ 1 mod <i>N</i>. That happens exactly when <i>a</i> and <i>N</i> have <b>no common divisor</b> greater than 1 (they are <b>coprime</b>). This is a standard fact.</p><p class="nl"><b>Voorbeeld <i>N</i> = 12.</b> De getallen 1 tot en met 12 zonder gemeenschappelijke deler met 12 zijn 1, 5, 7 en 11. Dat zijn de eenheden. Elk is zijn eigen omgekeerde: 5 · 5 = 25 ≡ 1, 7 · 7 = 49 ≡ 1 en 11 · 11 = 121 ≡ 1 (mod 12). Het getal 2 is geen eenheid: 2 · <i>x</i> is altijd even, dus nooit gelijk aan 1 plus een veelvoud van 12.</p>
+    <p class="en"><b>Example <i>N</i> = 12.</b> The numbers 1 up to 12 with no common divisor with 12 are 1, 5, 7 and 11. Those are the units. Each is its own inverse: 5 · 5 = 25 ≡ 1, 7 · 7 = 49 ≡ 1 and 11 · 11 = 121 ≡ 1 (mod 12). The number 2 is not a unit: 2 · <i>x</i> is always even, so never 1 plus a multiple of 12.</p><p class="nl"><b>Voorbeeld <i>N</i> = 7.</b> Omdat 7 priem is, zijn alle getallen 1 tot en met 6 eenheden. De omgekeerden: 2 en 4 horen bij elkaar (2 · 4 = 8 ≡ 1), 3 en 5 ook (3 · 5 = 15 ≡ 1), en 1 en 6 zijn hun eigen omgekeerde (6 · 6 = 36 ≡ 1).</p>
+    <p class="en"><b>Example <i>N</i> = 7.</b> Because 7 is prime, all of 1 up to 6 are units. The inverses: 2 and 4 belong together (2 · 4 = 8 ≡ 1), so do 3 and 5 (3 · 5 = 15 ≡ 1), and 1 and 6 are their own inverse (6 · 6 = 36 ≡ 1).</p><p class="nl">Het aantal eenheden heet <b>φ(<i>N</i>)</b> (de totiëntfunctie van Euler; deze φ heeft niets met het gulden-snede-getal te maken). Dus φ(12) = 4, φ(7) = 6 en φ(8) = 4. Voor een priemgetal <i>p</i> geldt φ(<i>p</i>) = <i>p</i> − 1.</p>
+    <p class="en">The number of units is called <b>φ(<i>N</i>)</b> (Euler's totient function; this φ has nothing to do with the golden ratio). So φ(12) = 4, φ(7) = 6 and φ(8) = 4. For a prime <i>p</i> we have φ(<i>p</i>) = <i>p</i> − 1.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Twee vermenigvuldigingstabellen</span><span class="en">Two multiplication tables</span></h2>
+    <p class="nl">Hieronder de eenheden modulo 7 en modulo 8, met het product (steeds als rest) in het kruispunt van rij en kolom.</p>
+    <p class="en">Below are the units modulo 7 and modulo 8, with the product (always as a remainder) at the crossing of row and column.</p><table class="nice"><tr><th>mod 7</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><th>1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>2</th><td>2</td><td>4</td><td>6</td><td>1</td><td>3</td><td>5</td></tr>
+<tr><th>3</th><td>3</td><td>6</td><td>2</td><td>5</td><td>1</td><td>4</td></tr>
+<tr><th>4</th><td>4</td><td>1</td><td>5</td><td>2</td><td>6</td><td>3</td></tr>
+<tr><th>5</th><td>5</td><td>3</td><td>1</td><td>6</td><td>4</td><td>2</td></tr>
+<tr><th>6</th><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table>
+<table class="nice"><tr><th>mod 8</th><th>1</th><th>3</th><th>5</th><th>7</th></tr>
+<tr><th>1</th><td>1</td><td>3</td><td>5</td><td>7</td></tr>
+<tr><th>3</th><td>3</td><td>1</td><td>7</td><td>5</td></tr>
+<tr><th>5</th><td>5</td><td>7</td><td>1</td><td>3</td></tr>
+<tr><th>7</th><td>7</td><td>5</td><td>3</td><td>1</td></tr></table><p class="nl">Wat valt op? In elke rij en elke kolom komt elke eenheid precies één keer voor (een product met een eenheid husselt de eenheden alleen door elkaar). Modulo 7 loopt de reeks machten van 3 door alle eenheden: 3, 2, 6, 4, 5, 1. Modulo 8 niet: elke eenheid is zijn eigen omgekeerde (de diagonaal bestaat uit enen), dus geen enkel getal levert door machten alle vier de eenheden op. Dat verschil komt terug in les P2.2.</p>
+    <p class="en">What stands out? In every row and every column each unit occurs exactly once (multiplying by a unit only shuffles the units). Modulo 7 the powers of 3 run through all the units: 3, 2, 6, 4, 5, 1. Modulo 8 they do not: every unit is its own inverse (the diagonal is all ones), so no single number produces all four units by taking powers. That difference returns in lesson P2.2.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Het groepsidee in gewone woorden</span><span class="en">The group idea in plain words</span></h2>
+    <p class="nl">Wat de eenheden modulo <i>N</i> samen doen, heeft een naam: een <b>groep</b>. Een groep is een verzameling met een vermenigvuldiging waarvoor vier dingen gelden. (1) Het product van twee elementen zit weer in de verzameling. (2) Er is een element 1 dat niets verandert. (3) Elk element heeft een omgekeerde. (4) Haakjes doen er niet toe: (<i>a</i> · <i>b</i>) · <i>c</i> = <i>a</i> · (<i>b</i> · <i>c</i>).</p>
+    <p class="en">What the units modulo <i>N</i> do together has a name: a <b>group</b>. A group is a set with a multiplication for which four things hold. (1) The product of two elements is again in the set. (2) There is an element 1 that changes nothing. (3) Every element has an inverse. (4) Brackets do not matter: (<i>a</i> · <i>b</i>) · <i>c</i> = <i>a</i> · (<i>b</i> · <i>c</i>).</p><p class="nl">Dat voldoet voor de eenheden: een product van twee eenheden is weer een eenheid, 1 is een eenheid, en de omgekeerde van een eenheid is zelf een eenheid. Hier komt de volgorde er ook niet toe (<i>a</i> · <i>b</i> = <i>b</i> · <i>a</i>). De groep van eenheden modulo <i>N</i> heeft φ(<i>N</i>) elementen. In de volgende les zoeken we afbeeldingen van deze groep naar de eenheidscirkel in de complexe getallen.</p>
+    <p class="en">That holds for the units: a product of two units is again a unit, 1 is a unit, and the inverse of a unit is itself a unit. Here the order does not matter either (<i>a</i> · <i>b</i> = <i>b</i> · <i>a</i>). The group of units modulo <i>N</i> has φ(<i>N</i>) elements. In the next lesson we look for maps from this group to the unit circle in the complex numbers.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Fermat en Euler, met een controle</span><span class="en">Fermat and Euler, with a check</span></h2>
+    <p class="nl"><b>Stelling van Euler</b> (standaard): als <i>a</i> een eenheid is modulo <i>N</i>, dan is <i>a</i><sup>φ(<i>N</i>)</sup> ≡ 1 mod <i>N</i>. Is <i>N</i> een priemgetal <i>p</i>, dan heet dit de <b>kleine stelling van Fermat</b>: <i>a</i><sup><i>p</i>−1</sup> ≡ 1 mod <i>p</i> voor elke <i>a</i> die geen veelvoud van <i>p</i> is.</p>
+    <p class="en"><b>Euler's theorem</b> (standard): if <i>a</i> is a unit modulo <i>N</i>, then <i>a</i><sup>φ(<i>N</i>)</sup> ≡ 1 mod <i>N</i>. If <i>N</i> is a prime <i>p</i>, this is called <b>Fermat's little theorem</b>: <i>a</i><sup><i>p</i>−1</sup> ≡ 1 mod <i>p</i> for every <i>a</i> that is not a multiple of <i>p</i>.</p><p class="nl"><b>Controle.</b> Modulo 7 (φ = 6): 2<sup>6</sup> = 64 = 9 · 7 + 1, en 3<sup>6</sup> = 729 = 104 · 7 + 1. Modulo 12 (φ = 4): 5<sup>4</sup> = 625 = 52 · 12 + 1. Modulo 8 (φ = 4): 3<sup>4</sup> = 81 = 10 · 8 + 1 (hier werkt zelfs 3<sup>2</sup> = 9 ≡ 1 al). De reden in één zin: vermenigvuldig je alle eenheden met <i>a</i>, dan komen dezelfde eenheden in een andere volgorde terug (zie de tabellen), dus het product van alle eenheden verandert niet, en dat kan alleen als <i>a</i><sup>φ(<i>N</i>)</sup> ≡ 1.</p>
+    <p class="en"><b>Check.</b> Modulo 7 (φ = 6): 2<sup>6</sup> = 64 = 9 · 7 + 1, and 3<sup>6</sup> = 729 = 104 · 7 + 1. Modulo 12 (φ = 4): 5<sup>4</sup> = 625 = 52 · 12 + 1. Modulo 8 (φ = 4): 3<sup>4</sup> = 81 = 10 · 8 + 1 (here even 3<sup>2</sup> = 9 ≡ 1 already works). The reason in one sentence: if you multiply all units by <i>a</i>, the same units come back in a different order (see the tables), so the product of all units does not change, and that can only be if <i>a</i><sup>φ(<i>N</i>)</sup> ≡ 1.</p><p class="nl">Probeer het zelf: kies <i>N</i>, en de widget toont de eenheden, hun omgekeerden, de tabel en de controle <i>a</i><sup>φ(<i>N</i>)</sup> mod <i>N</i>.</p>
+    <p class="en">Try it yourself: pick <i>N</i>, and the widget shows the units, their inverses, the table and the check <i>a</i><sup>φ(<i>N</i>)</sup> mod <i>N</i>.</p><div class="figure"><div class="controls"><label>N <select id="un" onchange="unitsw()"><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option><option>13</option><option>15</option><option>16</option><option>20</option><option>21</option><option>24</option></select></label></div>
+        <div id="uout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Hoeveel eenheden zijn er modulo 12, dus wat is φ(12)?</span><span class="en">How many units are there modulo 12, so what is φ(12)?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">4 (namelijk 1, 5, 7, 11)</span><span class="en">4 (namely 1, 5, 7, 11)</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">6</span><span class="en">6</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">11</span><span class="en">11</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Welk van deze getallen is géén eenheid modulo 8?</span><span class="en">Which of these numbers is not a unit modulo 8?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">3</span><span class="en">3</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">5</span><span class="en">5</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">6 (deelt een factor 2 met 8)</span><span class="en">6 (shares a factor 2 with 8)</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is 3<sup>6</sup> mod 7?</span><span class="en">What is 3<sup>6</sup> mod 7?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">0</span><span class="en">0</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">1 (kleine stelling van Fermat)</span><span class="en">1 (Fermat's little theorem)</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">6</span><span class="en">6</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p1-5.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p2-2.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function pw(a,e,n){var r=1%n,i;for(i=0;i<e;i++)r=r*a%n;return r;}
+function T(nl,en){return '<span class="nl">'+nl+'</span><span class="en">'+en+'</span>';}
+function unitsw(){var n=parseInt(document.getElementById('un').value,10),u=[],i,j,s='';
+for(i=1;i<n;i++)if(gcd(i,n)==1)u.push(i);
+var phi=u.length;
+s+='<p>'+T('Eenheden modulo ','Units modulo ')+n+': <b>'+u.join(', ')+'</b> &nbsp; (φ('+n+') = '+phi+')</p>';
+var inv=[];for(i=0;i<phi;i++){for(j=0;j<phi;j++)if(u[i]*u[j]%n==1){inv.push(u[i]+'·'+u[j]);break;}}
+s+='<p>'+T('Omgekeerde paren (a·b ≡ 1): ','Inverse pairs (a·b ≡ 1): ')+inv.join(' , ')+'</p>';
+var ok=true,chk=[];for(i=0;i<phi;i++){var v=pw(u[i],phi,n);chk.push(u[i]+'^'+phi+' = '+v);if(v!=1%n)ok=false;}
+s+='<p>'+T('Controle a^φ(N) mod N: ','Check a^φ(N) mod N: ')+chk.join(' , ')+' &nbsp; <b>'+(ok?T('alle 1','all 1'):T('niet alle 1','not all 1'))+'</b></p>';
+if(phi<=12){s+='<table class="nice"><tr><th>mod '+n+'</th>';for(i=0;i<phi;i++)s+='<th>'+u[i]+'</th>';s+='</tr>';
+for(i=0;i<phi;i++){s+='<tr><th>'+u[i]+'</th>';for(j=0;j<phi;j++)s+='<td>'+(u[i]*u[j]%n)+'</td>';s+='</tr>';}s+='</table>';}
+else s+='<p>'+T('(Tabel te groot om te tonen.)','(Table too large to show.)')+'</p>';
+document.getElementById('uout').innerHTML=s;}
+document.addEventListener('DOMContentLoaded',unitsw);
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P1.4 · Voortzetting en de nulpunten</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P1.4</b></div>
+    <h1 class="nl">Voortzetting en de nulpunten</h1><h1 class="en">Continuation and the zeros</h1>
+    <p class="lead nl">Hoe de zèta-functie buiten het gebied van de som bestaat, en waar haar nulpunten zitten.</p><p class="lead en">How the zeta function exists outside the region of the sum, and where its zeros are.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Een functie voortzetten: het voorbeeld 1/(1 − x)</span><span class="en">Continuing a function: the example 1/(1 − x)</span></h2>
+    <p class="nl">In les P1.3 werkt de som Σ 1/<i>n</i><sup><i>s</i></sup> alleen als het reële deel van <i>s</i> groter is dan 1. Maar de nulpunten waar het om gaat, liggen daarbuiten. Hoe kan een functie daar toch een waarde hebben? Eerst een kleiner voorbeeld.</p>
+    <p class="en">In lesson P1.3 the sum Σ 1/<i>n</i><sup><i>s</i></sup> only works when the real part of <i>s</i> is greater than 1. But the zeros we care about lie outside that region. How can a function still have a value there? First a smaller example.</p><p class="nl">De meetkundige reeks 1 + <i>x</i> + <i>x</i><sup>2</sup> + <i>x</i><sup>3</sup> + … is gelijk aan 1/(1 − <i>x</i>), maar alleen voor |<i>x</i>| &lt; 1. Voor <i>x</i> = ½: 1 + 0,5 + 0,25 + … = 2 = 1/(1 − 0,5). Voor <i>x</i> = 2 explodeert de som (1 + 2 + 4 + 8 + …), maar de <b>formule</b> 1/(1 − <i>x</i>) heeft een prima waarde: 1/(1 − 2) = −1. De formule is dezelfde functie, ook buiten het gebied waar de reeks werkt. Alleen bij <i>x</i> = 1 gaat de formule echt mis: een pool.</p>
+    <p class="en">The geometric series 1 + <i>x</i> + <i>x</i><sup>2</sup> + <i>x</i><sup>3</sup> + … equals 1/(1 − <i>x</i>), but only for |<i>x</i>| &lt; 1. For <i>x</i> = ½: 1 + 0.5 + 0.25 + … = 2 = 1/(1 − 0.5). For <i>x</i> = 2 the sum explodes (1 + 2 + 4 + 8 + …), but the <b>formula</b> 1/(1 − <i>x</i>) has a perfectly good value: 1/(1 − 2) = −1. The formula is the same function, also outside the region where the series works. Only at <i>x</i> = 1 does the formula really fail: a pole.</p><p class="nl">Dit heet <b>analytische voortzetting</b>: je zet een functie die in een gebied met een som is gedefinieerd, voort naar een groter gebied. Een eerlijke waarschuwing: 1 + 2 + 4 + 8 + … = −1 is <b>niet</b> een som die je kunt uitrekenen. De waarde −1 hoort bij de voortgezette functie, niet bij het optellen. Een stelling uit de complexe analyse zegt dat zo'n voortzetting, als ze bestaat, <b>uniek</b> is (voor functies die in de complexe zin differentieerbaar zijn). Er is dus geen keuze.</p>
+    <p class="en">This is called <b>analytic continuation</b>: you extend a function defined by a sum in one region to a larger region. An honest warning: 1 + 2 + 4 + 8 + … = −1 is <b>not</b> a sum you can compute. The value −1 belongs to the continued function, not to the adding. A theorem of complex analysis says such a continuation, if it exists, is <b>unique</b> (for functions that are differentiable in the complex sense). So there is no choice.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De zèta-functie voortzetten</span><span class="en">Continuing the zeta function</span></h2>
+    <p class="nl">Er zijn veel manieren om ζ voort te zetten. Een korte: de <b>alternerende</b> som η(<i>s</i>) = 1 − 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> − 1/4<sup><i>s</i></sup> + … (η is de Griekse letter eta). Door het plusminus-teken heen blijft die convergeren voor reëel deel van <i>s</i> groter dan 0, zij het langzaam. Hoe hangt η met ζ samen? Trek van ζ(<i>s</i>) tweemaal alle even termen af:</p>
+    <p class="en">There are many ways to continue ζ. A short one: the <b>alternating</b> sum η(<i>s</i>) = 1 − 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> − 1/4<sup><i>s</i></sup> + … (η is the Greek letter eta). Thanks to the plus-minus signs it keeps converging for real part of <i>s</i> greater than 0, though slowly. How is η related to ζ? Subtract from ζ(<i>s</i>) twice all the even terms:</p><p class="nl">ζ(<i>s</i>) − 2 · (1/2<sup><i>s</i></sup> + 1/4<sup><i>s</i></sup> + 1/6<sup><i>s</i></sup> + …) = 1 − 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> − … = η(<i>s</i>). De som tussen haakjes is 2<sup>−<i>s</i></sup> · ζ(<i>s</i>). Dus η(<i>s</i>) = (1 − 2<sup>1−<i>s</i></sup>) · ζ(<i>s</i>), en daarmee <b>ζ(<i>s</i>) = η(<i>s</i>) / (1 − 2<sup>1−<i>s</i></sup>)</b>. Die rechterkant heeft ook een waarde voor 0 &lt; reëel deel &le; 1. (In enkele losse punten 1 + 2π<i>ik</i>/ln 2 met <i>k</i> ≠ 0 is de noemer 0; daar is ζ gewoon goed gedefinieerd, via een andere weg.)</p>
+    <p class="en">ζ(<i>s</i>) − 2 · (1/2<sup><i>s</i></sup> + 1/4<sup><i>s</i></sup> + 1/6<sup><i>s</i></sup> + …) = 1 − 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> − … = η(<i>s</i>). The sum in brackets is 2<sup>−<i>s</i></sup> · ζ(<i>s</i>). So η(<i>s</i>) = (1 − 2<sup>1−<i>s</i></sup>) · ζ(<i>s</i>), and therefore <b>ζ(<i>s</i>) = η(<i>s</i>) / (1 − 2<sup>1−<i>s</i></sup>)</b>. That right-hand side also has a value for 0 &lt; real part &le; 1. (At a few isolated points 1 + 2π<i>ik</i>/ln 2 with <i>k</i> ≠ 0 the denominator is 0; there ζ is perfectly well defined, by another route.)</p><p class="nl">Voorbeeld <i>s</i> = ½: η(½) = 1 − 1/√2 + 1/√3 − … ≈ 0,6049 (nagerekend), en 1 − 2<sup>1/2</sup> ≈ −0,4142. Dus ζ(½) = 0,6049 / (−0,4142) ≈ <b>−1,4604</b>. Een negatief getal, terwijl de 'som' 1 + 1/√2 + 1/√3 + … alleen positieve termen heeft: de som is daar niet meer de functie. Bij <i>s</i> = 1 is η(1) = ln 2 en 1 − 2<sup>1−<i>s</i></sup> ≈ (<i>s</i> − 1) · ln 2, dus ζ(<i>s</i>) ≈ 1/(<i>s</i> − 1): de pool uit P1.3 komt er vanzelf uit. Verder is er geen pool.</p>
+    <p class="en">Example <i>s</i> = ½: η(½) = 1 − 1/√2 + 1/√3 − … ≈ 0.6049 (recomputed), and 1 − 2<sup>1/2</sup> ≈ −0.4142. So ζ(½) = 0.6049 / (−0.4142) ≈ <b>−1.4604</b>. A negative number, while the 'sum' 1 + 1/√2 + 1/√3 + … has only positive terms: there the sum is no longer the function. At <i>s</i> = 1, η(1) = ln 2 and 1 − 2<sup>1−<i>s</i></sup> ≈ (<i>s</i> − 1) · ln 2, so ζ(<i>s</i>) ≈ 1/(<i>s</i> − 1): the pole from P1.3 falls out by itself. There is no other pole.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Wat de voortzetting oplevert</span><span class="en">What the continuation gives</span></h2>
+    <p class="nl">De zèta-functie is zo gedefinieerd voor <b>alle</b> complexe <i>s</i> behalve <i>s</i> = 1. Enkele waarden (nagerekend): ζ(0) = −½, ζ(−1) = −1/12, ζ(−2) = 0, ζ(−3) = 1/120, ζ(−4) = 0. Let op: ζ(−1) = −1/12 betekent <b>niet</b> dat 1 + 2 + 3 + … = −1/12. Die som divergeert gewoon; de waarde −1/12 hoort bij de voortgezette functie, net als −1 bij 1/(1 − <i>x</i>) in <i>x</i> = 2.</p>
+    <p class="en">The zeta function is thus defined for <b>all</b> complex <i>s</i> except <i>s</i> = 1. Some values (recomputed): ζ(0) = −½, ζ(−1) = −1/12, ζ(−2) = 0, ζ(−3) = 1/120, ζ(−4) = 0. Note: ζ(−1) = −1/12 does <b>not</b> mean 1 + 2 + 3 + … = −1/12. That sum simply diverges; the value −1/12 belongs to the continued function, just like −1 belongs to 1/(1 − <i>x</i>) at <i>x</i> = 2.</p><p class="nl">De nullen bij −2, −4, −6, … heten de <b>triviale nulpunten</b>. Ze komen uit een sinusfactor in de functionaalvergelijking (zie hierna) en zijn al lang goed begrepen. Het gaat in de Riemann-hypothese om de <b>niet-triviale nulpunten</b>: alle andere.</p>
+    <p class="en">The zeros at −2, −4, −6, … are called the <b>trivial zeros</b>. They come from a sine factor in the functional equation (see below) and have long been well understood. The Riemann hypothesis is about the <b>nontrivial zeros</b>: all the others.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">De kritieke strook en de functionaalvergelijking</span><span class="en">The critical strip and the functional equation</span></h2>
+    <p class="nl">Waar kunnen die andere nulpunten zitten? Voor reëel deel groter dan 1 zijn er geen: het Euler-product (P1.3) is een product van factoren die niet 0 zijn en dat convergeert naar iets dat niet 0 is. Ook op de lijn reëel deel = 1 zijn er geen; dat is precies de moeilijke stap achter de priemgetalstelling van P1.1. Links van 0 zijn er alleen de triviale nulpunten. De niet-triviale nulpunten liggen dus in de <b>kritieke strook</b> 0 &lt; reëel deel &lt; 1.</p>
+    <p class="en">Where can those other zeros be? For real part greater than 1 there are none: the Euler product (P1.3) is a product of factors that are not 0 and it converges to something that is not 0. There are also none on the line real part = 1; that is exactly the hard step behind the prime number theorem of P1.1. Left of 0 there are only the trivial zeros. So the nontrivial zeros lie in the <b>critical strip</b> 0 &lt; real part &lt; 1.</p><p class="nl">Het verband tussen links en rechts is de <b>functionaalvergelijking</b> (hier alleen genoemd, niet bewezen): <b>ζ(<i>s</i>) = 2<sup><i>s</i></sup> π<sup><i>s</i>−1</sup> sin(π<i>s</i>/2) Γ(1 − <i>s</i>) ζ(1 − <i>s</i>)</b>. Hierin is Γ de gammafunctie, de uitbreiding van de faculteit (Γ(<i>n</i>) = (<i>n</i> − 1)!). Ik heb dit voor <i>s</i> = 0,3 + 2<i>i</i> numeriek nagerekend: links en rechts zijn allebei 0,385310 − 0,282528<i>i</i>.</p>
+    <p class="en">The link between left and right is the <b>functional equation</b> (only stated here, not proved): <b>ζ(<i>s</i>) = 2<sup><i>s</i></sup> π<sup><i>s</i>−1</sup> sin(π<i>s</i>/2) Γ(1 − <i>s</i>) ζ(1 − <i>s</i>)</b>. Here Γ is the gamma function, the extension of the factorial (Γ(<i>n</i>) = (<i>n</i> − 1)!). I checked this numerically for <i>s</i> = 0.3 + 2<i>i</i>: left and right are both 0.385310 − 0.282528<i>i</i>.</p><p class="nl">Gevolg: ligt <i>s</i> in de strook en is ζ(<i>s</i>) = 0, dan ook ζ(1 − <i>s</i>) = 0: de nulpunten liggen <b>spiegelbeeldig rond de lijn reëel deel = ½</b>. Ook geldt dat het complex geconjugeerde punt (spiegeling in de horizontale as) een nulpunt is. Een nulpunt buiten de lijn komt dus altijd in viertallen voor; op de lijn zijn het paren ½ ± <i>it</i>. Dit is dezelfde spiegel als in <a href='l1-2.html'>les 1.2</a>.</p>
+    <p class="en">Consequence: if <i>s</i> is in the strip and ζ(<i>s</i>) = 0, then also ζ(1 − <i>s</i>) = 0: the zeros lie <b>mirrored around the line real part = ½</b>. Also the complex conjugate point (mirrored in the horizontal axis) is a zero. So a zero off the line always comes in fours; on the line they are pairs ½ ± <i>it</i>. This is the same mirror as in <a href='l1-2.html'>lesson 1.2</a>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">De eerste niet-triviale nulpunten</span><span class="en">The first nontrivial zeros</span></h2>
+    <p class="nl">De nulpunten met het kleinste positieve imaginaire deel zijn, met 30 cijfers uitgerekend met de Python-bibliotheek mpmath (hier afgerond op 6 decimalen). Bij elk ervan is |ζ| kleiner dan 10<sup>−29</sup>, dus nul binnen de rekenfout:</p>
+    <p class="en">The zeros with smallest positive imaginary part, computed to 30 digits with the Python library mpmath (rounded here to 6 decimals). At each of them |ζ| is below 10<sup>−29</sup>, so zero within rounding error:</p><table class="nice"><tr><td>#</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><td><i>t</i></td><td><span class="nl">14,134725</span><span class="en">14.134725</span></td><td><span class="nl">21,022040</span><span class="en">21.022040</span></td><td><span class="nl">25,010858</span><span class="en">25.010858</span></td><td><span class="nl">30,424876</span><span class="en">30.424876</span></td><td><span class="nl">32,935062</span><span class="en">32.935062</span></td><td><span class="nl">37,586178</span><span class="en">37.586178</span></td><td><span class="nl">40,918719</span><span class="en">40.918719</span></td></tr></table><p class="nl">Het eerste nulpunt is dus ½ + 14,134725<i>i</i>, het tweede ½ + 21,022040<i>i</i>, het derde ½ + 25,010858<i>i</i>. Alle zeven liggen precies op de lijn reëel deel = ½. De spiegelbeelden ½ − 14,134725<i>i</i>, … zijn ook nulpunten.</p>
+    <p class="en">So the first zero is ½ + 14.134725<i>i</i>, the second ½ + 21.022040<i>i</i>, the third ½ + 25.010858<i>i</i>. All seven lie exactly on the line real part = ½. The mirror images ½ − 14.134725<i>i</i>, … are zeros too.</p><p class="nl">In de widget zie je |ζ(½ + <i>it</i>)| voor <i>t</i> van 0 tot 42, berekend in je browser. De kromme duikt tot (bijna) 0 bij elk van de rode streepjes: dat zijn de zeven nulpunten. Schuif <i>t</i> en lees de waarde af. De kromme raakt 0 niet overal: tussen de nulpunten is |ζ| gewoon groter dan 0.</p>
+    <p class="en">In the widget you see |ζ(½ + <i>it</i>)| for <i>t</i> from 0 to 42, computed in your browser. The curve dives to (almost) 0 at each of the red marks: those are the seven zeros. Move <i>t</i> and read off the value. The curve does not touch 0 everywhere: between the zeros |ζ| is simply greater than 0.</p><div class="figure"><svg id="zsvg" viewBox="0 0 640 270" width="640" role="img" aria-label="|zeta(1/2+it)|"></svg>
+<div class="controls"><label>t <input type="range" id="zt" min="0" max="42" step="0.01" value="14.13" oninput="zr()"> <b id="ztv"></b></label></div>
+<div id="zv"></div></div><p class="nl">Dat de nulpunten op één rechte lijn lijken te liggen is het vermoeden van Riemann; waarom dat ertoe doet, is de volgende les: <a href='p1-5.html'>P1.5</a>.</p>
+    <p class="en">That the zeros seem to lie on one straight line is Riemann's conjecture; why that matters is the next lesson: <a href='p1-5.html'>P1.5</a>.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is analytische voortzetting, bij het voorbeeld 1/(1 − x)?</span><span class="en">What is analytic continuation, in the example 1/(1 − x)?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">de reeks 1 + x + x² + … optellen voor x = 2</span><span class="en">adding the series 1 + x + x² + … for x = 2</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">de formule 1/(1 − x) ook buiten het gebied gebruiken waar de reeks werkt</span><span class="en">using the formula 1/(1 − x) also outside the region where the series works</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">het getal x iets groter maken</span><span class="en">making the number x a bit larger</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Waar liggen de niet-triviale nulpunten van ζ?</span><span class="en">Where do the nontrivial zeros of ζ lie?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">op −2, −4, −6, …</span><span class="en">at −2, −4, −6, …</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">rechts van de lijn reëel deel = 1</span><span class="en">right of the line real part = 1</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">in de strook 0 < reëel deel < 1</span><span class="en">in the strip 0 < real part < 1</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat zegt de functionaalvergelijking over de nulpunten?</span><span class="en">What does the functional equation say about the zeros?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">ze liggen gespiegeld rond de lijn reëel deel = ½</span><span class="en">they lie mirrored around the line real part = ½</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">ze zijn allemaal reëel</span><span class="en">they are all real</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">er zijn er maar eindig veel</span><span class="en">there are only finitely many</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p1-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p1-5.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,d){var s=x.toFixed(d);return T(s.replace('.',','),s);}
+var BK=[1/6,-1/30,1/42,-1/30,5/66,-691/2730],FA=[2,24,720,40320,3628800,479001600];
+function zeta(sr,si){
+var N=40,k,n,re=0,im=0,L,mg,ph;
+for(n=1;n<N;n++){L=Math.log(n);mg=Math.exp(-sr*L);ph=-si*L;re+=mg*Math.cos(ph);im+=mg*Math.sin(ph);}
+L=Math.log(N);
+// N^(1-s)/(s-1)
+mg=Math.exp((1-sr)*L);ph=-si*L;var ar=mg*Math.cos(ph),ai=mg*Math.sin(ph),dr=sr-1,di=si,q=dr*dr+di*di;
+re+=(ar*dr+ai*di)/q;im+=(ai*dr-ar*di)/q;
+// N^(-s)
+var nr=Math.exp(-sr*L)*Math.cos(-si*L),ni=Math.exp(-sr*L)*Math.sin(-si*L);
+re+=0.5*nr;im+=0.5*ni;
+// sum B2k/(2k)! * s(s+1)...(s+2k-2) * N^(-s-2k+1)
+var pr=sr,pi=si,t,c,x;
+for(k=1;k<=6;k++){
+  if(k>1){for(var m=2*k-3;m<=2*k-2;m++){x=pr*(sr+m)-pi*si;pi=pr*si+pi*(sr+m);pr=x;}}
+  c=BK[k-1]/FA[k-1]*Math.pow(N,-(2*k-1));
+  re+=c*(pr*nr-pi*ni);im+=c*(pr*ni+pi*nr);
+}
+return [re,im];}
+var ZS=[14.134725,21.022040,25.010858,30.424876,32.935062,37.586178,40.918719],TT=42,PTS=null,YM=1;
+function prep(){PTS=[];var t;for(t=0;t<=TT+1e-9;t+=0.1){var z=zeta(0.5,t);PTS.push([t,Math.hypot(z[0],z[1])]);}
+YM=0;for(var i=0;i<PTS.length;i++)if(PTS[i][1]>YM)YM=PTS[i][1];YM=Math.ceil(YM*2)/2;}
+function X(t){return 50+t*(570/TT)}function Y(v){return 235-v*(210/YM)}
+function zr(){if(!PTS)prep();
+var t=parseFloat(document.getElementById('zt').value),z=zeta(0.5,t),m=Math.hypot(z[0],z[1]),i,s='';
+s+='<line x1="50" y1="235" x2="620" y2="235" stroke="currentColor" stroke-opacity=".5"/><line x1="50" y1="25" x2="50" y2="235" stroke="currentColor" stroke-opacity=".5"/>';
+for(i=0;i<=40;i+=10)s+='<text x="'+X(i)+'" y="252" font-size="11" text-anchor="middle" fill="currentColor">'+i+'</text>';
+for(i=0;i<=YM;i+=0.5)s+='<text x="44" y="'+(Y(i)+4)+'" font-size="11" text-anchor="end" fill="currentColor">'+i+'</text>';
+for(i=0;i<ZS.length;i++)s+='<line x1="'+X(ZS[i])+'" y1="25" x2="'+X(ZS[i])+'" y2="235" stroke="#d33" stroke-opacity=".5" stroke-dasharray="3 3"/>';
+var pts=[];for(i=0;i<PTS.length;i++)pts.push(X(PTS[i][0]).toFixed(1)+','+Y(PTS[i][1]).toFixed(1));
+s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#36c" stroke-width="2"/>';
+s+='<circle cx="'+X(t)+'" cy="'+Y(m)+'" r="5" fill="#2a8"/>';
+s+='<text x="330" y="268" font-size="11" text-anchor="middle" fill="currentColor">t</text><text x="8" y="18" font-size="11" fill="currentColor">|\u03b6(1/2 + it)|</text>';
+document.getElementById('zsvg').innerHTML=s;
+document.getElementById('ztv').innerHTML=F(t,2);
+document.getElementById('zv').innerHTML='<table class="nice"><tr><td>&zeta;(1/2 + '+F(t,2)+' i)</td><td>'+F(z[0],5)+(z[1]<0?' &minus; ':' + ')+F(Math.abs(z[1]),5)+' i</td><td>'+T('absolute waarde','absolute value')+' '+F(m,5)+'</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',zr);
+</script>
+</body>
+</html>

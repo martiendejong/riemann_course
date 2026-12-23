@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les 6.6 · Pijlen en oppervlakte</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>6.6</b></div>
+    <h1 class="nl">Pijlen en oppervlakte</h1><h1 class="en">Arrows and area</h1>
+    <p class="lead nl">De sandwich in twee afmetingen: met een vloer voor de rest valt een priemgetal te veel direct op.</p><p class="lead en">The sandwich in two dimensions: with a floor for the rest, one prime too many is caught at once.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Geen bewijs, en niet door een mens nagekeken. Dit is een speelgoedversie van de sandwich uit les 1.4. Dat de pijlen de vormen van het bewijs voorstellen is de lezing van een uitlegfilm, niet van de Lean-bron. Door AI geschreven.</p>
+    <p class="en">Not a proof, and not checked by a human. This is a toy version of the sandwich of lesson 1.4. That the arrows stand for the proof's forms is the reading of an explainer film, not the Lean source's. Written by AI.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Twee pijlen en een doos</span><span class="en">Two arrows and a box</span></h2>
+    <p class="nl">Op ruitjespapier is een pijl twee getallen: hoeveel naar rechts en hoeveel omhoog. Twee pijlen vanuit dezelfde hoek zijn twee zijden van een scheve doos, en die doos heeft een oppervlakte. Voor pijlen (<i>a</i>, <i>b</i>) en (<i>c</i>, <i>d</i>) is dat |<i>a</i><i>d</i> − <i>b</i><i>c</i>|. Voorbeeld: (4, 1) en (1, 3) geven 4 · 3 − 1 · 1 = <b>11</b>. Je kunt het ook zien: een kader van 5 breed en 4 hoog heeft 20 vakjes, en de hoekjes die je wegsnijdt zijn er samen 9.</p>
+    <p class="en">On graph paper an arrow is two numbers: how far across and how far up. Two arrows from the same corner are two sides of a leaning box, and that box has an area. For arrows (<i>a</i>, <i>b</i>) and (<i>c</i>, <i>d</i>) it is |<i>a</i><i>d</i> − <i>b</i><i>c</i>|. Example: (4, 1) and (1, 3) give 4 · 3 − 1 · 1 = <b>11</b>. You can also see it: a frame 5 wide and 4 high has 20 squares, and the corners you cut away come to 9.</p><p class="nl">Dit is het kleinste geval, met twee pijlen van twee getallen. In het bewijs zijn het er veel meer, van veel meer getallen. Het rekent met dezelfde regels (in onze woorden: het volume van een blok van vormen, les 1.4 en 3.3).</p>
+    <p class="en">This is the smallest case, with two arrows of two numbers each. In the proof there are many more, with many more numbers. It works by the same rules (in our words: the volume of a block of forms, lessons 1.4 and 3.3).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Een priemgetal in de pijlen</span><span class="en">A prime in the arrows</span></h2>
+    <p class="nl">Stel dat 7 alle vier de getallen deelt: de pijlen zijn (28, 7) en (7, 21), dus zeven keer zo lang als de eerste twee. De doos is zeven keer zo lang in beide richtingen, en dus is de oppervlakte 28 · 21 − 7 · 7 = 539 = <b>49 · 11</b>. Er zijn twee delen: het priemdeel 7 · 7 = 49 en de <b>rest</b> 11, de oppervlakte van de kleine doos nadat je de zevens hebt weggedeeld. Dat is het getal van Chebyshev in het klein: een priemgetal dat de pijlen deelt, deelt ook de oppervlakte, maar dan in het kwadraat.</p>
+    <p class="en">Suppose 7 divides all four numbers: the arrows are (28, 7) and (7, 21), seven times as long as the first two. The box is seven times as long in both directions, so its area is 28 · 21 − 7 · 7 = 539 = <b>49 · 11</b>. There are two parts: the primes part 7 · 7 = 49 and the <b>rest</b> 11, the area of the small box after the sevens are divided out. That is Chebyshev's number in miniature: a prime that divides the arrows also divides the area, but squared.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Een vloer voor de rest</span><span class="en">A floor for the rest</span></h2>
+    <p class="nl">Nu de regel die het getal van Chebyshev miste. Laat de pijlen alleen op punten eindigen die 10 vakjes uit elkaar liggen (alle getallen zijn een tienvoud), en eis dat de pijlen na het wegdelen van de priemgetallen nog steeds zo’n punt raken. Dan is de kleine doos een stel blokjes van 10 bij 10, en haar oppervlakte is een veelvoud van 100. Is ze niet nul, dan is ze minstens <b>100</b>. Dat is de <b>vloer</b> voor de rest.</p>
+    <p class="en">Now the rule that Chebyshev's number lacked. Let the arrows end only on points that are 10 squares apart (all numbers are a multiple of ten), and demand that the arrows after dividing out the primes still land on such a point. Then the small box is made of blocks of 10 by 10, and its area is a multiple of 100. If it is not zero, it is at least <b>100</b>. That is the <b>floor</b> for the rest.</p><p class="nl">En het <b>plafond</b>: als de pijlen hoogstens 70 lang zijn, is de oppervlakte hoogstens 70 · 70 = 4 900 (een rechte doos is het grootst, een scheve is lager).</p>
+    <p class="en">And the <b>ceiling</b>: if the arrows are at most 70 long, the area is at most 70 · 70 = 4,900 (a straight box is the largest, a leaning one is lower).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">De sandwich: wat past er?</span><span class="en">The sandwich: what fits?</span></h2>
+    <p class="nl">Zet het naast elkaar. Als <i>g</i> het grootste getal is dat alle pijlgetallen deelt, dan is de oppervlakte <i>g</i>² maal de rest. Dus <i>g</i>² · 100 ≤ <i>g</i>² · rest ≤ 4 900, en <i>g</i>² ≤ 49, dus <b><i>g</i> ≤ 7</b>. De 7 past precies. Voeg een priemgetal toe: 3 en 7 samen geven <i>g</i> = 21 en <i>g</i>² = 441, ruim boven 49. De 3 wordt dus <b>gevangen</b>.</p>
+    <p class="en">Put it side by side. If <i>g</i> is the largest number that divides all arrow numbers, the area is <i>g</i>² times the rest. So <i>g</i>² · 100 ≤ <i>g</i>² · rest ≤ 4,900, and <i>g</i>² ≤ 49, so <b><i>g</i> ≤ 7</b>. The 7 just fits. Add a prime: 3 and 7 together give <i>g</i> = 21 and <i>g</i>² = 441, far above 49. So the 3 is <b>caught</b>.</p><p class="nl">Zonder de vloer had je alleen 4 900 gehad en <i>g</i> ≤ 70: dan was 21 niet opgevallen. De vloer maakt de grens 10 keer scherper. Een voorbeeld dat past: de pijlen (70, 0) en (0, 70), met oppervlakte 4 900 = 49 · 100.</p>
+    <p class="en">Without the floor you would have had only 4,900 and <i>g</i> ≤ 70: then 21 would have gone unnoticed. The floor makes the bound 10 times sharper. An example that fits: the arrows (70, 0) and (0, 70), with area 4,900 = 49 · 100.</p><p class="nl">Speel zelf met de lengte van de pijlen, de afstand tussen de punten en de priemgetallen. De widget controleert alleen of de grens gehaald wordt, niet of er pijlen met die eigenschappen bestaan.</p>
+    <p class="en">Play with the length of the arrows, the distance between the points and the primes. The widget only checks whether the bound is met, not whether arrows with those properties exist.</p><div class="figure"><div class="controls">
+        <label><span class="nl">lengte hoogstens</span><span class="en">length at most</span> <input id="bl" type="number" value="70" min="1" style="width:5em" oninput="box()"></label>
+        <label><span class="nl">afstand tussen punten</span><span class="en">distance between points</span> <input id="bs" type="number" value="10" min="1" style="width:5em" oninput="box()"></label>
+        <span><span class="nl">priemgetallen in de pijlen:</span><span class="en">primes in the arrows:</span> <label><input type="checkbox" class="bp" value="2" onchange="box()"> 2</label>
+        <label><input type="checkbox" class="bp" value="3" onchange="box()"> 3</label>
+        <label><input type="checkbox" class="bp" value="5" onchange="box()"> 5</label>
+        <label><input type="checkbox" class="bp" value="7" checked onchange="box()"> 7</label>
+        <label><input type="checkbox" class="bp" value="11" onchange="box()"> 11</label></span></div>
+        <div id="bout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Wat dit wel en niet zegt over het grote bewijs</span><span class="en">What this does and does not say about the big proof</span></h2>
+    <p class="nl">In onze woorden uit les 1.4 en 3.3 is het plafond ‘korte vormen geven een klein volume’ (stelling A), de vloer ‘gehele vormen zijn lang’ (stelling C), en het aandeel van de priemgetallen de deelbaarheid. In het bewijs is de ruimte enorm groot en is de vloer een getal dat niemand kan uitschrijven. De vloer zelf is de stap die de film ‘de rest heeft minstens zoveel nodig’ noemt. Dat die stap het moeilijkste en nieuwste is en nog door geen mens is doorgrond, zegt de film; ik heb dat niet kunnen controleren.</p>
+    <p class="en">In our words from lessons 1.4 and 3.3 the ceiling is ‘short forms give a small volume’ (theorem A), the floor is ‘integral forms are long’ (theorem C), and the primes' share is the divisibility. In the proof the space is enormous and the floor is a number nobody can write out. The floor is the step that the film calls ‘the rest needs at least that much’. That this step is the hardest and newest and has been understood by no human yet is what the film says; I could not check it.</p><p class="nl">Dit speelgoed heeft twee afmetingen. Het laat zien waarom een vloer voor de rest een te veel aan priemgetallen vangt. Het bewijst niets over de echte situatie.</p>
+    <p class="en">This toy has two dimensions. It shows why a floor for the rest catches a surplus of primes. It proves nothing about the real situation.</p><p class="src"><span class="nl">De uitgewerkte getallen (11, 539 = 49 · 11, 4 900, 441) heb ik zelf nagerekend. De opzet volgt dezelfde uitlegfilm als les 6.5; de toeschrijving van ‘pijlen’ aan het bewijs is de lezing van de film en niet van de bron. Banks (arXiv 2612.09198) legt het bewijs met een rooster van vormen uit; de pijlen zijn de vormen, zoals de film zegt, maar ik heb die toewijzing niet vergeleken met zijn tekst.</span><span class="en">I recomputed the worked numbers (11, 539 = 49 · 11, 4,900, 441) myself. The set-up follows the same explainer film as lesson 6.5; reading ‘arrows’ as the proof's objects is the film's reading and not the source's. Banks (arXiv 2612.09198) explains the proof with a lattice of forms; the arrows are the forms, as the film says, but I have not compared that assignment with his text.</span></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is de oppervlakte van de doos van de pijlen (4, 1) en (1, 3)?</span><span class="en">What is the area of the box of arrows (4, 1) and (1, 3)?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">12</span><span class="en">12</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">11</span><span class="en">11</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">13</span><span class="en">13</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Als 7 alle pijlgetallen deelt, met welke factor wordt de oppervlakte groter?</span><span class="en">If 7 divides all arrow numbers, by what factor does the area grow?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">7</span><span class="en">7</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">14</span><span class="en">14</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">49</span><span class="en">49</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom valt de 3 af als de 7 al in de pijlen zit?</span><span class="en">Why is the 3 ruled out when the 7 is already in the arrows?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">omdat 21² = 441 meer is dan de 49 die het plafond en de vloer overlaten</span><span class="en">because 21² = 441 is more than the 49 that the ceiling and the floor leave</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">omdat 3 geen priemgetal is</span><span class="en">because 3 is not a prime</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">omdat 7 en 3 geen gemeenschappelijke deler hebben</span><span class="en">because 7 and 3 have no common divisor</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="l6-5.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l7-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function box(){var L=parseFloat(document.getElementById('bl').value),s=parseFloat(document.getElementById('bs').value),
+bp=document.getElementsByClassName('bp'),g=1,i,list=[];
+function B(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+if(!(L>0)||!(s>0)){document.getElementById('bout').innerHTML='';return;}
+for(i=0;i<bp.length;i++){if(bp[i].checked){g*=parseInt(bp[i].value,10);list.push(bp[i].value);}}
+var area=L*L,floor=s*s,withF=Math.floor(L/s),without=Math.floor(L),g2=g*g;
+var okF=g<=L/s,okN=g<=L;
+function m(ok){return ok?'\u2713':'\u2717';}
+document.getElementById('bout').innerHTML='<table class="nice">'
++'<tr><td>'+B('plafond: oppervlakte hoogstens','ceiling: area at most')+'</td><td>'+area+'</td></tr>'
++'<tr><td>'+B('vloer: rest minstens','floor: rest at least')+'</td><td>'+floor+'</td></tr>'
++'<tr><td>g = '+(list.length?list.join(' \u00b7 '):'1')+'</td><td>g = '+g+', g\u00b2 = '+g2+'</td></tr>'
++'<tr><td>'+B('met vloer: g \u2264 L / afstand','with floor: g \u2264 L / distance')+'</td><td>g \u2264 '+(L/s).toFixed(2)+' '+m(okF)+'</td></tr>'
++'<tr><td>'+B('zonder vloer: g \u2264 L','without floor: g \u2264 L')+'</td><td>g \u2264 '+L+' '+m(okN)+'</td></tr></table>'
++'<p class="caption">'+(okF?B('Past: er blijft genoeg over voor de rest.','Fits: enough is left for the rest.'):(okN?B('Valt af door de vloer, maar zonder vloer was het niet opgevallen.','Ruled out by the floor, but without the floor it would have gone unnoticed.'):B('Valt ook zonder vloer af.','Ruled out even without the floor.')))+'</p>';}
+document.addEventListener('DOMContentLoaded',box);
+</script>
+</body>
+</html>

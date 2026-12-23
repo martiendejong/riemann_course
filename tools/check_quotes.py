@@ -17,7 +17,7 @@ for d, _, fs in os.walk(base):
             parts.append(re.sub(r"\s+", " ", io.open(os.path.join(d, f), encoding="utf-8").read()))
 corpus = " \n ".join(parts)
 total, bad, other = 0, [], []
-for f in sorted(glob.glob(os.path.join(here, "l*.html"))):
+for f in sorted(glob.glob(os.path.join(here, "l*.html")) + glob.glob(os.path.join(here, "p*-*.html"))):
     t = io.open(f, encoding="utf-8").read()
     for pre in re.findall(r"<pre>(.*?)</pre>", t, re.S):
         for line in html.unescape(re.sub(r"<[^>]+>", "", pre)).split("\n"):

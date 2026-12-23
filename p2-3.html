@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P2.3 · L-functies</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P2.3</b></div>
+    <h1 class="nl">L-functies</h1><h1 class="en">L-functions</h1>
+    <p class="lead nl">Een som waarin elke term het gewicht van een karakter krijgt, een Euler-product, en ζ als eenvoudigste voorbeeld.</p><p class="lead en">A sum in which each term gets the weight of a character, an Euler product, and ζ as the simplest example.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De L-functie van een karakter</span><span class="en">The L-function of a character</span></h2>
+    <p class="nl">De zèta-functie uit <a href="p1-3.html">les P1.3</a> is ζ(<i>s</i>) = 1 + 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> + …. Een karakter χ kan elke term een gewicht geven: de <b>L-functie</b> van χ is</p>
+    <p class="en">The zeta function from <a href="p1-3.html">lesson P1.3</a> is ζ(<i>s</i>) = 1 + 1/2<sup><i>s</i></sup> + 1/3<sup><i>s</i></sup> + …. A character χ can give each term a weight: the <b>L-function</b> of χ is</p><p style="text-align:center"><i>L</i>(<i>s</i>, χ) = χ(1)/1<sup><i>s</i></sup> + χ(2)/2<sup><i>s</i></sup> + χ(3)/3<sup><i>s</i></sup> + … = Σ χ(<i>n</i>) / <i>n</i><sup><i>s</i></sup></p><p class="nl">Omdat |χ(<i>n</i>)| ≤ 1, convergeert deze som voor elk <i>s</i> met reëel deel groter dan 1, net als bij ζ. Voorbeeld: χ<sub>4</sub> uit les P2.2 geeft nul voor even <i>n</i>, en afwisselend +1 en −1 voor de oneven: <i>L</i>(<i>s</i>, χ<sub>4</sub>) = 1 − 1/3<sup><i>s</i></sup> + 1/5<sup><i>s</i></sup> − 1/7<sup><i>s</i></sup> + …. Voor <i>s</i> = 2: 1 − 1/9 + 1/25 − 1/49 + … ; de eerste vier termen geven 0,9085, en de som is 0,915966 (de constante van Catalan).</p>
+    <p class="en">Because |χ(<i>n</i>)| ≤ 1, this sum converges for every <i>s</i> with real part greater than 1, just like ζ. Example: χ<sub>4</sub> from lesson P2.2 gives zero for even <i>n</i>, and alternately +1 and −1 for the odd ones: <i>L</i>(<i>s</i>, χ<sub>4</sub>) = 1 − 1/3<sup><i>s</i></sup> + 1/5<sup><i>s</i></sup> − 1/7<sup><i>s</i></sup> + …. For <i>s</i> = 2: 1 − 1/9 + 1/25 − 1/49 + … ; the first four terms give 0.9085, and the sum is 0.915966 (Catalan's constant).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Het Euler-product</span><span class="en">The Euler product</span></h2>
+    <p class="nl">Bij ζ was het Euler-product ζ(<i>s</i>) = Π 1/(1 − <i>p</i><sup>−<i>s</i></sup>) over alle priemgetallen <i>p</i>. Dezelfde redenering werkt hier, omdat χ de vermenigvuldigingsregel χ(<i>a</i> · <i>b</i>) = χ(<i>a</i>) · χ(<i>b</i>) volgt voor <b>alle</b> getallen: ontbind elke <i>n</i> in priemfactoren, en de unieke ontbinding doet de rest. Voor Re <i>s</i> &gt; 1:</p>
+    <p class="en">For ζ the Euler product was ζ(<i>s</i>) = Π 1/(1 − <i>p</i><sup>−<i>s</i></sup>) over all primes <i>p</i>. The same reasoning works here, because χ follows the rule χ(<i>a</i> · <i>b</i>) = χ(<i>a</i>) · χ(<i>b</i>) for <b>all</b> numbers: factor every <i>n</i> into primes, and the unique factorisation does the rest. For Re <i>s</i> &gt; 1:</p><p style="text-align:center"><i>L</i>(<i>s</i>, χ) = Π<sub><i>p</i></sub> 1 / (1 − χ(<i>p</i>) <i>p</i><sup>−<i>s</i></sup>)</p><p class="nl"><b>Controle voor χ<sub>4</sub> en <i>s</i> = 2.</b> De factor voor <i>p</i> = 2 is 1 (want χ<sub>4</sub>(2) = 0). Voor <i>p</i> = 3: 1/(1 + 1/9) = 0,9. Voor <i>p</i> = 5: 1/(1 − 1/25) = 25/24. Voor <i>p</i> = 7: 1/(1 + 1/49) = 49/50. De producten over de priemgetallen tot en met 3, 5, 7, 11, 13 zijn 0,9; 0,9375; 0,91875; 0,911219; 0,916643. Tot en met 100 is het product 0,916025, tegen de echte waarde 0,915966. Het product en de som benaderen dus hetzelfde getal.</p>
+    <p class="en"><b>Check for χ<sub>4</sub> and <i>s</i> = 2.</b> The factor for <i>p</i> = 2 is 1 (since χ<sub>4</sub>(2) = 0). For <i>p</i> = 3: 1/(1 + 1/9) = 0.9. For <i>p</i> = 5: 1/(1 − 1/25) = 25/24. For <i>p</i> = 7: 1/(1 + 1/49) = 49/50. The products over the primes up to 3, 5, 7, 11, 13 are 0.9; 0.9375; 0.91875; 0.911219; 0.916643. Up to 100 the product is 0.916025, against the true value 0.915966. So the product and the sum approach the same number.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Leibniz: L(1, χ<sub>4</sub>) = π/4</span><span class="en">Leibniz: L(1, χ<sub>4</sub>) = π/4</span></h2>
+    <p class="nl">Neem <i>s</i> = 1. Dan staat er 1 − 1/3 + 1/5 − 1/7 + … Dit is de reeks van Leibniz, en haar som is <b>π/4</b> = 0,785398…. De som convergeert hier trager: de termen worden klein, maar de som ligt na <i>n</i> termen nog ongeveer 1/(4<i>n</i>) van het eindgetal. Dat zie je als je de eerste <i>n</i> termen optelt:</p>
+    <p class="en">Take <i>s</i> = 1. Then it reads 1 − 1/3 + 1/5 − 1/7 + … This is Leibniz's series, and its sum is <b>π/4</b> = 0.785398…. The sum converges more slowly here: the terms get small, but after <i>n</i> terms the sum is still about 1/(4<i>n</i>) away from the end value. You can see this if you add the first <i>n</i> terms:</p><table class="nice"><tr><th><i>n</i></th><th>10</th><th>100</th><th>1 000</th><th>10 000</th><th>100 000</th></tr>
+<tr><td><span class="nl">som van de eerste <i>n</i> termen</span><span class="en">sum of the first <i>n</i> terms</span></td><td><span class="nl">0,760460</span><span class="en">0.760460</span></td><td><span class="nl">0,782898</span><span class="en">0.782898</span></td><td><span class="nl">0,785148</span><span class="en">0.785148</span></td><td><span class="nl">0,785373</span><span class="en">0.785373</span></td><td><span class="nl">0,785396</span><span class="en">0.785396</span></td></tr>
+<tr><td>π/4 − <span class="nl">som</span><span class="en">sum</span></td><td><span class="nl">0,02494</span><span class="en">0.02494</span></td><td><span class="nl">0,002500</span><span class="en">0.002500</span></td><td><span class="nl">0,000250</span><span class="en">0.000250</span></td><td><span class="nl">0,0000250</span><span class="en">0.0000250</span></td><td><span class="nl">0,0000025</span><span class="en">0.0000025</span></td></tr></table><p class="nl">Het belangrijkste punt voor straks: <i>L</i>(1, χ<sub>4</sub>) = π/4 is <b>niet nul</b>. Voor andere karakters is niet zo makkelijk te zien dat <i>L</i>(1, χ) ≠ 0; dat is het moeilijke deel van les P2.4.</p>
+    <p class="en">The main point for later: <i>L</i>(1, χ<sub>4</sub>) = π/4 is <b>not zero</b>. For other characters it is not so easy to see that <i>L</i>(1, χ) ≠ 0; that is the hard part of lesson P2.4.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">ζ is ook een L-functie</span><span class="en">ζ is also an L-function</span></h2>
+    <p class="nl">Het hoofdkarakter modulo 1 geeft χ(<i>n</i>) = 1 voor alle <i>n</i>. Dan is <i>L</i>(<i>s</i>, χ) = Σ 1/<i>n</i><sup><i>s</i></sup> = ζ(<i>s</i>). De zèta-functie is dus de L-functie van het eenvoudigste karakter. Het hoofdkarakter χ<sub>0</sub> modulo <i>N</i> geeft de zèta-functie met een paar priemfactoren eruit: <i>L</i>(<i>s</i>, χ<sub>0</sub>) = ζ(<i>s</i>) · Π<sub><i>p</i> | <i>N</i></sub> (1 − <i>p</i><sup>−<i>s</i></sup>). Modulo 4 is dat ζ(<i>s</i>) · (1 − 2<sup>−<i>s</i></sup>), de som over alleen de oneven <i>n</i>.</p>
+    <p class="en">The principal character modulo 1 gives χ(<i>n</i>) = 1 for all <i>n</i>. Then <i>L</i>(<i>s</i>, χ) = Σ 1/<i>n</i><sup><i>s</i></sup> = ζ(<i>s</i>). So the zeta function is the L-function of the simplest character. The principal character χ<sub>0</sub> modulo <i>N</i> gives the zeta function with a few prime factors removed: <i>L</i>(<i>s</i>, χ<sub>0</sub>) = ζ(<i>s</i>) · Π<sub><i>p</i> | <i>N</i></sub> (1 − <i>p</i><sup>−<i>s</i></sup>). Modulo 4 that is ζ(<i>s</i>) · (1 − 2<sup>−<i>s</i></sup>), the sum over only the odd <i>n</i>.</p><p class="nl">Controle bij <i>s</i> = 2: ζ(2) = π²/6 = 1,644934, en 1,644934 · (1 − 1/4) = 1,233701 = π²/8, de som 1 + 1/9 + 1/25 + 1/49 + … over de oneven getallen.</p>
+    <p class="en">Check at <i>s</i> = 2: ζ(2) = π²/6 = 1.644934, and 1.644934 · (1 − 1/4) = 1.233701 = π²/8, the sum 1 + 1/9 + 1/25 + 1/49 + … over the odd numbers.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Verder dan Re s > 1: de analytische voortzetting</span><span class="en">Beyond Re s > 1: analytic continuation</span></h2>
+    <p class="nl">Net als ζ (zie <a href="p1-4.html">les P1.4</a>) is <i>L</i>(<i>s</i>, χ) met de som alleen gedefinieerd voor Re <i>s</i> &gt; 1, en kan hij worden voortgezet naar de rest van het complexe vlak. Het verschil zit in de pool. Dit is standaardwiskunde die ik hier niet bewijs:</p>
+    <p class="en">Just like ζ (see <a href="p1-4.html">lesson P1.4</a>), <i>L</i>(<i>s</i>, χ) given by the sum is defined only for Re <i>s</i> &gt; 1, and can be continued to the rest of the complex plane. The difference is in the pole. This is standard mathematics that I do not prove here:</p><ul><li class="nl"><b>Niet-hoofdkarakter:</b> <i>L</i>(<i>s</i>, χ) heeft een voortzetting zonder enige pool; hij is een gewone (&lsquo;gehele&rsquo;) functie op heel het complexe vlak. De reden voor de kleine stap naar Re <i>s</i> &gt; 0 is te zien: de som van χ over één volledige periode van lengte <i>N</i> is 0 (orthogonaliteit), dus de deelsommen van χ blijven begrensd en de reeks convergeert ook al voor Re <i>s</i> &gt; 0 (voorwaardelijk, zoals Leibniz bij <i>s</i> = 1).</li><li class="en"><b>Non-principal character:</b> <i>L</i>(<i>s</i>, χ) has a continuation without any pole; it is an ordinary (&lsquo;entire&rsquo;) function on the whole complex plane. The reason for the small step to Re <i>s</i> &gt; 0 can be seen: the sum of χ over one full period of length <i>N</i> is 0 (orthogonality), so the partial sums of χ stay bounded and the series converges already for Re <i>s</i> &gt; 0 (conditionally, as Leibniz does at <i>s</i> = 1).</li><li class="nl"><b>Hoofdkarakter:</b> <i>L</i>(<i>s</i>, χ<sub>0</sub>) = ζ(<i>s</i>) · (eindig product), dus precies één pool, bij <i>s</i> = 1, net als ζ. Het residu is φ(<i>N</i>)/<i>N</i> (bij <i>N</i> = 1 is dat 1, zoals voor ζ).</li><li class="en"><b>Principal character:</b> <i>L</i>(<i>s</i>, χ<sub>0</sub>) = ζ(<i>s</i>) · (finite product), so exactly one pole, at <i>s</i> = 1, just like ζ. The residue is φ(<i>N</i>)/<i>N</i> (for <i>N</i> = 1 that is 1, as for ζ).</li></ul><p class="nl">Dit onderscheid keert terug in les P2.5: de pool bij <i>s</i> = 1 is het ene punt dat uit de bewering over nulpunten gehaald moet worden. Probeer nu zelf: kies een karakter, een <i>s</i> &gt; 1 en een aantal termen, en vergelijk de som met het Euler-product.</p>
+    <p class="en">This distinction returns in lesson P2.5: the pole at <i>s</i> = 1 is the one point that must be left out of the claim about zeros. Now try it yourself: pick a character, an <i>s</i> &gt; 1 and a number of terms, and compare the sum with the Euler product.</p><div class="figure"><div class="controls">
+        <label>χ <select id="lc" onchange="lfun()"><option value="0" selected>χ4 (mod 4)</option><option value="1">mod 3: (1, −1)</option><option value="2">mod 5: (1, −1, −1, 1)</option><option value="3">mod 5: χ(2) = i</option></select></label>
+        <label>s <select id="ls" onchange="lfun()"><option>1.5</option><option selected>2</option><option>3</option></select></label>
+        <label>n <select id="ln" onchange="lfun()"><option>10</option><option>100</option><option selected>1000</option><option>10000</option></select></label></div>
+        <div id="lout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat is <i>L</i>(1, χ<sub>4</sub>) = 1 − 1/3 + 1/5 − 1/7 + …?</span><span class="en">What is <i>L</i>(1, χ<sub>4</sub>) = 1 − 1/3 + 1/5 − 1/7 + …?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">0</span><span class="en">0</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">1</span><span class="en">1</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">π/4 ≈ 0,785</span><span class="en">π/4 ≈ 0.785</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Van welk karakter is ζ de L-functie?</span><span class="en">Of which character is ζ the L-function?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">het hoofdkarakter modulo 1</span><span class="en">the principal character modulo 1</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">χ<sub>4</sub></span><span class="en">χ<sub>4</sub></span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">geen enkel karakter</span><span class="en">no character</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Welke L-functies hebben een pool bij <i>s</i> = 1?</span><span class="en">Which L-functions have a pole at <i>s</i> = 1?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">alle</span><span class="en">all of them</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">alleen die van een hoofdkarakter</span><span class="en">only those of a principal character</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">geen enkele</span><span class="en">none</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p2-2.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p2-4.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(nl,en){return '<span class="nl">'+nl+'</span><span class="en">'+en+'</span>';}
+var CH={0:{n:4,re:[0,1,0,-1],im:[0,0,0,0]},1:{n:3,re:[0,1,-1],im:[0,0,0]},2:{n:5,re:[0,1,-1,-1,1],im:[0,0,0,0,0]},3:{n:5,re:[0,1,0,0,-1],im:[0,0,1,-1,0]}};
+function dual(x,dg){var a=x.toFixed(dg);return '<span class="nl">'+a.replace('.',',')+'</span><span class="en">'+a+'</span>';}
+function cplx(r,i,dg){if(Math.abs(i)<1e-12)return dual(r,dg);return dual(r,dg)+(i<0?' − ':' + ')+dual(Math.abs(i),dg)+'i';}
+function lfun(){var c=CH[document.getElementById('lc').value],s=parseFloat(document.getElementById('ls').value),n=parseInt(document.getElementById('ln').value,10),i,m;
+var sr=0,si=0;for(i=1;i<=n;i++){m=i%c.n;var w=Math.pow(i,-s);sr+=c.re[m]*w;si+=c.im[m]*w;}
+var sv=new Uint8Array(n+1),pr=1,pi2=0,cnt=0,j;
+for(i=2;i<=n;i++){if(!sv[i]){for(j=i*i;j<=n;j+=i)sv[j]=1;
+m=i%c.n;var w2=Math.pow(i,-s);var dr=1-c.re[m]*w2,di=-c.im[m]*w2;var q=dr*dr+di*di;
+var fr=dr/q,fi=-di/q;var nr=pr*fr-pi2*fi,ni=pr*fi+pi2*fr;pr=nr;pi2=ni;cnt++;}}
+var d=Math.sqrt((sr-pr)*(sr-pr)+(si-pi2)*(si-pi2));
+document.getElementById('lout').innerHTML='<table class="nice">'
++'<tr><td>'+T('som over n ≤ ','sum over n ≤ ')+n+'</td><td>'+cplx(sr,si,6)+'</td></tr>'
++'<tr><td>'+T('Euler-product over priemgetallen ≤ ','Euler product over primes ≤ ')+n+' ('+cnt+' '+T('priemgetallen','primes')+')</td><td>'+cplx(pr,pi2,6)+'</td></tr>'
++'<tr><td>'+T('verschil','difference')+'</td><td>'+dual(d,6)+'</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',lfun);
+</script>
+</body>
+</html>

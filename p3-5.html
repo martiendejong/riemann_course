@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P3.5 · Galoisgroepen en Frobenius</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P3.5</b></div>
+    <h1 class="nl">Galoisgroepen en Frobenius</h1><h1 class="en">Galois groups and Frobenius</h1>
+    <p class="lead nl">De symmetrieën van een lichaam, het Frobenius-element bij een priemgetal, en hoe Dirichlet-karakters daarop passen.</p><p class="lead en">The symmetries of a field, the Frobenius element at a prime, and how Dirichlet characters fit in.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Symmetrieën van een lichaam</span><span class="en">Symmetries of a field</span></h2>
+    <p class="nl">Een <b>automorfisme</b> van een lichaam <i>K</i> is een omkeerbare afbeelding <i>σ</i> van <i>K</i> naar zichzelf die optellen en vermenigvuldigen behoudt, en die elke breuk op zijn plaats laat. Zo'n <i>σ</i> stuurt een nulpunt van een veelterm met rationale coëfficiënten naar een nulpunt van dezelfde veelterm, dus naar een geconjugeerde.</p>
+    <p class="en">An <b>automorphism</b> of a field <i>K</i> is an invertible map <i>σ</i> from <i>K</i> to itself that preserves addition and multiplication, and leaves every fraction in place. Such a <i>σ</i> sends a root of a polynomial with rational coefficients to a root of the same polynomial, so to a conjugate.</p><p class="nl"><b>Voorbeeld ℚ(√2).</b> √2 kan alleen naar √2 of naar −√2 gaan. Dus er zijn twee symmetrieën: de identiteit en <i>σ</i>(<i>a</i> + <i>b</i>√2) = <i>a</i> − <i>b</i>√2. Controle dat <i>σ</i> producten behoudt: <i>σ</i>(7 + 5√2) = 7 − 5√2, en <i>σ</i>(3 + 2√2) · <i>σ</i>(1 + √2) = (3 − 2√2)(1 − √2) = 3 − 3√2 − 2√2 + 4 = 7 − 5√2. Gelijk. Deze twee symmetrieën vormen de <b>Galoisgroep</b> Gal(ℚ(√2)/ℚ), een groep van orde 2. Hetzelfde voor ℚ(<i>i</i>): de identiteit en complexe conjugatie.</p>
+    <p class="en"><b>Example ℚ(√2).</b> √2 can only go to √2 or to −√2. So there are two symmetries: the identity and <i>σ</i>(<i>a</i> + <i>b</i>√2) = <i>a</i> − <i>b</i>√2. Check that <i>σ</i> preserves products: <i>σ</i>(7 + 5√2) = 7 − 5√2, and <i>σ</i>(3 + 2√2) · <i>σ</i>(1 + √2) = (3 − 2√2)(1 − √2) = 3 − 3√2 − 2√2 + 4 = 7 − 5√2. Equal. These two symmetries form the <b>Galois group</b> Gal(ℚ(√2)/ℚ), a group of order 2. The same for ℚ(<i>i</i>): the identity and complex conjugation.</p><p class="nl">Niet elk lichaam heeft zoveel symmetrieën als zijn graad. ℚ(∛2) heeft er maar één (de identiteit): de andere twee nulpunten van <i>x</i>³ − 2 zijn niet reëel en zitten dus niet in het lichaam. Lichamen waar alle geconjugeerden binnen blijven, heten <b>Galois</b>; dan is de orde van de groep gelijk aan de graad. Alle kwadratische en cyclotomische lichamen in deze lessen zijn Galois over ℚ, en ook het <i>E</i> uit les 3.1 (een compositum van twee Galois-lichamen).</p>
+    <p class="en">Not every field has as many symmetries as its degree. ℚ(∛2) has only one (the identity): the other two roots of <i>x</i>³ − 2 are not real and so are not in the field. Fields in which all conjugates stay inside are called <b>Galois</b>; then the order of the group equals the degree. All quadratic and cyclotomic fields in these lessons are Galois over ℚ, and so is the <i>E</i> of lesson 3.1 (a compositum of two Galois fields).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">De Galoisgroep van ℚ(ζ₅)</span><span class="en">The Galois group of ℚ(ζ₅)</span></h2>
+    <p class="nl">Uit P3.4: de symmetrieën van ℚ(<i>ζ</i>) met <i>ζ</i> = <i>ζ</i><sub>5</sub> zijn <i>σ</i><sub>1</sub>, <i>σ</i><sub>2</sub>, <i>σ</i><sub>3</sub>, <i>σ</i><sub>4</sub> met <i>σ</i><sub><i>a</i></sub>(<i>ζ</i>) = <i>ζ</i><sup><i>a</i></sup>. Herhaald toepassen van <i>σ</i><sub>2</sub> geeft <i>ζ</i> ↦ <i>ζ</i>² ↦ <i>ζ</i>⁴ ↦ <i>ζ</i>³ ↦ <i>ζ</i>: een cyclus van lengte 4. De groep is dus <b>cyclisch van orde 4</b>, voortgebracht door <i>σ</i><sub>2</sub>, met <i>σ</i><sub>2</sub>² = <i>σ</i><sub>4</sub>.</p>
+    <p class="en">From P3.4: the symmetries of ℚ(<i>ζ</i>) with <i>ζ</i> = <i>ζ</i><sub>5</sub> are <i>σ</i><sub>1</sub>, <i>σ</i><sub>2</sub>, <i>σ</i><sub>3</sub>, <i>σ</i><sub>4</sub> with <i>σ</i><sub><i>a</i></sub>(<i>ζ</i>) = <i>ζ</i><sup><i>a</i></sup>. Applying <i>σ</i><sub>2</sub> repeatedly gives <i>ζ</i> ↦ <i>ζ</i>² ↦ <i>ζ</i>⁴ ↦ <i>ζ</i>³ ↦ <i>ζ</i>: a cycle of length 4. So the group is <b>cyclic of order 4</b>, generated by <i>σ</i><sub>2</sub>, with <i>σ</i><sub>2</sub>² = <i>σ</i><sub>4</sub>.</p><p class="nl">Bijzonder: <i>σ</i><sub>4</sub> stuurt <i>ζ</i> naar <i>ζ</i><sup>−1</sup>, dat is de complexe geconjugeerde. De getallen die <i>σ</i><sub>4</sub> vasthoudt, zijn de reële getallen in het lichaam, bijvoorbeeld <i>ζ</i> + <i>ζ</i><sup>−1</sup> = 2cos 72° = (√5 − 1)/2 ≈ 0,618. Die vormen het lichaam ℚ(√5), een deel van ℚ(<i>ζ</i><sub>5</sub>) van graad 2. Dit is een voorbeeld van de hoofdstelling van de Galois-theorie (standaard): deelgroepen van de Galoisgroep ↔ tussenlichamen.</p>
+    <p class="en">Notably: <i>σ</i><sub>4</sub> sends <i>ζ</i> to <i>ζ</i><sup>−1</sup>, which is the complex conjugate. The numbers fixed by <i>σ</i><sub>4</sub> are the real numbers in the field, for example <i>ζ</i> + <i>ζ</i><sup>−1</sup> = 2cos 72° = (√5 − 1)/2 ≈ 0.618. They form the field ℚ(√5), a degree 2 part of ℚ(<i>ζ</i><sub>5</sub>). This is an example of the fundamental theorem of Galois theory (standard): subgroups of the Galois group ↔ intermediate fields.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Frobenius</span><span class="en">Frobenius</span></h2>
+    <p class="nl">Neem een priemgetal <i>p</i> dat niet vertakt, en een priemideaal <i>𝔭</i> boven <i>p</i>. Reken je modulo <i>𝔭</i>, dan krijg je een eindig lichaam met <i>p</i><sup><i>f</i></sup> elementen. Daarin is 'tot de macht <i>p</i>' een symmetrie. Het <b>Frobenius-element</b> is de unieke symmetrie <i>σ</i> van het grote lichaam met <i>σ</i>(<i>x</i>) ≡ <i>x</i><sup><i>p</i></sup> modulo <i>𝔭</i> voor alle gehele getallen <i>x</i> van het lichaam. (In de commutatieve groepen van deze lessen hangt het niet af van de keuze van <i>𝔭</i>; we schrijven Frob<sub><i>p</i></sub>.) De orde van Frob<sub><i>p</i></sub> is <i>f</i>, en het aantal priemidealen boven <i>p</i> is (orde van de groep) / <i>f</i>.</p>
+    <p class="en">Take a prime <i>p</i> that does not ramify, and a prime ideal <i>𝔭</i> above <i>p</i>. If you calculate modulo <i>𝔭</i> you get a finite field with <i>p</i><sup><i>f</i></sup> elements. In it, 'raise to the power <i>p</i>' is a symmetry. The <b>Frobenius element</b> is the unique symmetry <i>σ</i> of the big field with <i>σ</i>(<i>x</i>) ≡ <i>x</i><sup><i>p</i></sup> modulo <i>𝔭</i> for all integers <i>x</i> of the field. (In the commutative groups of these lessons it does not depend on the choice of <i>𝔭</i>; we write Frob<sub><i>p</i></sub>.) The order of Frob<sub><i>p</i></sub> is <i>f</i>, and the number of prime ideals above <i>p</i> is (order of the group) / <i>f</i>.</p><p class="nl"><b>In ℚ(<i>i</i>):</b> <i>p</i> = 3 geeft <i>i</i>³ = −<i>i</i>: Frob<sub>3</sub> is de conjugatie, orde 2, dus 3 blijft priem (één priemideaal). <i>p</i> = 5 geeft <i>i</i>⁵ = <i>i</i>: Frob<sub>5</sub> is de identiteit, orde 1, dus 5 splitst in twee. <b>In ℚ(√2):</b> <i>p</i> = 3 geeft (√2)³ = 2√2 ≡ −√2 modulo 3 (want 2 ≡ −1): Frob<sub>3</sub> verwisselt √2 en −√2, dus 3 blijft priem. <i>p</i> = 7 geeft (√2)<sup>7</sup> = 8√2 ≡ √2 modulo 7: Frob<sub>7</sub> is de identiteit, dus 7 splitst. Dat klopt met P3.3.</p>
+    <p class="en"><b>In ℚ(<i>i</i>):</b> <i>p</i> = 3 gives <i>i</i>³ = −<i>i</i>: Frob<sub>3</sub> is conjugation, order 2, so 3 stays prime (one prime ideal). <i>p</i> = 5 gives <i>i</i>⁵ = <i>i</i>: Frob<sub>5</sub> is the identity, order 1, so 5 splits into two. <b>In ℚ(√2):</b> <i>p</i> = 3 gives (√2)³ = 2√2 ≡ −√2 modulo 3 (since 2 ≡ −1): Frob<sub>3</sub> swaps √2 and −√2, so 3 stays prime. <i>p</i> = 7 gives (√2)<sup>7</sup> = 8√2 ≡ √2 modulo 7: Frob<sub>7</sub> is the identity, so 7 splits. That matches P3.3.</p><p class="nl"><b>In ℚ(<i>ζ</i><sub><i>N</i></sub>), met <i>p</i> niet een deler van <i>N</i>:</b> Frob<sub><i>p</i></sub> = <i>σ</i><sub><i>p</i></sub>, 'vermenigvuldigen met <i>p</i>' in (ℤ/<i>N</i>)<sup>×</sup>. Reden: Frob<sub><i>p</i></sub>(<i>ζ</i>) ≡ <i>ζ</i><sup><i>p</i></sup> modulo <i>𝔭</i>, en verschillende machten van <i>ζ</i> blijven modulo <i>𝔭</i> verschillend, dus Frob<sub><i>p</i></sub>(<i>ζ</i>) = <i>ζ</i><sup><i>p</i></sup>. De orde <i>f</i> is dus de orde van <i>p</i> modulo <i>N</i>. Voor <i>N</i> = 5 (nagerekend door 1 + <i>x</i> + <i>x</i>² + <i>x</i>³ + <i>x</i>⁴ modulo <i>p</i> te ontbinden):</p>
+    <p class="en"><b>In ℚ(<i>ζ</i><sub><i>N</i></sub>), with <i>p</i> not a divisor of <i>N</i>:</b> Frob<sub><i>p</i></sub> = <i>σ</i><sub><i>p</i></sub>, 'multiplication by <i>p</i>' in (ℤ/<i>N</i>)<sup>×</sup>. Reason: Frob<sub><i>p</i></sub>(<i>ζ</i>) ≡ <i>ζ</i><sup><i>p</i></sup> modulo <i>𝔭</i>, and different powers of <i>ζ</i> stay different modulo <i>𝔭</i>, so Frob<sub><i>p</i></sub>(<i>ζ</i>) = <i>ζ</i><sup><i>p</i></sup>. So the order <i>f</i> is the order of <i>p</i> modulo <i>N</i>. For <i>N</i> = 5 (checked by factoring 1 + <i>x</i> + <i>x</i>² + <i>x</i>³ + <i>x</i>⁴ modulo <i>p</i>):</p><table class="nice"><tr><th><i>p</i></th><th><i>p</i> mod 5</th><th>Frob<sub><i>p</i></sub></th><th><i>f</i></th><th><span class="nl">priemidealen boven p</span><span class="en">prime ideals above p</span></th><th><span class="nl">factoren van de veelterm mod p</span><span class="en">factors of the polynomial mod p</span></th></tr>
+<tr><td>2</td><td>2</td><td><i>σ</i><sub>2</sub></td><td>4</td><td>1</td><td><span class="nl">één van graad 4</span><span class="en">one of degree 4</span></td></tr>
+<tr><td>3</td><td>3</td><td><i>σ</i><sub>3</sub></td><td>4</td><td>1</td><td><span class="nl">één van graad 4</span><span class="en">one of degree 4</span></td></tr>
+<tr><td>11</td><td>1</td><td><i>σ</i><sub>1</sub> (id)</td><td>1</td><td>4</td><td><span class="nl">vier van graad 1</span><span class="en">four of degree 1</span></td></tr>
+<tr><td>19</td><td>4</td><td><i>σ</i><sub>4</sub></td><td>2</td><td>2</td><td><span class="nl">twee van graad 2</span><span class="en">two of degree 2</span></td></tr></table><p class="nl">Probeer andere <i>N</i> en <i>p</i> in de widget.</p>
+    <p class="en">Try other <i>N</i> and <i>p</i> in the widget.</p><div class="figure"><div class="controls"><label><i>N</i> <input type="number" id="fn" value="5" min="3" max="60" style="width:80px"></label>
+<label><i>p</i> <input type="number" id="fp" value="19" min="2" max="1000" style="width:80px"></label><button onclick="fro()"><span class="nl">Bereken</span><span class="en">Compute</span></button></div>
+<div id="fout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Karakters van de Galoisgroep</span><span class="en">Characters of the Galois group</span></h2>
+    <p class="nl">Een <b>karakter</b> van de Galoisgroep is een afbeelding <i>χ</i> van de groep naar de complexe getallen ongelijk aan 0 die producten behoudt. Voor ℚ(<i>ζ</i><sub><i>N</i></sub>) is de groep (ℤ/<i>N</i>)<sup>×</sup>, en een karakter ervan is precies een <b>Dirichlet-karakter</b> modulo <i>N</i> uit P2. Zo is het karakter modulo 4 het karakter van Gal(ℚ(<i>i</i>)/ℚ): +1 op de identiteit, −1 op de conjugatie. Voor een priemgetal <i>p</i> dat <i>N</i> niet deelt, geldt <i>χ</i>(<i>p</i>) = <i>χ</i>(Frob<sub><i>p</i></sub>).</p>
+    <p class="en">A <b>character</b> of the Galois group is a map <i>χ</i> from the group to the nonzero complex numbers that preserves products. For ℚ(<i>ζ</i><sub><i>N</i></sub>) the group is (ℤ/<i>N</i>)<sup>×</sup>, and a character of it is exactly a <b>Dirichlet character</b> modulo <i>N</i> from P2. So the character modulo 4 is the character of Gal(ℚ(<i>i</i>)/ℚ): +1 on the identity, −1 on conjugation. For a prime <i>p</i> that does not divide <i>N</i>, <i>χ</i>(<i>p</i>) = <i>χ</i>(Frob<sub><i>p</i></sub>).</p><p class="nl">Daarom kun je het Euler-product van <i>L</i>(<i>s</i>, <i>χ</i>) (zie <a href="p2-3.html">P2.3</a>) ook schrijven als ∏ (1 − <i>χ</i>(Frob<sub><i>p</i></sub>) <i>p</i><sup>−<i>s</i></sup>)<sup>−1</sup> over de priemgetallen <i>p</i> die <i>N</i> niet delen. Hetzelfde geldt voor het kwadratische karakter van <i>K</i> = ℚ(√−<i>d</i>): +1 voor splitsende priemgetallen (Frobenius is de identiteit), −1 voor inerte (Frobenius is de conjugatie). Dat karakter is een Dirichlet-karakter omdat ℚ(√<i>D</i>) in ℚ(<i>ζ</i><sub>|<i>D</i>|</sub>) zit (standaard; zie het voorbeeld ℚ(√−7) ⊂ ℚ(<i>ζ</i><sub>7</sub>) in P3.4).</p>
+    <p class="en">That is why you can also write the Euler product of <i>L</i>(<i>s</i>, <i>χ</i>) (see <a href="p2-3.html">P2.3</a>) as ∏ (1 − <i>χ</i>(Frob<sub><i>p</i></sub>) <i>p</i><sup>−<i>s</i></sup>)<sup>−1</sup> over the primes <i>p</i> that do not divide <i>N</i>. The same holds for the quadratic character of <i>K</i> = ℚ(√−<i>d</i>): +1 for splitting primes (Frobenius is the identity), −1 for inert ones (Frobenius is the conjugation). That character is a Dirichlet character because ℚ(√<i>D</i>) lies in ℚ(<i>ζ</i><sub>|<i>D</i>|</sub>) (standard; see the example ℚ(√−7) ⊂ ℚ(<i>ζ</i><sub>7</sub>) in P3.4).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Galois-representaties, in één alinea</span><span class="en">Galois representations, in one paragraph</span></h2>
+    <p class="nl">Een karakter geeft bij elke symmetrie één getal. Een <b>Galois-representatie</b> doet hetzelfde met een vierkante matrix: bij elke symmetrie hoort een matrix, zo dat twee symmetrieën na elkaar overeenkomen met het vermenigvuldigen van hun matrices. Een karakter is dus een representatie met 1 × 1-matrices. Bij een priemgetal <i>p</i> kijkt men dan vooral naar de matrix van Frob<sub><i>p</i></sub> (precies: haar spoor en determinant), net zoals hier <i>χ</i>(Frob<sub><i>p</i></sub>) het enige is dat telt. Waar zulke matrices vandaan komen, en hoe de bron ze gebruikt, hoort niet in deze les; dat begint in <a href="l4-4.html">les 4.4</a>. Ik leg het hier met opzet niet verder uit.</p>
+    <p class="en">A character gives one number for each symmetry. A <b>Galois representation</b> does the same with a square matrix: each symmetry gets a matrix, such that doing two symmetries one after another corresponds to multiplying their matrices. So a character is a representation with 1 × 1 matrices. At a prime <i>p</i> one then looks mostly at the matrix of Frob<sub><i>p</i></sub> (precisely: its trace and determinant), just as here <i>χ</i>(Frob<sub><i>p</i></sub>) is the only thing that counts. Where such matrices come from, and how the source uses them, does not belong in this lesson; that starts in <a href="l4-4.html">lesson 4.4</a>. I deliberately do not explain it further here.</p><div class="callout"><div class="title"><span class="nl">Voor les 3.1 en verder</span><span class="en">For lesson 3.1 and beyond</span></div><p class="nl">Wat je moet onthouden: een lichaam heeft symmetrieën (de Galoisgroep); bij elk niet-vertakt priemgetal hoort één bijzondere symmetrie (Frobenius); voor cyclotomische lichamen is dat 'vermenigvuldigen met <i>p</i>'; en Dirichlet-karakters zijn de eendimensionale representaties van die groep.</p>
+    <p class="en">What to remember: a field has symmetries (the Galois group); each unramified prime has one special symmetry (Frobenius); for cyclotomic fields that is 'multiplication by <i>p</i>'; and Dirichlet characters are the one-dimensional representations of that group.</p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat is de Galoisgroep van ℚ(ζ₅) over ℚ?</span><span class="en">What is the Galois group of ℚ(ζ₅) over ℚ?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">een groep van orde 5</span><span class="en">a group of order 5</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">cyclisch van orde 4</span><span class="en">cyclic of order 4</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">de groep van orde 2</span><span class="en">the group of order 2</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat is Frob₁₁ in ℚ(ζ₅)?</span><span class="en">What is Frob₁₁ in ℚ(ζ₅)?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">de identiteit, want 11 ≡ 1 mod 5</span><span class="en">the identity, because 11 ≡ 1 mod 5</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">σ₂, want 11 is oneven</span><span class="en">σ₂, because 11 is odd</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">niet gedefinieerd</span><span class="en">not defined</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat doet het Frobenius-element bij een priemgetal p ongeveer?</span><span class="en">Roughly what does the Frobenius element at a prime p do?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">het vermenigvuldigt alles met p</span><span class="en">it multiplies everything by p</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">het deelt alles door p</span><span class="en">it divides everything by p</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">het werkt als x ↦ x^p modulo een priemideaal boven p</span><span class="en">it acts as x ↦ x^p modulo a prime ideal above p</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p3-4.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p3-6.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,k){var s=x.toFixed(k);return T(s.replace('.',','),s);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function num(id,def,lo,hi){var v=Math.round(+document.getElementById(id).value);if(isNaN(v))v=def;if(v<lo)v=lo;if(v>hi)v=hi;return v;}
+function isP(n){if(n<2)return false;for(var i=2;i*i<=n;i++)if(n%i===0)return false;return true;}
+function fro(){var n=num('fn',5,3,60),p=num('fp',19,2,1000),o=document.getElementById('fout');
+if(!isP(p)){o.innerHTML='<p>'+T('p moet een priemgetal zijn.','p must be a prime.')+'</p>';return;}
+if(n%p===0){o.innerHTML='<p>'+T('p deelt N: dit priemgetal vertakt in dit lichaam, dus er is geen Frobenius-element in deze zin.','p divides N: this prime ramifies in this field, so there is no Frobenius element in this sense.')+'</p>';return;}
+var phi=0,a;for(a=1;a<n;a++)if(gcd(a,n)===1)phi++;
+var r=p%n,x=r,f=1;while(x!==1){x=(x*r)%n;f++;}
+var g=phi/f;
+o.innerHTML='<table class="nice"><tr><td>p mod N</td><td><b>'+r+'</b></td></tr>'
++'<tr><td>Frob<sub>p</sub></td><td>σ<sub>'+r+'</sub>: ζ ↦ ζ<sup>'+r+'</sup></td></tr>'
++'<tr><td>f = '+T('orde van p modulo N','order of p modulo N')+'</td><td><b>'+f+'</b></td></tr>'
++'<tr><td>φ(N)</td><td>'+phi+'</td></tr>'
++'<tr><td>'+T('priemidealen boven p','prime ideals above p')+'</td><td><b>'+g+'</b> '+T('(elk met f = ','(each with f = ')+f+')</td></tr>'
++'<tr><td>'+T('veelterm Φ','polynomial Φ')+'<sub>N</sub> mod p</td><td>'+g+' '+T('factoren van graad ','factors of degree ')+f+'</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',fro);
+</script>
+</body>
+</html>

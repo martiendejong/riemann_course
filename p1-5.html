@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P1.5 · Wat de hypothese zegt en waarom ze de priemgetallen stuurt</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P1.5</b></div>
+    <h1 class="nl">Wat de hypothese zegt en waarom ze de priemgetallen stuurt</h1><h1 class="en">What the hypothesis says and why it steers the primes</h1>
+    <p class="lead nl">De uitspraak, de golfjes van de nulpunten, en waarom reëel deel ½ een fout van ongeveer √x geeft.</p><p class="lead en">The statement, the waves of the zeros, and why real part ½ gives an error of about √x.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De uitspraak</span><span class="en">The statement</span></h2>
+    <p class="nl">De <b>Riemann-hypothese</b> (RH) zegt: <b>elk niet-triviaal nulpunt van de zèta-functie heeft reëel deel precies ½</b>. Met andere woorden: alle nulpunten in de kritieke strook 0 &lt; reëel deel &lt; 1 liggen op de ene lijn ½ + <i>it</i> (les <a href='p1-4.html'>P1.4</a>). De eerste zeven, ½ + 14,134725<i>i</i> en zo verder, doen dat al. De vraag is of het voor <b>alle</b> geldt, oneindig veel.</p>
+    <p class="en">The <b>Riemann hypothesis</b> (RH) says: <b>every nontrivial zero of the zeta function has real part exactly ½</b>. In other words: all zeros in the critical strip 0 &lt; real part &lt; 1 lie on the one line ½ + <i>it</i> (lesson <a href='p1-4.html'>P1.4</a>). The first seven, ½ + 14.134725<i>i</i> and so on, already do. The question is whether it holds for <b>all</b> of them, infinitely many.</p><p class="nl">Door de spiegel uit P1.4 is dit gelijk aan: <i>er is geen nulpunt met reëel deel groter dan ½</i>. Dat is de vorm waarin het in de Lean-cursus terugkomt (les <a href='l1-2.html'>1.2</a>).</p>
+    <p class="en">Because of the mirror from P1.4 this equals: <i>there is no zero with real part greater than ½</i>. That is the form in which it returns in the Lean course (lesson <a href='l1-2.html'>1.2</a>).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Hoe de nulpunten de priemgetallen sturen</span><span class="en">How the zeros steer the primes</span></h2>
+    <p class="nl">Tel de priemgetallen met een gewicht: elke priemmacht <i>p</i><sup><i>k</i></sup> ≤ <i>x</i> telt mee met ln <i>p</i>. Dit totaal heet <b>ψ(<i>x</i>)</b> (de functie van Chebyshev). Het volgt π(<i>x</i>) nauw: ψ(<i>x</i>) is ongeveer <i>x</i>, de priemgetalstelling in een andere vorm. Riemann ontdekte, en von Mangoldt bewees, een exacte formule (voor <i>x</i> die geen priemmacht is):</p>
+    <p class="en">Count the primes with a weight: every prime power <i>p</i><sup><i>k</i></sup> ≤ <i>x</i> counts with ln <i>p</i>. This total is called <b>ψ(<i>x</i>)</b> (Chebyshev's function). It follows π(<i>x</i>) closely: ψ(<i>x</i>) is about <i>x</i>, the prime number theorem in another form. Riemann discovered, and von Mangoldt proved, an exact formula (for <i>x</i> that is not a prime power):</p><p class="nl"><b>ψ(<i>x</i>) = <i>x</i> − Σ<sub>ρ</sub> <i>x</i><sup>ρ</sup>/ρ − ln(2π) − ½ ln(1 − <i>x</i><sup>−2</sup>)</b>, waarbij ρ alle niet-triviale nulpunten doorloopt (een nulpunt en zijn geconjugeerde als paar, op volgorde van grootte).</p>
+    <p class="en"><b>ψ(<i>x</i>) = <i>x</i> − Σ<sub>ρ</sub> <i>x</i><sup>ρ</sup>/ρ − ln(2π) − ½ ln(1 − <i>x</i><sup>−2</sup>)</b>, where ρ runs over all nontrivial zeros (a zero and its conjugate as a pair, in order of size).</p><p class="nl">In woorden: het hoofdgedeelte is <i>x</i>. Daarbovenop komt van <b>elk nulpunt een golfje</b>. Schrijf ρ = ½ + <i>i</i>γ. Dan is <i>x</i><sup>ρ</sup> = √<i>x</i> · e<sup><i>i</i>γ ln <i>x</i></sup>: een draaiende factor met absolute waarde √<i>x</i> (P1.2). Het paar ρ en geconjugeerde geeft 2√<i>x</i> · cos(γ ln <i>x</i> − hoek van ρ) / |ρ|, een golf in ln <i>x</i> met 'toonhoogte' γ. De priemgetallen klinken dus als een akkoord, waarvan de tonen de nulpunten zijn (denk aan de vergelijking in <a href='l1-3.html'>les 1.3</a>). De twee laatste termen zijn kleine correcties.</p>
+    <p class="en">In words: the main part is <i>x</i>. On top of that comes <b>a small wave from every zero</b>. Write ρ = ½ + <i>i</i>γ. Then <i>x</i><sup>ρ</sup> = √<i>x</i> · e<sup><i>i</i>γ ln <i>x</i></sup>: a rotating factor with absolute value √<i>x</i> (P1.2). The pair ρ and its conjugate gives 2√<i>x</i> · cos(γ ln <i>x</i> − angle of ρ) / |ρ|, a wave in ln <i>x</i> with 'pitch' γ. So the primes sound like a chord whose tones are the zeros (think of the comparison in <a href='l1-3.html'>lesson 1.3</a>). The last two terms are small corrections.</p><p class="nl">Uitgerekend voor <i>x</i> = 93: de echte ψ(93) = 89,4706. De formule met de eerste <i>k</i> nulpunten (en hun geconjugeerden):</p>
+    <p class="en">Worked out for <i>x</i> = 93: the true ψ(93) = 89.4706. The formula with the first <i>k</i> zeros (and their conjugates):</p><table class="nice"><tr><td><i>k</i></td><td>0</td><td>1</td><td>5</td><td>10</td><td>30</td><td>100</td></tr>
+<tr><td><span class="nl">formule</span><span class="en">formula</span></td><td><span class="nl">91,1622</span><span class="en">91.1622</span></td><td><span class="nl">89,8595</span><span class="en">89.8595</span></td><td><span class="nl">89,6184</span><span class="en">89.6184</span></td><td><span class="nl">89,3992</span><span class="en">89.3992</span></td><td><span class="nl">89,0818</span><span class="en">89.0818</span></td><td><span class="nl">89,5149</span><span class="en">89.5149</span></td></tr></table><p class="nl">Met <i>k</i> = 0 zit je er 1,69 naast; met meer nulpunten komt de formule dichterbij, maar niet netjes stap voor stap (bij <i>k</i> = 30 is de fout 0,39, bij <i>k</i> = 10 slechts 0,07). Dat is normaal: ψ is een trapfunctie met sprongen, en golven benaderen sprongen langzaam. Probeer het zelf met de eerste 30 nulpunten:</p>
+    <p class="en">With <i>k</i> = 0 you are off by 1.69; with more zeros the formula comes closer, but not neatly step by step (at <i>k</i> = 30 the error is 0.39, at <i>k</i> = 10 only 0.07). That is normal: ψ is a step function with jumps, and waves approximate jumps slowly. Try it yourself with the first 30 zeros:</p><div class="figure"><div class="controls">
+<label>x <input type="range" id="fx" min="20" max="120" step="0.5" value="93" oninput="ex()"> <b id="fxv"></b></label>
+<label>k <input type="range" id="fk" min="0" max="30" step="1" value="5" oninput="ex()"> <b id="fkv"></b></label></div>
+<div id="fout"></div></div><p class="nl">Zet <i>x</i> op een priemgetal of priemmacht (bijvoorbeeld 97): daar springt ψ, en de formule geeft het midden van de sprong. De widget houdt daar rekening mee.</p>
+    <p class="en">Set <i>x</i> to a prime or prime power (for example 97): ψ jumps there, and the formula gives the middle of the jump. The widget accounts for that.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Waarom reëel deel ½ een fout van ongeveer √x betekent</span><span class="en">Why real part ½ means an error of about √x</span></h2>
+    <p class="nl">Ieder golfje heeft grootte <i>x</i><sup>β</sup>/|ρ|, waarbij β het reële deel van het nulpunt is, want |<i>x</i><sup>ρ</sup>| = <i>x</i><sup>β</sup> (P1.2). Staan alle nulpunten op β = ½, dan is elk golfje hoogstens √<i>x</i> / |ρ|. Opgeteld over alle nulpunten geeft dat een fout van ongeveer √<i>x</i> (met logaritmische factoren). Precies: onder RH geldt ψ(<i>x</i>) − <i>x</i> = O(√<i>x</i> · (ln <i>x</i>)<sup>2</sup>), een bekende stelling die aan von Koch wordt toegeschreven. Gelijkwaardig: RH is waar precies dan als voor elke ε &gt; 0 de fout π(<i>x</i>) − Li(<i>x</i>) hoogstens ongeveer <i>x</i><sup>½+ε</sup> is.</p>
+    <p class="en">Each wave has size <i>x</i><sup>β</sup>/|ρ|, where β is the real part of the zero, since |<i>x</i><sup>ρ</sup>| = <i>x</i><sup>β</sup> (P1.2). If all zeros have β = ½, each wave is at most √<i>x</i> / |ρ|. Added over all zeros this gives an error of about √<i>x</i> (with logarithmic factors). Precisely: under RH, ψ(<i>x</i>) − <i>x</i> = O(√<i>x</i> · (ln <i>x</i>)<sup>2</sup>), a well-known theorem attributed to von Koch. Equivalently: RH is true exactly when for every ε &gt; 0 the error π(<i>x</i>) − Li(<i>x</i>) is at most about <i>x</i><sup>½+ε</sup>.</p><p class="nl">Vergelijk met de cijfers uit P1.1: bij <i>x</i> = 1 000 000 is π(<i>x</i>) − Li(<i>x</i>) ≈ −128,5, en √<i>x</i> = 1 000. Voor ψ is de fout bij <i>x</i> = 1 000 000 ongeveer −413 (nagerekend), dus ongeveer 0,41 · √<i>x</i>. De grens √<i>x</i> · ln <i>x</i> ≈ 13 816 is ruim.</p>
+    <p class="en">Compare with the numbers from P1.1: at <i>x</i> = 1,000,000, π(<i>x</i>) − Li(<i>x</i>) ≈ −128.5, and √<i>x</i> = 1,000. For ψ the error at <i>x</i> = 1,000,000 is about −413 (recomputed), so about 0.41 · √<i>x</i>. The bound √<i>x</i> · ln <i>x</i> ≈ 13,816 is generous.</p><p class="nl">Wat als er een nulpunt met β = 0,6 was? Dan zou dat golfje van grootte <i>x</i><sup>0,6</sup> zijn (bij <i>x</i> = 10<sup>6</sup>: 3 981, tegen √<i>x</i> = 1 000). Het is een klassieke stelling dat de fout dan voor willekeurig grote <i>x</i> minstens ongeveer <i>x</i><sup>0,6−ε</sup> wordt, voor elke ε &gt; 0. Eén nulpunt naast de lijn zou de priemgetallen dus aantoonbaar onregelmatiger maken dan RH toestaat. Dat is waarom de lijn ½ zo belangrijk is.</p>
+    <p class="en">What if there were a zero with β = 0.6? Then that wave would have size <i>x</i><sup>0.6</sup> (at <i>x</i> = 10<sup>6</sup>: 3,981, versus √<i>x</i> = 1,000). It is a classical theorem that the error would then, for arbitrarily large <i>x</i>, become at least about <i>x</i><sup>0.6−ε</sup>, for every ε &gt; 0. So a single zero off the line would provably make the primes more irregular than RH allows. That is why the line ½ is so important.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Wat is bekend</span><span class="en">What is known</span></h2>
+    <p class="nl">Eerst wat bewezen is. Er zijn geen nulpunten op of rechts van de lijn reëel deel = 1. Hardy bewees dat oneindig veel nulpunten op de lijn ½ liggen; later is bewezen dat een positief deel van alle nulpunten op de lijn ligt, en volgens Conrey ruim twee vijfde. Maar niet bewezen is dat ze <b>allemaal</b> op de lijn liggen.</p>
+    <p class="en">First what is proved. There are no zeros on or right of the line real part = 1. Hardy proved that infinitely many zeros lie on the line ½; later it was proved that a positive fraction of all zeros lies on the line, and Conrey showed more than two fifths. But it is not proved that they <b>all</b> lie on the line.</p><p class="nl">Dan wat gemeld is over rekenwerk. Volgens Platt en Trudgian (Bulletin of the London Mathematical Society, 2021, met intervalrekenen) liggen alle niet-triviale nulpunten met imaginair deel tot ongeveer 3 · 10<sup>12</sup> op de lijn, ruim 10<sup>13</sup> nulpunten, een controle die een eerdere grote berekening van Gourdon bevestigt. Ik heb dit niet zelf kunnen narekenen; het is een gemeld resultaat uit hun artikel.</p>
+    <p class="en">Then what is reported about computation. According to Platt and Trudgian (Bulletin of the London Mathematical Society, 2021, using interval arithmetic) all nontrivial zeros with imaginary part up to about 3 · 10<sup>12</sup> lie on the line, more than 10<sup>13</sup> zeros, a check that confirms an earlier large computation by Gourdon. I could not recompute this myself; it is a reported result from their paper.</p><p class="nl">Dat is sterk bewijs dat RH waar is, maar geen bewijs: een eindige controle sluit niet uit dat een nulpunt buiten de lijn op nog grotere hoogte zit. Bij het getal 10<sup>6</sup> in P1.1 gold hetzelfde: een patroon dat zo lang klopt, kan daarna nog breken.</p>
+    <p class="en">That is strong evidence that RH is true, but not a proof: a finite check does not rule out a zero off the line at an even greater height. The same held for the number 10<sup>6</sup> in P1.1: a pattern that holds that long may still break afterwards.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Verder: andere L-functies en het Lean-bewijs</span><span class="en">Further: other L-functions and the Lean proof</span></h2>
+    <p class="nl">Het Euler-product werkt ook voor varianten. Vervang elke term 1/<i>n</i><sup><i>s</i></sup> door χ(<i>n</i>)/<i>n</i><sup><i>s</i></sup>, waarbij χ een 'teken' is: een regel die elk getal een gewicht geeft op grond van zijn rest bij deling door een vast getal <i>m</i>. Je krijgt een <b>Dirichlet-L-functie</b> <i>L</i>(<i>s</i>, χ). Daarmee tel je priemgetallen in een restklasse, bijvoorbeeld de priemgetallen die op 3 eindigen. De <b>gegeneraliseerde Riemann-hypothese</b> (GRH) zegt hetzelfde over de nulpunten van al die functies. Restklassen en tekens leg ik uit in het volgende blok: <a href='p2-1.html'>les P2.1</a>.</p>
+    <p class="en">The Euler product also works for variants. Replace each term 1/<i>n</i><sup><i>s</i></sup> by χ(<i>n</i>)/<i>n</i><sup><i>s</i></sup>, where χ is a 'character': a rule that gives every number a weight based on its remainder on division by a fixed number <i>m</i>. You get a <b>Dirichlet L-function</b> <i>L</i>(<i>s</i>, χ). With these you count primes in a residue class, for example the primes ending in 3. The <b>generalised Riemann hypothesis</b> (GRH) says the same about the zeros of all those functions. Remainders and characters are explained in the next block: <a href='p2-1.html'>lesson P2.1</a>.</p><p class="nl">Hier eindigt de voorbereiding. De cursus zelf gaat over een recent gemeld Lean-bewijs van RH en van GRH: <a href='l1-1.html'>het Lean-bewijs begint hier, in les 1.1</a>. Zoals die les eerlijk zegt, is dat bewijs nog niet door vakgenoten beoordeeld. Hoe het idee 'een kleine fout in het priemtelwerk laat geen nulpunt toe' wordt omgezet in een argument, zie je in <a href='l1-3.html'>les 1.3</a>: dat is de omgekeerde richting van wat je hier zag.</p>
+    <p class="en">This is where the preparation ends. The course itself is about a recently reported Lean proof of RH and of GRH: <a href='l1-1.html'>the Lean proof begins here, in lesson 1.1</a>. As that lesson honestly says, the proof has not yet been refereed. How the idea 'a small error in the prime count leaves no room for a zero' is turned into an argument you see in <a href='l1-3.html'>lesson 1.3</a>: that is the reverse direction of what you saw here.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Wat zegt de Riemann-hypothese?</span><span class="en">What does the Riemann hypothesis say?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">de zèta-functie heeft geen nulpunten</span><span class="en">the zeta function has no zeros</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">alle nulpunten zijn reëel</span><span class="en">all zeros are real</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">elk niet-triviaal nulpunt heeft reëel deel ½</span><span class="en">every nontrivial zero has real part ½</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat levert één nulpunt ρ = β + iγ op in de formule voor ψ(x)?</span><span class="en">What does one zero ρ = β + iγ contribute to the formula for ψ(x)?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">een golfje van grootte ongeveer x^β</span><span class="en">a wave of size about x^β</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">een vaste constante</span><span class="en">a fixed constant</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">niets, alleen priemgetallen tellen mee</span><span class="en">nothing, only primes count</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Zijn de nulpunten die tot nu toe gecontroleerd zijn een bewijs van RH?</span><span class="en">Are the zeros checked so far a proof of RH?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">ja, na zoveel nulpunten staat het vast</span><span class="en">yes, after so many zeros it is settled</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">nee, een eindige controle sluit een nulpunt op grotere hoogte niet uit</span><span class="en">no, a finite check does not rule out a zero at greater height</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">ja, maar alleen met Lean</span><span class="en">yes, but only with Lean</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p1-4.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p2-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,d){var s=x.toFixed(d);return T(s.replace('.',','),s);}
+var ZR=[14.134725142,21.022039639,25.01085758,30.424876126,32.935061588,37.586178159,40.918719012,43.327073281,48.005150881,49.773832478,52.970321478,56.446247697,59.347044003,60.831778525,65.112544048,67.079810529,69.546401711,72.067157674,75.704690699,77.144840069,79.33737502,82.910380854,84.735492981,87.425274613,88.809111208,92.491899271,94.651344041,95.870634228,98.831194218,101.317851006];
+function psi(x){var s=0,p,q,i,n,pr;
+for(n=2;n<=x;n++){pr=true;for(i=2;i*i<=n;i++)if(n%i==0){pr=false;break;}
+if(!pr)continue;q=n;while(q<=x){s+=Math.log(n)*(q==x?0.5:1);q*=n;}}
+return s;}
+function approx(x,k){var s=x-Math.log(2*Math.PI)-0.5*Math.log(1-1/(x*x)),j,g,lx=Math.log(x),m=Math.sqrt(x);
+for(j=0;j<k;j++){g=ZR[j];
+// x^rho/rho with rho=1/2+i g : sqrt(x)*(cos(g lx)+i sin(g lx))/(1/2+i g)
+var c=Math.cos(g*lx),sn=Math.sin(g*lx),q=0.25+g*g,re=m*(c*0.5+sn*g)/q;
+s-=2*re;}
+return s;}
+function ex(){var x=parseFloat(document.getElementById('fx').value),k=parseInt(document.getElementById('fk').value,10);
+var ps=psi(x),ap=approx(x,k);
+document.getElementById('fxv').innerHTML=F(x,1);document.getElementById('fkv').innerHTML=k;
+document.getElementById('fout').innerHTML='<table class="nice">'
++'<tr><td>&psi;(x)</td><td><b>'+F(ps,4)+'</b></td></tr>'
++'<tr><td>'+T('formule met k nulpunten','formula with k zeros')+'</td><td><b>'+F(ap,4)+'</b></td></tr>'
++'<tr><td>'+T('verschil','difference')+'</td><td>'+F(ap-ps,4)+'</td></tr>'
++'<tr><td>x</td><td>'+F(x,1)+'</td></tr></table>';}
+document.addEventListener('DOMContentLoaded',ex);
+</script>
+</body>
+</html>

@@ -60,7 +60,7 @@ def build(N, P, subject, quiz, page, PIN, GH, RR):
          [("een axioma", "an axiom"), ("een lemma met een eigen Lean-bewijs, dat wij niet gevolgd hebben", "a lemma with its own Lean proof, which we did not follow"), ("een aanname van New.grh", "a hypothesis of New.grh")]),
         ("Welke schakels blijven zwarte dozen?", "Which links remain black boxes?", "a",
          [("de zware lemma's onder de top en de stellingen A, B en C", "the heavy lemmas under the top and theorems A, B and C"), ("alleen de eindstelling", "only the final theorem"), ("geen enkele", "none")])])
-    L["l8-6"] = page("8.6", "l8-5.html", None,
+    L["l8-6"] = page("8.6", "l8-5.html", "l9-1.html",
         ("De hele top in één blik", "The whole top at a glance"),
         ("Alle schakels van de top op een rij, met per schakel hoe diep die gevolgd is en wat een menselijke lezer nog moet doen.", "All links of the top in a row, with for each how deeply it was followed and what a human reader still has to do."),
         b, "", end=("Einde van blok 8", "End of block 8"), status=status)

@@ -82,7 +82,7 @@ o.innerHTML='<table class="nice">'
 +'<tr><td><span class="nl">kleinste daling van de teller per stap</span><span class="en">smallest drop of the meter per step</span></td><td>'+(k?minDrop.toFixed(1):'\\u2013')+' \\u2265 dim V = '+n+' '+(k&&minDrop>=n-1e-9?'\\u2713':(k?'\\u2717':''))+'</td></tr>'
 +'<tr><td><span class="nl">gevuld deel aan het eind</span><span class="en">filled share at the end</span></td><td>'+(100*(1-q/D)).toFixed(2)+' % \\u2265 '+(100*(1-4*eta)).toFixed(2)+' % '+(q<=4*D*eta+1e-9?'\\u2713':'\\u2717')+'</td></tr></table>';}
 document.addEventListener('DOMContentLoaded',pot);"""
-    L["l7-1"] = page("7.1", "l6-4.html", "l7-2.html",
+    L["l7-1"] = page("7.1", "l6-6.html", "l7-2.html",
         ("Stelling B: weinig verschuivingen volstaan", "Theorem B: few translates suffice"),
         ("Het stuk lineaire algebra onder stelling B, helemaal gevolgd: een teller die bij elke verschuiving zakt.", "The piece of linear algebra under theorem B, followed in full: a meter that drops with every translate."),
         b, js, end=("Volgende: de slotzet van stelling C", "Next: the final move of theorem C"), status=status)

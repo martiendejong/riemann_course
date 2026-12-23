@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P2.4 · Priemgetallen in restklassen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P2.4</b></div>
+    <h1 class="nl">Priemgetallen in restklassen</h1><h1 class="en">Primes in residue classes</h1>
+    <p class="lead nl">De stelling van Dirichlet, hoe karakters één klasse uit de priemgetallen filteren, en waarom L(1, χ) ≠ 0 het hart is.</p><p class="lead en">Dirichlet's theorem, how characters filter one class out of the primes, and why L(1, χ) ≠ 0 is the heart.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">De vraag en de stelling van Dirichlet</span><span class="en">The question and Dirichlet's theorem</span></h2>
+    <p class="nl">Priemgetallen die 1 zijn modulo 4: 5, 13, 17, 29, 37, 41, 53, 61, …. Priemgetallen die 3 zijn modulo 4: 3, 7, 11, 19, 23, 31, 43, 47, 59, …. Houden beide rijen ooit op? Euclides' bewijs uit <a href="p1-1.html">les P1.1</a> is voor een willekeurige rekenkundige rij niet zomaar aan te passen. Het antwoord geeft Dirichlet (1837):</p>
+    <p class="en">Primes that are 1 modulo 4: 5, 13, 17, 29, 37, 41, 53, 61, …. Primes that are 3 modulo 4: 3, 7, 11, 19, 23, 31, 43, 47, 59, …. Does either list ever stop? Euclid's proof from <a href="p1-1.html">lesson P1.1</a> cannot simply be adapted to an arbitrary arithmetic progression. The answer was given by Dirichlet (1837):</p><div class="callout"><div class="title"><span class="nl">Stelling van Dirichlet over priemgetallen in rekenkundige rijen</span><span class="en">Dirichlet's theorem on primes in arithmetic progressions</span></div><p class="nl">Als <i>a</i> en <i>N</i> geen gemeenschappelijke deler groter dan 1 hebben (dus <i>a</i> is een eenheid modulo <i>N</i>), dan zijn er oneindig veel priemgetallen <i>p</i> met <i>p</i> ≡ <i>a</i> mod <i>N</i>.</p>
+    <p class="en">If <i>a</i> and <i>N</i> have no common divisor greater than 1 (so <i>a</i> is a unit modulo <i>N</i>), then there are infinitely many primes <i>p</i> with <i>p</i> ≡ <i>a</i> mod <i>N</i>.</p></div><p class="nl">De voorwaarde is nodig. Heeft <i>a</i> een gemeenschappelijke deler <i>d</i> &gt; 1 met <i>N</i>, dan zijn alle getallen <i>a</i> + <i>kN</i> deelbaar door <i>d</i>, dus er is hooguit één priemgetal in die rij. Voorbeelden: 2 mod 4 bevat alleen het priemgetal 2, en 0 mod 5 alleen het priemgetal 5.</p>
+    <p class="en">The condition is needed. If <i>a</i> has a common divisor <i>d</i> &gt; 1 with <i>N</i>, then all numbers <i>a</i> + <i>kN</i> are divisible by <i>d</i>, so there is at most one prime in that progression. Examples: 2 mod 4 contains only the prime 2, and 0 mod 5 only the prime 5.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Hoe karakters één klasse isoleren</span><span class="en">How characters isolate one class</span></h2>
+    <p class="nl">Uit de orthogonaliteit van les P2.2 volgt: voor een eenheid <i>a</i> modulo <i>N</i> en een getal <i>n</i> is</p>
+    <p class="en">From the orthogonality of lesson P2.2 it follows: for a unit <i>a</i> modulo <i>N</i> and a number <i>n</i>,</p><p style="text-align:center">(1/φ(<i>N</i>)) · Σ<sub>χ</sub> conj(χ(<i>a</i>)) · χ(<i>n</i>) = 1 <span class="nl">als <i>n</i> ≡ <i>a</i> mod <i>N</i>, en 0 anders</span><span class="en">if <i>n</i> ≡ <i>a</i> mod <i>N</i>, and 0 otherwise</span></p><p class="nl">(conj betekent: de complex geconjugeerde; voor reële waarden verandert er niets.) Modulo 4 wordt dit heel eenvoudig. Voor oneven priemgetallen <i>p</i> geldt: 'p ≡ 1 mod 4' is gelijk aan (χ<sub>0</sub>(<i>p</i>) + χ<sub>4</sub>(<i>p</i>))/2 en 'p ≡ 3 mod 4' is gelijk aan (χ<sub>0</sub>(<i>p</i>) − χ<sub>4</sub>(<i>p</i>))/2. Controle: <i>p</i> = 5 geeft (1 + 1)/2 = 1 en (1 − 1)/2 = 0; <i>p</i> = 7 geeft (1 − 1)/2 = 0 en (1 + 1)/2 = 1.</p>
+    <p class="en">(conj means: the complex conjugate; for real values nothing changes.) Modulo 4 this becomes very simple. For odd primes <i>p</i>, 'p ≡ 1 mod 4' equals (χ<sub>0</sub>(<i>p</i>) + χ<sub>4</sub>(<i>p</i>))/2 and 'p ≡ 3 mod 4' equals (χ<sub>0</sub>(<i>p</i>) − χ<sub>4</sub>(<i>p</i>))/2. Check: <i>p</i> = 5 gives (1 + 1)/2 = 1 and (1 − 1)/2 = 0; <i>p</i> = 7 gives (1 − 1)/2 = 0 and (1 + 1)/2 = 1.</p><p class="nl"><b>Klein voorbeeld: de oneven priemgetallen tot en met 30.</b> Dat zijn 3, 5, 7, 11, 13, 17, 19, 23, 29: negen stuks. Σ χ<sub>0</sub>(<i>p</i>) = 9. De priemgetallen ≡ 1 mod 4 zijn 5, 13, 17, 29 (vier), en die ≡ 3 mod 4 zijn 3, 7, 11, 19, 23 (vijf), dus Σ χ<sub>4</sub>(<i>p</i>) = 4 − 5 = −1. Dan telt (9 + (−1))/2 = 4 de klasse 1 mod 4 en (9 − (−1))/2 = 5 de klasse 3 mod 4. Dat klopt met de lijst.</p>
+    <p class="en"><b>Small example: the odd primes up to and including 30.</b> These are 3, 5, 7, 11, 13, 17, 19, 23, 29: nine of them. Σ χ<sub>0</sub>(<i>p</i>) = 9. The primes ≡ 1 mod 4 are 5, 13, 17, 29 (four), and those ≡ 3 mod 4 are 3, 7, 11, 19, 23 (five), so Σ χ<sub>4</sub>(<i>p</i>) = 4 − 5 = −1. Then (9 + (−1))/2 = 4 counts class 1 mod 4 and (9 − (−1))/2 = 5 counts class 3 mod 4. That matches the list.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Het hart van het bewijs: L(1, χ) ≠ 0</span><span class="en">The heart of the proof: L(1, χ) ≠ 0</span></h2>
+    <p class="nl">Dirichlet's idee: tel niet de priemgetallen zelf, maar de som Σ 1/<i>p</i><sup><i>s</i></sup> over de priemgetallen in een klasse, voor <i>s</i> iets groter dan 1. Zijn er maar eindig veel priemgetallen in de klasse, dan blijft die som begrensd als <i>s</i> naar 1 gaat. Gaat de som juist naar oneindig, dan zijn er dus oneindig veel. Dat is wat Dirichlet laat zien.</p>
+    <p class="en">Dirichlet's idea: do not count the primes themselves, but the sum Σ 1/<i>p</i><sup><i>s</i></sup> over the primes in a class, for <i>s</i> slightly greater than 1. If there are only finitely many primes in the class, that sum stays bounded as <i>s</i> goes to 1. If the sum does go to infinity, there must be infinitely many. That is what Dirichlet shows.</p><p class="nl">Het Euler-product uit les P2.3 verbindt dit met L-functies. Neem de logaritme: log <i>L</i>(<i>s</i>, χ) = Σ<sub><i>p</i></sub> χ(<i>p</i>)/<i>p</i><sup><i>s</i></sup> + (een begrensd restant, dat uit de machten <i>p</i><sup>2</sup>, <i>p</i><sup>3</sup>, … komt). Met de formule uit sectie 2 geeft dat, op een begrensd restant na (dit is een schets van het standaardargument):</p>
+    <p class="en">The Euler product from lesson P2.3 links this to L-functions. Take the logarithm: log <i>L</i>(<i>s</i>, χ) = Σ<sub><i>p</i></sub> χ(<i>p</i>)/<i>p</i><sup><i>s</i></sup> + (a bounded remainder coming from the powers <i>p</i><sup>2</sup>, <i>p</i><sup>3</sup>, …). With the formula from section 2 that gives, up to a bounded remainder (this is a sketch of the standard argument):</p><p style="text-align:center">Σ<sub><i>p</i> ≡ <i>a</i></sub> 1/<i>p</i><sup><i>s</i></sup> ≈ (1/φ(<i>N</i>)) · [ log <i>L</i>(<i>s</i>, χ<sub>0</sub>) + Σ<sub>χ ≠ χ<sub>0</sub></sub> conj(χ(<i>a</i>)) · log <i>L</i>(<i>s</i>, χ) ]</p><p class="nl">Het eerste deel gaat naar oneindig als <i>s</i> naar 1 gaat, want <i>L</i>(<i>s</i>, χ<sub>0</sub>) heeft daar een pool (les P2.3). De andere termen zijn gewone functies van <i>s</i> bij <i>s</i> = 1, en ze blijven netjes begrensd <b>als</b> <i>L</i>(1, χ) niet nul is. Is <i>L</i>(1, χ) wel nul voor een χ ≠ χ<sub>0</sub>, dan gaat log <i>L</i>(<i>s</i>, χ) naar min oneindig, en dat kan in sommige klassen de pool van het eerste deel opheffen: het argument zou niet meer laten zien dat die klasse oneindig veel priemgetallen heeft. Daarom is <b><i>L</i>(1, χ) ≠ 0</b> het hart van het bewijs. Voor modulo 4 doet Leibniz het werk: <i>L</i>(1, χ<sub>4</sub>) = π/4. Voor andere karakters is het bewijs van <i>L</i>(1, χ) ≠ 0 moeilijker (en dat bewijs sla ik hier over).</p>
+    <p class="en">The first part goes to infinity as <i>s</i> goes to 1, because <i>L</i>(<i>s</i>, χ<sub>0</sub>) has a pole there (lesson P2.3). The other terms are ordinary functions of <i>s</i> near <i>s</i> = 1, and they stay nicely bounded <b>if</b> <i>L</i>(1, χ) is not zero. If <i>L</i>(1, χ) were zero for some χ ≠ χ<sub>0</sub>, then log <i>L</i>(<i>s</i>, χ) would go to minus infinity, and in some classes that could cancel the pole of the first part: the argument would no longer show that that class has infinitely many primes. That is why <b><i>L</i>(1, χ) ≠ 0</b> is the heart of the proof. For modulo 4, Leibniz does the work: <i>L</i>(1, χ<sub>4</sub>) = π/4. For other characters the proof that <i>L</i>(1, χ) ≠ 0 is harder (and I skip that proof here).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">De priemrace modulo 4, tot een miljoen</span><span class="en">The prime race modulo 4, up to a million</span></h2>
+    <p class="nl">Hoe verdelen de priemgetallen zich over de twee klassen? Dit is het werkelijke aantal, met een zeef berekend (het priemgetal 2 telt in geen van beide klassen mee):</p>
+    <p class="en">How do the primes divide over the two classes? These are the real counts, computed with a sieve (the prime 2 counts in neither class):</p><table class="nice"><tr><td><i>x</i></td><td>100</td><td>1 000</td><td>10 000</td><td>100 000</td><td>1 000 000</td></tr>
+<tr><td>π(<i>x</i>)</td><td>25</td><td>168</td><td>1 229</td><td>9 592</td><td>78 498</td></tr>
+<tr><td>≡ 1 mod 4</td><td>11</td><td>80</td><td>609</td><td>4 783</td><td>39 175</td></tr>
+<tr><td>≡ 3 mod 4</td><td>13</td><td>87</td><td>619</td><td>4 808</td><td>39 322</td></tr></table><p class="nl">De twee klassen zijn bijna even groot, zoals de stelling van Dirichlet in zijn sterke vorm voorspelt: elk krijgt ongeveer de helft. Maar de klasse 3 mod 4 loopt vrijwel altijd voor, een verschijnsel dat bekendstaat als de <b>priemrace</b> (of Chebyshev-bias). Tot een miljoen: na 78 497 oneven priemgetallen was de klasse 3 mod 4 bij 78 147 daarvan strikt voor (99,55 %), de klasse 1 mod 4 bij 239 van hen, en gelijk bij 111. Het eerste priemgetal waarna 1 mod 4 voorloopt is 26 861. Dat de voorsprong uiteindelijk oneindig vaak wisselt is een bekend resultaat; hoe precies de bias zich gedraagt wordt meestal bewezen onder hypotheses als de gegeneraliseerde Riemann-hypothese (zie de volgende les), en dat valt buiten deze cursus.</p>
+    <p class="en">The two classes are nearly equal, as Dirichlet's theorem in its strong form predicts: each gets about half. But the class 3 mod 4 is ahead almost always, a phenomenon known as the <b>prime race</b> (or Chebyshev bias). Up to a million: after 78,497 odd primes, the class 3 mod 4 was strictly ahead at 78,147 of them (99.55%), the class 1 mod 4 at 239 of them, and they were tied at 111. The first prime after which 1 mod 4 leads is 26,861. That the lead changes hands infinitely often is a known result; how exactly the bias behaves is usually proved under hypotheses such as the generalised Riemann hypothesis (see the next lesson), and that lies outside this course.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Tel zelf mee</span><span class="en">Count along</span></h2>
+    <p class="nl">Kies een modulus en een grens <i>x</i>. De widget telt met een zeef hoeveel priemgetallen in elke eenheidsklasse vallen, en welk aandeel dat is van alle priemgetallen tot <i>x</i> (verwacht: ongeveer 1/φ(<i>N</i>) per klasse).</p>
+    <p class="en">Pick a modulus and a bound <i>x</i>. The widget uses a sieve to count how many primes fall in each unit class, and what share that is of all primes up to <i>x</i> (expected: about 1/φ(<i>N</i>) per class).</p><div class="figure"><div class="controls"><label>N <select id="pm" onchange="cls()"><option>3</option><option selected>4</option><option>5</option><option>8</option></select></label>
+        <label>x <select id="px2" onchange="cls()"><option>100</option><option>1000</option><option>10000</option><option>100000</option><option selected>1000000</option></select></label></div>
+        <div id="pcout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">In welke rij zitten oneindig veel priemgetallen?</span><span class="en">Which progression contains infinitely many primes?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">4 mod 10 (4, 14, 24, …)</span><span class="en">4 mod 10 (4, 14, 24, …)</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">6 mod 9 (6, 15, 24, …)</span><span class="en">6 mod 9 (6, 15, 24, …)</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">7 mod 10 (7, 17, 27, …)</span><span class="en">7 mod 10 (7, 17, 27, …)</span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Waarom is <i>L</i>(1, χ) ≠ 0 zo belangrijk in het bewijs van Dirichlet?</span><span class="en">Why is <i>L</i>(1, χ) ≠ 0 so important in Dirichlet's proof?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">anders zou het Euler-product niet bestaan</span><span class="en">otherwise the Euler product would not exist</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">anders kan een term de pool van het hoofdkarakter in een klasse opheffen</span><span class="en">otherwise a term could cancel the pole of the principal character in a class</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">anders is χ niet vermenigvuldigbaar</span><span class="en">otherwise χ would not be multiplicative</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Welke klasse heeft tot 10<sup>6</sup> meer priemgetallen?</span><span class="en">Which class has more primes up to 10<sup>6</sup>?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">3 mod 4 (39 322 tegen 39 175)</span><span class="en">3 mod 4 (39,322 against 39,175)</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">1 mod 4</span><span class="en">1 mod 4</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">ze zijn precies gelijk</span><span class="en">they are exactly equal</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p2-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p2-5.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(nl,en){return '<span class="nl">'+nl+'</span><span class="en">'+en+'</span>';}
+function gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function dual(x,dg){var a=x.toFixed(dg);return '<span class="nl">'+a.replace('.',',')+'</span><span class="en">'+a+'</span>';}
+function cls(){var n=parseInt(document.getElementById('pm').value,10),x=parseInt(document.getElementById('px2').value,10),i,j;
+var sv=new Uint8Array(x+1),tot=0,cnt={},ex=[];
+for(i=2;i<=x;i++){if(!sv[i]){tot++;for(j=i*i;j<=x;j+=i)sv[j]=1;
+if(n%i==0)ex.push(i);else{var r=i%n;cnt[r]=(cnt[r]||0)+1;}}}
+var u=[];for(i=1;i<n;i++)if(gcd(i,n)==1)u.push(i);
+var s='<p>π('+x+') = <b>'+tot+'</b>; φ('+n+') = '+u.length+'</p><table class="nice"><tr><th>'+T('klasse','class')+'</th><th>'+T('aantal','count')+'</th><th>'+T('aandeel','share')+'</th></tr>';
+var best=-1,bestc=-1;
+for(i=0;i<u.length;i++){var c=cnt[u[i]]||0;if(c>bestc){bestc=c;best=u[i];}
+s+='<tr><td>'+u[i]+' mod '+n+'</td><td>'+c+'</td><td>'+dual(100*c/tot,2)+' %</td></tr>';}
+s+='<tr><td>'+T('priemgetallen die ','primes dividing ')+n+T(' delen',' ')+'</td><td>'+ex.join(', ')+'</td><td></td></tr></table>';
+s+='<p>'+T('Meeste priemgetallen: ','Most primes: ')+best+' mod '+n+'. '+T('Verwacht aandeel per klasse: ','Expected share per class: ')+dual(100/u.length,2)+' %</p>';
+document.getElementById('pcout').innerHTML=s;}
+document.addEventListener('DOMContentLoaded',cls);
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P5.4 · Vertrouwen, en zelf nacontroleren</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P5.4</b></div>
+    <h1 class="nl">Vertrouwen, en zelf nacontroleren</h1><h1 class="en">Trusting it, and checking it yourself</h1>
+    <p class="lead nl">De kernel, Mathlib’s definities, #print axioms, wat niet wordt gecontroleerd, Challenge.lean en comparator.json, en de commando’s om zelf te bouwen.</p><p class="lead en">The kernel, Mathlib’s definitions, #print axioms, what is not checked, Challenge.lean and comparator.json, and the commands to build it yourself.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is geen bewijs van de Riemann-hypothese en de les is door AI geschreven; geen mens heeft haar nagelezen. Elke Lean-regel die als aanhaling staat, is met een script uit de gepinde bron (commit <code>72fead1</code>) geknipt en daarna met die bron vergeleken. Korte voorbeelden die niet uit de bron komen, zijn als <i>eigen voorbeeld</i> gemarkeerd: ik heb ze niet gecompileerd, want Lean staat niet op de machine waar deze cursus is gemaakt, en ik heb niets gebouwd. De status blijft: volgens anderen door machines gecontroleerd, door mensen niet beoordeeld.</p>
+    <p class="en">This is not a proof of the Riemann hypothesis and the lesson was written by AI; no human has proofread it. Every Lean line shown as a quotation was cut by a script from the pinned source (commit <code>72fead1</code>) and then compared with that source. Short examples that do not come from the source are marked <i>my own example</i>: I did not compile them, because Lean is not installed on the machine where this course is made, and I built nothing. The status stays: reported by others as machine-checked, not refereed by humans.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat je vertrouwt, en wat niet wordt gecontroleerd</span><span class="en">What you trust, and what is not checked</span></h2>
+    <p class="nl">De gids van de editie somt op waarop je steunt (letterlijk, in het Engels): <i>One trusts Lean's kernel and Mathlib's definitions of ζ and L.</i> Dat zijn drie dingen, samen met de vijf uitspraken uit <a href="p5-3.html">P5.3</a>: (1) Lean’s kernel werkt zoals bedoeld; (2) Mathlib’s definities van ζ en van de L-functies zijn goed; (3) de vijf uitspraken in <code>Statements.lean</code> en <code>Main.lean</code> zijn wat je bedoelt.</p>
+    <p class="en">The guide of the edition lists what you rely on: <i>One trusts Lean's kernel and Mathlib's definitions of ζ and L.</i> That is three things, together with the five statements from <a href="p5-3.html">P5.3</a>: (1) Lean’s kernel works as intended; (2) Mathlib’s definitions of ζ and of the L-functions are right; (3) the five statements in <code>Statements.lean</code> and <code>Main.lean</code> are what you mean.</p><p class="nl">Wat Lean <b>niet</b> controleert, zegt dezelfde gids (ook Engels): <i>Lean checks neither comments nor this guide.</i> Dus ook niet: docstrings zoals die van <code>Parameters</code> in <a href="p5-2.html">P5.2</a>, de README (bijvoorbeeld het aantal regels dat ze noemt), en deze cursus. Een commentaar kan fout zijn zonder dat Lean het merkt; daarom lees je de uitspraak zelf.</p>
+    <p class="en">What Lean <b>does not</b> check, the same guide says: <i>Lean checks neither comments nor this guide.</i> So also not: docstrings such as that of <code>Parameters</code> in <a href="p5-2.html">P5.2</a>, the README (for example the number of lines it mentions), and this course. A comment can be wrong without Lean noticing; that is why you read the statement itself.</p><p class="nl">Mathlib’s definities kun je zelf nalezen: Mathlib is open en staat op GitHub, en in een editor met de Lean-extensie kun je, zoals ik het begrijp, van een naam als <code>riemannZeta</code> naar zijn definitie springen. Dat is werk voor iemand die de definitie van ζ kan beoordelen; ik heb het voor deze cursus niet gedaan (les <a href="l2-7.html">2.7</a>, trede 1).</p>
+    <p class="en">You can read Mathlib’s definitions yourself: Mathlib is open and on GitHub, and in an editor with the Lean extension you can, as I understand it, jump from a name such as <code>riemannZeta</code> to its definition. That is work for someone who can judge the definition of ζ; I did not do it for this course (lesson <a href="l2-7.html">2.7</a>, rung 1).</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">#print axioms: waarvan hangt een stelling af?</span><span class="en">#print axioms: what does a theorem depend on?</span></h2>
+    <p class="nl">Elke stelling in Lean hangt af van een lijstje axioma’s: de aannames die ergens in de keten van bewijzen zijn gebruikt. Het commando <code>#print axioms naam</code> drukt dat lijstje af. Dit is het hele script van de editie:</p>
+    <p class="en">Every theorem in Lean depends on a list of axioms: the assumptions used somewhere in the chain of proofs. The command <code>#print axioms name</code> prints that list. This is the whole script of the edition:</p><pre>import Main
+
+#print axioms riemannHypothesis
+#print axioms riemannZeta_eq_zero_re
+#print axioms LFunction_ne_zero_of_half_lt_re
+#print axioms LFunction_eq_zero_re
+#print axioms LFunction_eq_zero_re_of_isPrimitive</pre><p class="src"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/scripts/PrintAxioms.lean#L1-L7"><span class="nl">scripts/PrintAxioms.lean, regels 1 tot 7</span><span class="en">scripts/PrintAxioms.lean, lines 1 to 7</span></a> · <span class="nl">letterlijk aangehaald, met een script uit het bestand geknipt</span><span class="en">quoted verbatim, cut from the file by a script</span><span class="nl"></span><span class="en"></span></p><p class="nl">De README zegt wat je ziet na een bouw (Engels): <i>The first of its five results is <code>'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]</code>.</i> Dat is de verwachte uitvoer; ik heb hem niet zelf gezien, want ik heb niets gebouwd.</p>
+    <p class="en">The README says what you see after a build: <i>The first of its five results is <code>'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]</code>.</i> That is the expected output; I have not seen it myself, because I built nothing.</p><p class="nl"><b>Wat het lijstje wel zegt:</b> er is geen extra axioma bij en geen <code>sorry</code> (een stelling die op <code>sorry</code> leunt, krijgt voor zover ik weet de naam <code>sorryAx</code> in zijn lijstje). Alleen de drie standaardaxioma’s uit <a href="p5-2.html">P5.2</a> staan er. <b>Wat het niet zegt:</b> dat de kernel foutloos is, dat de uitspraak betekent wat je bedoelt, of dat Mathlib’s definities kloppen.</p>
+    <p class="en"><b>What the list does say:</b> no extra axiom and no <code>sorry</code> (a theorem that leans on <code>sorry</code> gets, as far as I know, the name <code>sorryAx</code> in its list). Only the three standard axioms from <a href="p5-2.html">P5.2</a> are there. <b>What it does not say:</b> that the kernel is flawless, that the statement means what you intend, or that Mathlib’s definitions are right.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Challenge.lean en comparator.json</span><span class="en">Challenge.lean and comparator.json</span></h2>
+    <p class="nl">Twee bestanden in de hoofdmap van de editie vormen samen een controle van buitenaf. Het eerste is <code>Challenge.lean</code>: de vijf stellingen met <code>sorry</code> op de plaats van het bewijs. Het begint zo:</p>
+    <p class="en">Two files in the main folder of the edition together form a check from the outside. The first is <code>Challenge.lean</code>: the five theorems with <code>sorry</code> in place of the proof. It begins like this:</p><pre>import Statements
+
+/-! The five theorems of `src/Main.lean`, with `sorry` in place of their proofs, for the tool
+Comparator. This file imports only `src/Statements.lean`, which imports only Mathlib. Nothing
+imports this file. -/
+
+theorem riemannHypothesis : RiemannHypothesis := by
+  sorry</pre><p class="src"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/Challenge.lean#L1-L8"><span class="nl">Challenge.lean, regels 1 tot 8</span><span class="en">Challenge.lean, lines 1 to 8</span></a> · <span class="nl">letterlijk aangehaald, met een script uit het bestand geknipt</span><span class="en">quoted verbatim, cut from the file by a script</span><span class="nl"></span><span class="en"></span></p><p class="nl">Het bestand importeert alleen <code>Statements</code>, dus alleen Mathlib. Ik heb met een script vergeleken: de vijf namen en de vijf uitspraken in <code>Challenge.lean</code> zijn gelijk aan die in <code>Main.lean</code> (alleen het bewijs verschilt). Zo is het een opdrachtblad: ‘bewijs precies deze vijf’. De README zegt: nergens wordt het door iets geïmporteerd en <code>lake build</code> bouwt het niet (<a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md#L30">README.md, regel 30</a>).</p>
+    <p class="en">The file imports only <code>Statements</code>, so only Mathlib. I compared by script: the five names and the five statements in <code>Challenge.lean</code> equal those in <code>Main.lean</code> (only the proof differs). So it is an assignment sheet: ‘prove exactly these five’. The README says: nothing imports it and <code>lake build</code> does not build it (<a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md#L30">README.md, line 30</a>).</p><p class="nl">Het tweede is <code>comparator.json</code>, de instellingen voor het hulpprogramma Comparator (<a href="https://github.com/leanprover/comparator">leanprover/comparator</a>). Het is kort genoeg om helemaal te lezen:</p>
+    <p class="en">The second is <code>comparator.json</code>, the settings for the tool Comparator (<a href="https://github.com/leanprover/comparator">leanprover/comparator</a>). It is short enough to read in full:</p><pre>{
+  "challenge_module": "Challenge",
+  "solution_module": "Main",
+  "theorem_names": [
+    "riemannHypothesis",
+    "riemannZeta_eq_zero_re",
+    "LFunction_ne_zero_of_half_lt_re",
+    "LFunction_eq_zero_re",
+    "LFunction_eq_zero_re_of_isPrimitive"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}</pre><p class="src"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/comparator.json#L1-L18"><span class="nl">comparator.json, regels 1 tot 18</span><span class="en">comparator.json, lines 1 to 18</span></a> · <span class="nl">letterlijk aangehaald, met een script uit het bestand geknipt</span><span class="en">quoted verbatim, cut from the file by a script</span><span class="nl"></span><span class="en"></span></p><p class="nl">Wat er staat (alleen wat ik las): <code>challenge_module</code> is <code>Challenge</code> en <code>solution_module</code> is <code>Main</code>: de opdracht en het antwoord. <code>theorem_names</code> noemt de vijf stellingen. <code>permitted_axioms</code> staat toe: <code>propext</code>, <code>Quot.sound</code> en <code>Classical.choice</code>, niet meer. <code>enable_nanoda</code> staat op <code>true</code>; zoals les <a href="l2-2.html">2.2</a> het leest, laat dat een tweede, onafhankelijke kernel (nanoda) meekijken; ik heb Comparator’s code niet gelezen. De README meldt dat Comparator op deze map is gedraaid en de bewijzen heeft geaccepteerd (op Linux, met een vervanger voor zijn zandbak; 64 GB geheugen en een paar uur; <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md#L30">regel 30</a>). Ik heb dat niet herhaald.</p>
+    <p class="en">What it says (only what I read): <code>challenge_module</code> is <code>Challenge</code> and <code>solution_module</code> is <code>Main</code>: the assignment and the answer. <code>theorem_names</code> lists the five theorems. <code>permitted_axioms</code> allows <code>propext</code>, <code>Quot.sound</code> and <code>Classical.choice</code>, no more. <code>enable_nanoda</code> is <code>true</code>; as lesson <a href="l2-2.html">2.2</a> reads it, that has a second, independent kernel (nanoda) look along; I did not read Comparator’s code. The README reports that Comparator was run on this folder and accepted the proofs (on Linux, with a stand-in for its sandbox; 64 GB of memory and a few hours; <a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md#L30">line 30</a>). I did not repeat that.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Zelf bouwen: de commando’s</span><span class="en">Building it yourself: the commands</span></h2>
+    <p class="nl">Dit zijn de stappen uit de README (<a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md#L25">README.md, regel 25</a>). <b>Ik heb ze niet uitgevoerd</b>: Lean staat niet op de machine waar deze cursus is gemaakt. Je voert ze uit in de map <code>grh-compact</code> van de editie, nadat je Lean hebt geïnstalleerd (hoe, staat in de installatiegids van de Lean-gemeenschap; de README beschrijft dat niet).</p>
+    <p class="en">These are the steps from the README (<a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md#L25">README.md, line 25</a>). <b>I did not run them</b>: Lean is not installed on the machine where this course is made. You run them in the <code>grh-compact</code> folder of the edition, after you have installed Lean (how is in the Lean community’s installation guide; the README does not describe it).</p><pre>lake exe cache get
+lake build
+lake env lean scripts/PrintAxioms.lean</pre><p class="src"><span class="nl">de drie commando’s uit de README, regel 25 (<code>lake</code> is het bouwprogramma van Lean)</span><span class="en">the three commands from the README, line 25 (<code>lake</code> is Lean’s build tool)</span></p><table class="nice"><tr><th><span class="nl">commando</span><span class="en">command</span></th><th><span class="nl">wat het doet, volgens de README</span><span class="en">what it does, according to the README</span></th></tr><tr><td><code>lake exe cache get</code></td><td><span class="nl">haalt de kant-en-klare Mathlib binnen; ontbreekt die, dan bouwt Lake Mathlib zelf, ongeveer 85 minuten op 12 kernen</span><span class="en">fetches the ready-made Mathlib; if it is missing, Lake builds Mathlib itself, about 85 minutes on 12 cores</span></td></tr><tr><td><code>lake build</code></td><td><span class="nl">bouwt de editie: één tot twee uur op 12 kernen, 24 GB geheugen; er verschijnen waarschuwingen van linters en over verouderde namen</span><span class="en">builds the edition: one to two hours on 12 cores, 24 GB of memory; some linter and deprecation warnings appear</span></td></tr><tr><td><code>lake env lean scripts/PrintAxioms.lean</code></td><td><span class="nl">draait het script uit sectie 2 en drukt per stelling de axioma’s af</span><span class="en">runs the script from section 2 and prints the axioms of each theorem</span></td></tr></table><p class="nl">De versies liggen vast: Lean v4.35.0 staat in <code>lean-toolchain</code> en Mathlib op commit <code>56a0058…</code> staat in <code>lake-manifest.json</code> (zo zegt de README). De getallen (tijd en geheugen) zijn die van de README, geen metingen van mij.</p>
+    <p class="en">The versions are pinned: Lean v4.35.0 is in <code>lean-toolchain</code> and Mathlib at commit <code>56a0058…</code> is in <code>lake-manifest.json</code> (so says the README). The figures (time and memory) are the README’s, not measurements of mine.</p><p class="nl"><b>Uitgewerkt: wat zeg je als het slaagt?</b> Slaagt <code>lake build</code> zonder fouten, en geeft het derde commando de drie standaardaxioma’s voor alle vijf, dan heb je zelf vastgesteld dat Lean op jouw machine dit project accepteert, voor deze vijf uitspraken. Je hebt dan nog niet vastgesteld dat Mathlib’s definities goed zijn, dat de kernel foutloos is (daarvoor dient een tweede controleur), of dat een mens het argument begrijpt.</p>
+    <p class="en"><b>Worked: what do you say when it succeeds?</b> If <code>lake build</code> succeeds without errors, and the third command gives the three standard axioms for all five, you have established yourself that Lean on your machine accepts this project, for these five statements. You have then not established that Mathlib’s definitions are good, that the kernel is flawless (that is what a second checker is for), or that a human understands the argument.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Waar je verder leest</span><span class="en">Where to read on</span></h2>
+    <p class="nl">Hier hoort de leerweg van lezen naar nacontroleren bij:</p>
+    <p class="en">Here is the path from reading to re-checking:</p><table class="nice"><tr><th><span class="nl">wil je</span><span class="en">if you want</span></th><th><span class="nl">ga naar</span><span class="en">go to</span></th></tr><tr><td><span class="nl">vijf vragen om elke bewering te toetsen</span><span class="en">five questions to test any claim</span></td><td><a href="l2-6.html">2.6</a></td></tr><tr><td><span class="nl">de treden van één minuut tot uren, wat elke wel en niet vaststelt</span><span class="en">the rungs from one minute to hours, what each does and does not establish</span></td><td><a href="l2-7.html">2.7</a></td></tr><tr><td><span class="nl">de controles door anderen, en waarom een goede controle moet kunnen falen</span><span class="en">the checks by others, and why a good check must be able to fail</span></td><td><a href="l2-2.html">2.2</a></td></tr><tr><td><span class="nl">echte Lean-regels uit het bewijs lezen</span><span class="en">read real Lean lines from the proof</span></td><td><a href="l5-1.html">5.1</a></td></tr></table><p class="nl">Daarmee is het blok Lezen klaar. Wat je nu kunt lezen: een <code>theorem</code>, een <code>def</code>, een <code>structure</code>, de haakjes om argumenten, een ∀ met pijlen, en de vijf uitspraken zelf. Wat je niet kunt, is nog het bewijs volgen: daar zijn de volgende lessen voor.</p>
+    <p class="en">That completes the block on reading. What you can now read: a <code>theorem</code>, a <code>def</code>, a <code>structure</code>, the brackets around arguments, a ∀ with arrows, and the five statements themselves. What you cannot yet do is follow the proof: that is what the next lessons are for.</p><p class="nl"><b>Volgende: <a href="l1-1.html">les 1.1, waar het over gaat</a>.</b></p>
+    <p class="en"><b>Next: <a href="l1-1.html">lesson 1.1, what it is about</a>.</b></p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Welke axioma’s verwacht je volgens de README bij <code>riemannHypothesis</code>?</span><span class="en">Which axioms does the README expect for <code>riemannHypothesis</code>?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">alleen <code>sorryAx</code></span><span class="en">only <code>sorryAx</code></span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">geen enkel axioma</span><span class="en">no axiom at all</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl"><code>propext</code>, <code>Classical.choice</code> en <code>Quot.sound</code></span><span class="en"><code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code></span></label>
+</div>
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Controleert Lean de commentaartekst in de bron?</span><span class="en">Does Lean check the comment text in the source?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">ja, altijd</span><span class="en">yes, always</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">nee, de gids zegt dat Lean noch commentaar noch de gids controleert</span><span class="en">no, the guide says Lean checks neither comments nor the guide</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">alleen docstrings</span><span class="en">only docstrings</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Waarom staat <code>lake exe cache get</code> vóór <code>lake build</code>?</span><span class="en">Why does <code>lake exe cache get</code> come before <code>lake build</code>?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">het haalt de kant-en-klare Mathlib binnen, anders bouwt Lake Mathlib zelf (ongeveer 85 minuten op 12 kernen)</span><span class="en">it fetches the ready-made Mathlib, otherwise Lake builds Mathlib itself (about 85 minutes on 12 cores)</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">het controleert de axioma’s</span><span class="en">it checks the axioms</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">het installeert Lean</span><span class="en">it installs Lean</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p5-3.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="l1-1.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nl" data-lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les P3.3 · Priemgetallen in een groter lichaam, en plaatsen</title>
+<link rel="stylesheet" href="style.css">
+<script src="lang.js"></script>
+<script src="quiz.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><a href="index.html" style="color:inherit">RIEMANN<span class="dot">·</span>CURSUS</a></div>
+  <div class="langswitch"><button data-lang="nl">NL</button><button data-lang="en">EN</button></div>
+</div>
+<div class="wrap">
+  <div class="lesson-header">
+    <div class="crumbs"><a href="index.html"><span class="nl">Cursus</span><span class="en">Course</span></a> › <b>P3.3</b></div>
+    <h1 class="nl">Priemgetallen in een groter lichaam, en plaatsen</h1><h1 class="en">Primes in a bigger field, and places</h1>
+    <p class="lead nl">Hoe een priemgetal splitst, inert blijft of vertakt, en wat een plaats is: een manier om grootte te meten.</p><p class="lead en">How a prime splits, stays inert or ramifies, and what a place is: a way of measuring size.</p>
+  </div>
+  <div class="callout warn"><div class="title"><span class="nl">Eerlijk vooraf</span><span class="en">Honest up front</span></div><p class="nl">Dit is standaardwiskunde uit elk leerboek over getaltheorie, geen onderdeel van het Lean-bewijs. Door AI geschreven; de getallen zijn nagerekend, maar geen mens heeft de les nagelezen.</p>
+    <p class="en">This is standard mathematics from any number theory textbook, not part of the Lean proof. Written by AI; the numbers were recomputed, but no human has read the lesson.</p></div>
+  <div class="subject">
+    <h2><span class="snum">1</span><span class="nl">Wat een priemgetal doet in ℤ[i]</span><span class="en">What a prime does in ℤ[i]</span></h2>
+    <p class="nl">In P3.2 zag je dat 5 in ℤ[<i>i</i>] uit elkaar valt en 3 niet. Hier is de hele tabel voor de kleine priemgetallen. Elke rij is nagerekend (elke factor heeft de aangegeven norm, het product is het priemgetal).</p>
+    <p class="en">In P3.2 you saw that 5 falls apart in ℤ[<i>i</i>] and 3 does not. Here is the whole table for the small primes. Every row was checked (each factor has the stated norm and the product is the prime).</p><table class="nice"><tr><th><i>p</i></th><th><i>p</i> mod 4</th><th><span class="nl">in ℤ[i]</span><span class="en">in ℤ[i]</span></th><th><span class="nl">gedrag</span><span class="en">behaviour</span></th></tr>
+<tr><td>2</td><td>2</td><td>−<i>i</i>(1 + <i>i</i>)²</td><td><span class="nl">vertakt</span><span class="en">ramified</span></td></tr>
+<tr><td>3</td><td>3</td><td>3</td><td><span class="nl">blijft priem</span><span class="en">stays prime</span></td></tr>
+<tr><td>5</td><td>1</td><td>(2 + <i>i</i>)(2 − <i>i</i>)</td><td><span class="nl">splitst</span><span class="en">splits</span></td></tr>
+<tr><td>7</td><td>3</td><td>7</td><td><span class="nl">blijft priem</span><span class="en">stays prime</span></td></tr>
+<tr><td>11</td><td>3</td><td>11</td><td><span class="nl">blijft priem</span><span class="en">stays prime</span></td></tr>
+<tr><td>13</td><td>1</td><td>(3 + 2<i>i</i>)(3 − 2<i>i</i>)</td><td><span class="nl">splitst</span><span class="en">splits</span></td></tr>
+<tr><td>17</td><td>1</td><td>(4 + <i>i</i>)(4 − <i>i</i>)</td><td><span class="nl">splitst</span><span class="en">splits</span></td></tr>
+<tr><td>29</td><td>1</td><td>(5 + 2<i>i</i>)(5 − 2<i>i</i>)</td><td><span class="nl">splitst</span><span class="en">splits</span></td></tr>
+<tr><td>37</td><td>1</td><td>(6 + <i>i</i>)(6 − <i>i</i>)</td><td><span class="nl">splitst</span><span class="en">splits</span></td></tr></table><p class="nl">De regel (stelling van Fermat over sommen van twee kwadraten, standaard): een priemgetal <i>p</i> is een som van twee kwadraten <i>p</i> = <i>a</i>² + <i>b</i>² precies als <i>p</i> = 2 of <i>p</i> ≡ 1 mod 4. Dat is hetzelfde als (<i>a</i> + <i>bi</i>)(<i>a</i> − <i>bi</i>) = <i>p</i>. Dus: <b>splitst</b> als <i>p</i> ≡ 1 mod 4; <b>blijft priem</b> (heet ook <i>inert</i>) als <i>p</i> ≡ 3 mod 4; <b>vertakt</b> bij 2. De woorden: 'splitsen' betekent dat <i>p</i> in twee verschillende priemfactoren uiteenvalt, 'vertakken' dat dezelfde priemfactor twee keer voorkomt.</p>
+    <p class="en">The rule (Fermat's theorem on sums of two squares, standard): a prime <i>p</i> is a sum of two squares <i>p</i> = <i>a</i>² + <i>b</i>² exactly when <i>p</i> = 2 or <i>p</i> ≡ 1 mod 4. That is the same as (<i>a</i> + <i>bi</i>)(<i>a</i> − <i>bi</i>) = <i>p</i>. So: <b>splits</b> if <i>p</i> ≡ 1 mod 4; <b>stays prime</b> (also called <i>inert</i>) if <i>p</i> ≡ 3 mod 4; <b>ramifies</b> at 2. The words: 'splitting' means <i>p</i> falls apart into two different prime factors, 'ramifying' that the same prime factor occurs twice.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">2</span><span class="nl">Het karakter modulo 4 keert terug</span><span class="en">The character mod 4 returns</span></h2>
+    <p class="nl">Kijk naar de kolom '<i>p</i> mod 4' en het gedrag. Als je <i>χ</i>(<i>p</i>) = +1 neemt voor <i>p</i> ≡ 1 mod 4, −1 voor <i>p</i> ≡ 3 mod 4 en 0 voor <i>p</i> = 2, dan is dat het Dirichlet-karakter modulo 4 (zie <a href="p2-2.html">P2.2</a> en <a href="p2-3.html">P2.3</a>). Het zegt precies wat een priemgetal in ℤ[<i>i</i>] doet: +1 betekent splitsen, −1 blijft priem, 0 vertakt.</p>
+    <p class="en">Look at the column '<i>p</i> mod 4' and the behaviour. If you take <i>χ</i>(<i>p</i>) = +1 for <i>p</i> ≡ 1 mod 4, −1 for <i>p</i> ≡ 3 mod 4 and 0 for <i>p</i> = 2, that is the Dirichlet character modulo 4 (see <a href="p2-2.html">P2.2</a> and <a href="p2-3.html">P2.3</a>). It says exactly what a prime does in ℤ[<i>i</i>]: +1 means splitting, −1 stays prime, 0 ramifies.</p><p class="nl">Dat is geen toeval. De zèta-functie van het lichaam ℚ(<i>i</i>) (dezelfde som over alle idealen in plaats van alle getallen) is gelijk aan ζ(<i>s</i>) · <i>L</i>(<i>s</i>, <i>χ</i>) (standaard). Een splitsend priemgetal levert twee factoren op, een inert priemgetal telt pas bij het kwadraat. Zo komen <i>L</i>-functies voort uit getallenlichamen, en andersom vertellen karakters hoe priemgetallen zich in een lichaam gedragen.</p>
+    <p class="en">That is no coincidence. The zeta function of the field ℚ(<i>i</i>) (the same sum over all ideals instead of all numbers) equals ζ(<i>s</i>) · <i>L</i>(<i>s</i>, <i>χ</i>) (standard). A splitting prime gives two factors, an inert prime only counts at its square. This is how <i>L</i>-functions come from number fields, and conversely characters tell how primes behave in a field.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">3</span><span class="nl">Hetzelfde patroon in ℚ(√d)</span><span class="en">The same pattern in ℚ(√d)</span></h2>
+    <p class="nl">Praktisch recept (Dedekind–Kummer, standaard): schrijf de ring als ℤ[<i>θ</i>] met <i>θ</i> een nulpunt van <i>x</i>² − <i>d</i> (of <i>x</i>² − <i>x</i> + (1 − <i>d</i>)/4 als <i>d</i> ≡ 1 mod 4). Kijk hoeveel nulpunten die veelterm modulo <i>p</i> heeft. Twee verschillende: <i>p</i> <b>splitst</b>. Geen: <i>p</i> blijft <b>priem</b>. Eén (dubbel): <i>p</i> <b>vertakt</b>. Voor ℚ(<i>i</i>): <i>x</i>² + 1 modulo 5 heeft de nulpunten 2 en 3 (splitst); modulo 3 geen (blijft priem); modulo 2 alleen 1 (vertakt). Dat klopt met de tabel.</p>
+    <p class="en">Practical recipe (Dedekind–Kummer, standard): write the ring as ℤ[<i>θ</i>] with <i>θ</i> a root of <i>x</i>² − <i>d</i> (or <i>x</i>² − <i>x</i> + (1 − <i>d</i>)/4 if <i>d</i> ≡ 1 mod 4). Look at how many roots that polynomial has modulo <i>p</i>. Two different ones: <i>p</i> <b>splits</b>. None: <i>p</i> stays <b>prime</b>. One (double): <i>p</i> <b>ramifies</b>. For ℚ(<i>i</i>): <i>x</i>² + 1 modulo 5 has the roots 2 and 3 (splits); modulo 3 none (stays prime); modulo 2 only 1 (ramifies). That matches the table.</p><p class="nl">De widget doet dit voor de priemgetallen tot 60. Zie hoe het patroon van een lichaam bij een kleine modulus hoort.</p>
+    <p class="en">The widget does this for the primes up to 60. See how the pattern of a field belongs to a small modulus.</p><div class="figure"><div class="controls"><label><span class="nl">lichaam</span><span class="en">field</span> <select id="sd" onchange="spl()"><option value="-1">ℚ(i)</option><option value="-7" selected>ℚ(√−7)</option><option value="2">ℚ(√2)</option><option value="-5">ℚ(√−5)</option><option value="-3">ℚ(√−3)</option></select></label></div>
+<div id="sout"></div></div><p class="nl">Wat je ziet: voor ℚ(√−7) splitst een oneven priemgetal ≠ 7 precies als <i>p</i> modulo 7 een kwadraat is (rest 1, 2 of 4); 11, 23, 29 en 37 werken zo. Bijvoorbeeld 11 = (2 + √−7)(2 − √−7), want 4 + 7 = 11. En 2 splitst ook: 2 = <i>w</i> · <i>w̄</i> met <i>w</i> = (1 + √−7)/2, want <i>w</i> <i>w̄</i> = (1 + 7)/4 = 2. Voor ℚ(√2) splitst <i>p</i> precies als <i>p</i> ≡ ±1 mod 8: 7 = (3 + √2)(3 − √2) (9 − 2) en 17 = (5 + 2√2)(5 − 2√2) (25 − 8).</p>
+    <p class="en">What you see: for ℚ(√−7) an odd prime ≠ 7 splits exactly when <i>p</i> modulo 7 is a square (remainder 1, 2 or 4); 11, 23, 29 and 37 do so. For example 11 = (2 + √−7)(2 − √−7), since 4 + 7 = 11. And 2 splits as well: 2 = <i>w</i> · <i>w̄</i> with <i>w</i> = (1 + √−7)/2, since <i>w</i> <i>w̄</i> = (1 + 7)/4 = 2. For ℚ(√2) a prime <i>p</i> splits exactly when <i>p</i> ≡ ±1 mod 8: 7 = (3 + √2)(3 − √2) (9 − 2) and 17 = (5 + 2√2)(5 − 2√2) (25 − 8).</p><p class="nl">Algemeen (standaard): het patroon wordt bepaald door een <b>kwadratisch karakter</b> modulo de discriminant van het lichaam (P3.6): +1 splitst, −1 blijft priem, 0 vertakt. In <a href="l1-3.html">les 1.3</a> krijgen de priemgetallen die in <i>K</i> = ℚ(√−<i>d</i>) splitsen gewicht 0; dat zijn precies de priemgetallen waar dit karakter +1 is.</p>
+    <p class="en">In general (standard): the pattern is determined by a <b>quadratic character</b> modulo the discriminant of the field (P3.6): +1 splits, −1 stays prime, 0 ramifies. In <a href="l1-3.html">lesson 1.3</a> the primes that split in <i>K</i> = ℚ(√−<i>d</i>) get weight 0; these are exactly the primes where this character is +1.</p>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">4</span><span class="nl">Plaatsen: manieren om grootte te meten</span><span class="en">Places: ways to measure size</span></h2>
+    <p class="nl">Hoe 'groot' is een breuk? Het gewone antwoord is de absolute waarde |<i>x</i>|. Maar voor elk priemgetal <i>p</i> is er een tweede antwoord: de <b><i>p</i>-adische grootte</b> |<i>x</i>|<sub><i>p</i></sub> = <i>p</i><sup>−<i>v</i></sup>, waarbij <i>v</i> aangeeft hoe vaak <i>p</i> in <i>x</i> zit (negatief als <i>p</i> in de noemer zit). Hoe vaker <i>p</i> erin zit, hoe kleiner het getal. Voorbeeld <i>x</i> = 12/35 = 2² · 3 / (5 · 7): |<i>x</i>| = 12/35, |<i>x</i>|<sub>2</sub> = ¼, |<i>x</i>|<sub>3</sub> = ⅓, |<i>x</i>|<sub>5</sub> = 5, |<i>x</i>|<sub>7</sub> = 7, en voor elk ander priemgetal is de grootte 1.</p>
+    <p class="en">How 'big' is a fraction? The usual answer is the absolute value |<i>x</i>|. But for every prime <i>p</i> there is a second answer: the <b><i>p</i>-adic size</b> |<i>x</i>|<sub><i>p</i></sub> = <i>p</i><sup>−<i>v</i></sup>, where <i>v</i> says how often <i>p</i> occurs in <i>x</i> (negative if <i>p</i> is in the denominator). The more often <i>p</i> occurs, the smaller the number. Example <i>x</i> = 12/35 = 2² · 3 / (5 · 7): |<i>x</i>| = 12/35, |<i>x</i>|<sub>2</sub> = ¼, |<i>x</i>|<sub>3</sub> = ⅓, |<i>x</i>|<sub>5</sub> = 5, |<i>x</i>|<sub>7</sub> = 7, and for every other prime the size is 1.</p><p class="nl">Zo'n manier van meten heet een <b>plaats</b> (<i>place</i>) van ℚ: de gewone ('oneindige') plaats, en één 'eindige' plaats voor elk priemgetal. Dat zijn alle plaatsen: een stelling van Ostrowski (standaard) zegt dat elke manier om grootte te meten die aan de gewone regels voldoet, op gelijkwaardigheid na (en afgezien van de nutteloze 'overal 1') een van deze is. Voor elke <i>x</i> ≠ 0 geldt de <b>productformule</b>: het product van alle groottes is 1. Controle voor 12/35: 12/35 · ¼ · ⅓ · 5 · 7 = 420/420 = 1. De reden is simpel: schrijf <i>x</i> = ± ∏ <i>p</i><sup><i>e</i><sub><i>p</i></sub></sup>; dan is de gewone grootte ∏ <i>p</i><sup><i>e</i><sub><i>p</i></sub></sup> en het product van de <i>p</i>-adische groottes ∏ <i>p</i><sup>−<i>e</i><sub><i>p</i></sub></sup>.</p>
+    <p class="en">Such a way of measuring is called a <b>place</b> of ℚ: the usual ('infinite') place, and one 'finite' place for every prime. These are all the places: a theorem of Ostrowski (standard) says that every way of measuring size that obeys the usual rules is, up to equivalence (and apart from the useless 'everything has size 1'), one of these. For every <i>x</i> ≠ 0 the <b>product formula</b> holds: the product of all sizes is 1. Check for 12/35: 12/35 · ¼ · ⅓ · 5 · 7 = 420/420 = 1. The reason is simple: write <i>x</i> = ± ∏ <i>p</i><sup><i>e</i><sub><i>p</i></sub></sup>; then the usual size is ∏ <i>p</i><sup><i>e</i><sub><i>p</i></sub></sup> and the product of the <i>p</i>-adic sizes is ∏ <i>p</i><sup>−<i>e</i><sub><i>p</i></sub></sup>.</p><div class="figure"><div class="controls"><label><span class="nl">teller</span><span class="en">numerator</span> <input type="number" id="pa" value="12" style="width:100px"></label> / <label><span class="nl">noemer</span><span class="en">denominator</span> <input type="number" id="pb" value="35" style="width:100px"></label>
+<button onclick="pf()"><span class="nl">Controleer de productformule</span><span class="en">Check the product formula</span></button></div>
+<div id="pfout"></div></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">5</span><span class="nl">Plaatsen van een getallenlichaam</span><span class="en">Places of a number field</span></h2>
+    <p class="nl">In een getallenlichaam <i>K</i> zijn er weer twee soorten plaatsen. De <b>eindige plaatsen</b> horen bij de priemidealen van <i>O</i><sub><i>K</i></sub>: de grootte van <i>x</i> bij een priemideaal <i>𝔭</i> hangt af van hoe vaak <i>𝔭</i> in de ontbinding van (<i>x</i>) zit. De <b>oneindige plaatsen</b> horen bij de manieren om <i>K</i> in de complexe getallen te leggen (de <b>inbeddingen</b>), waarbij een inbedding en zijn complex geconjugeerde als één plaats tellen.</p>
+    <p class="en">In a number field <i>K</i> there are again two kinds of places. The <b>finite places</b> belong to the prime ideals of <i>O</i><sub><i>K</i></sub>: the size of <i>x</i> at a prime ideal <i>𝔭</i> depends on how often <i>𝔭</i> occurs in the factorisation of (<i>x</i>). The <b>infinite places</b> belong to the ways of placing <i>K</i> in the complex numbers (the <b>embeddings</b>), where an embedding and its complex conjugate count as one place.</p><table class="nice"><tr><th><span class="nl">lichaam</span><span class="en">field</span></th><th><span class="nl">inbeddingen</span><span class="en">embeddings</span></th><th><span class="nl">oneindige plaatsen</span><span class="en">infinite places</span></th></tr>
+<tr><td>ℚ(√2)</td><td>√2 ↦ +<span class="nl">1,4142</span><span class="en">1.4142</span> en √2 ↦ −<span class="nl">1,4142</span><span class="en">1.4142</span></td><td><span class="nl">2 reële plaatsen</span><span class="en">2 real places</span></td></tr>
+<tr><td>ℚ(<i>i</i>)</td><td><i>i</i> ↦ <i>i</i> en <i>i</i> ↦ −<i>i</i> (<span class="nl">elkaars geconjugeerde</span><span class="en">complex conjugates</span>)</td><td><span class="nl">1 complexe plaats</span><span class="en">1 complex place</span></td></tr>
+<tr><td>ℚ(√−7)</td><td>√−7 ↦ ±<span class="nl">2,6458</span><span class="en">2.6458</span><i>i</i></td><td><span class="nl">1 complexe plaats</span><span class="en">1 complex place</span></td></tr></table><p class="nl">En boven een priemgetal <i>p</i> van ℚ liggen eindige plaatsen van het grotere lichaam: twee als <i>p</i> splitst, één als <i>p</i> inert is of vertakt. In ℚ(√−7) liggen boven 11 twee plaatsen (die van 2 + √−7 en 2 − √−7), boven 3 één (3 blijft priem) en boven 7 één (7 = −(√−7)², vertakt).</p>
+    <p class="en">And above a prime <i>p</i> of ℚ lie finite places of the bigger field: two if <i>p</i> splits, one if <i>p</i> is inert or ramified. In ℚ(√−7) there are two places above 11 (those of 2 + √−7 and 2 − √−7), one above 3 (3 stays prime) and one above 7 (7 = −(√−7)², ramified).</p><div class="callout"><div class="title"><span class="nl">Naar les 3.1</span><span class="en">Towards lesson 3.1</span></div><p class="nl">De bron werkt met verzamelingen 'plaatsen' van het lichaam <i>E</i> uit les 3.1 (zij heten daar de <i>toppen</i> en de <i>dikke plaatsen</i>, zie <a href="l3-9.html">les 3.9</a> en <a href="l8-2.html">les 8.2</a>), en telt de oneindige plaatsen. Wat een plaats is, weet je nu. Wat een plaats tot 'top' of 'dik' maakt, staat in die lessen en niet in deze.</p>
+    <p class="en">The source works with sets of 'places' of the field <i>E</i> from lesson 3.1 (there they are called <i>tops</i> and <i>thick places</i>, see <a href="l3-9.html">lesson 3.9</a> and <a href="l8-2.html">lesson 8.2</a>), and counts the infinite places. What a place is, you now know. What makes a place a 'top' or 'thick' is in those lessons, not in this one.</p></div>
+  </div>
+  <div class="subject">
+    <h2><span class="snum">✓</span><span class="nl">Controleer jezelf</span><span class="en">Check yourself</span></h2>
+    <div class="quiz">
+<div class="q" data-answer="b"><p class="qq"><span class="nl">Wat doet het priemgetal 13 in ℤ[i]?</span><span class="en">What does the prime 13 do in ℤ[i]?</span></p>
+<label><input type="radio" name="q1" value="a"> <span class="nl">het blijft priem</span><span class="en">it stays prime</span></label>
+<label><input type="radio" name="q1" value="b"> <span class="nl">het splitst: 13 = (3 + 2i)(3 − 2i)</span><span class="en">it splits: 13 = (3 + 2i)(3 − 2i)</span></label>
+<label><input type="radio" name="q1" value="c"> <span class="nl">het vertakt</span><span class="en">it ramifies</span></label>
+</div>
+<div class="q" data-answer="c"><p class="qq"><span class="nl">Hoeveel oneindige plaatsen heeft ℚ(√2)?</span><span class="en">How many infinite places does ℚ(√2) have?</span></p>
+<label><input type="radio" name="q2" value="a"> <span class="nl">1</span><span class="en">1</span></label>
+<label><input type="radio" name="q2" value="b"> <span class="nl">0</span><span class="en">0</span></label>
+<label><input type="radio" name="q2" value="c"> <span class="nl">2</span><span class="en">2</span></label>
+</div>
+<div class="q" data-answer="a"><p class="qq"><span class="nl">Wat is het product van alle groottes van 12/35 (gewone grootte en alle p-adische groottes)?</span><span class="en">What is the product of all sizes of 12/35 (the usual size and all p-adic sizes)?</span></p>
+<label><input type="radio" name="q3" value="a"> <span class="nl">1</span><span class="en">1</span></label>
+<label><input type="radio" name="q3" value="b"> <span class="nl">12/35</span><span class="en">12/35</span></label>
+<label><input type="radio" name="q3" value="c"> <span class="nl">35</span><span class="en">35</span></label>
+</div>
+<button onclick="checkQuiz(this)"><span class="nl">Controleer</span><span class="en">Check</span></button><div class="quiz-result"></div></div>
+  </div>
+
+  <p class="src"><span class="nl">Fout gevonden of iets onduidelijk? <a href="https://github.com/martiendejong/riemann_course/issues">Meld het als issue</a>.</span><span class="en">Found a mistake or something unclear? <a href="https://github.com/martiendejong/riemann_course/issues">Report it as an issue</a>.</span></p>
+  <div class="lesson-nav"><a href="p3-2.html">← <span class="nl">Vorige les</span><span class="en">Previous lesson</span></a> <a href="p3-4.html"><span class="nl">Volgende les</span><span class="en">Next lesson</span> →</a></div>
+</div>
+<script>
+function T(a,b){return '<span class="nl">'+a+'</span><span class="en">'+b+'</span>';}
+function F(x,k){var s=x.toFixed(k);return T(s.replace('.',','),s);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+function num(id,def,lo,hi){var v=Math.round(+document.getElementById(id).value);if(isNaN(v))v=def;if(v<lo)v=lo;if(v>hi)v=hi;return v;}
+function isP(n){if(n<2)return false;for(var i=2;i*i<=n;i++)if(n%i===0)return false;return true;}
+function pl(t,n){var s='x²';if(t!==0)s+=(t>0?' − ':' + ')+(Math.abs(t)===1?'':Math.abs(t))+'x';if(n!==0)s+=(n>0?' + ':' − ')+Math.abs(n);return s;}
+function spl(){var d=parseInt(document.getElementById('sd').value,10);var one=(((d%4)+4)%4)===1;
+var c=one?(1-d)/4:-d;var S=[],I=[],R=[];
+for(var p=2;p<=60;p++){if(!isP(p))continue;var r=0;for(var t=0;t<p;t++){var v=one?t*t-t+c:t*t+c;if((((v%p)+p)%p)===0)r++;}
+if(r===2)S.push(p);else if(r===0)I.push(p);else R.push(p);}
+var Dd=one?d:4*d;
+document.getElementById('sout').innerHTML='<p>'+T('Veelterm','Polynomial')+': <b>'+(one?pl(1,c):pl(0,c))+'</b>; '+T('discriminant van het lichaam','discriminant of the field')+' D = <b>'+Dd+'</b></p>'
++'<table class="nice"><tr><td>'+T('splitst','splits')+'</td><td>'+S.join(', ')+'</td></tr><tr><td>'+T('blijft priem','stays prime')+'</td><td>'+I.join(', ')+'</td></tr><tr><td>'+T('vertakt','ramifies')+'</td><td>'+R.join(', ')+'</td></tr></table>';}
+function pf(){var a=num('pa',12,-1000000,1000000),b=num('pb',35,-1000000,1000000);
+if(a===0||b===0){document.getElementById('pfout').innerHTML='<p>'+T('Kies een teller en noemer ongelijk aan 0.','Choose a numerator and denominator different from 0.')+'</p>';return;}
+if(b<0){a=-a;b=-b;}var g=gcd(a,b);a/=g;b/=g;
+var prod=Math.abs(a)/b,rows='<tr><td>∞ ('+T('gewoon','usual')+')</td><td>'+Math.abs(a)+'/'+b+' = '+F(Math.abs(a)/b,6)+'</td></tr>';
+var n=Math.abs(a),m=b,ps=[],p;
+for(p=2;p*p<=Math.max(n,m);p++){if(n%p===0||m%p===0)ps.push(p);while(n%p===0)n/=p;while(m%p===0)m/=p;}
+if(n>1)ps.push(n);if(m>1&&m!==n)ps.push(m);
+var N0=Math.abs(a),M0=b;ps.sort(function(x,y){return x-y;});
+for(var i=0;i<ps.length;i++){p=ps[i];var v=0,x=N0,y=M0;while(x%p===0){x/=p;v++;}while(y%p===0){y/=p;v--;}
+var sz=Math.pow(p,-v);prod*=sz;rows+='<tr><td>p = '+p+' (v = '+v+')</td><td>'+p+'<sup>'+(-v)+'</sup> = '+F(sz,6)+'</td></tr>';}
+document.getElementById('pfout').innerHTML='<p>x = '+(a<0?'−':'')+Math.abs(a)+'/'+b+'</p><table class="nice"><tr><th>'+T('plaats','place')+'</th><th>'+T('grootte','size')+'</th></tr>'+rows+'<tr><td><b>'+T('product','product')+'</b></td><td><b>'+F(prod,6)+'</b></td></tr></table>';}
+document.addEventListener('DOMContentLoaded',function(){spl();pf();});
+</script>
+</body>
+</html>
